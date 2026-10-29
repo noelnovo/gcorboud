@@ -7,27 +7,9 @@ aliases:
 gallery_images:
   - "/images/art/Fundacion/promocion2007_art pronto web_0000.gif"
   - "/images/art/Actos/mona libro.JPG"
-  - "/images/art/Fundacion/promocion2007_j0115834_0001.gif"
-  - "/images/art/Fundacion/promocion2007_j0115834_0002.gif"
-  - "/images/art/Actos/promocion2007_j0115834.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0000.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0001.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0002.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0003.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0004.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0005.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0006.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0007.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0009.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0010.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0011.gif"
   - "/images/art/Actos/DSC_0232.JPG"
   - "/images/art/Actos/DSC_0235.JPG"
-  - "/images/art/Actos/promocion2007_j0115834_0012.gif"
   - "/images/art/Actos/actos_clip_image001_0001.jpg"
-  - "/images/art/Actos/promocion2007_j0115834_0013.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0014.gif"
-  - "/images/art/Actos/promocion2007_j0115834_0015.gif"
 ---
 
 actos de promocion 2007
@@ -343,4 +325,3 @@ VTS 01 1ENTREVISTA MATINS TV VALENCIA A GISELE CORBOUD
 Etrevista a Gisèle Corboud en el programa Matins de la TV Valenciana emitido en directo el 14 de mayo de 2007.
 
 La entrevista gira entorno al problema de la violencia que genera en nuestra sociedad y en las relaciones entre las personas, a si mismo se habla del libro Lagrimas que Ahogan, libro que narra las vivencias y sentimientos de una víctima.
-

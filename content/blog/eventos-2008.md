@@ -8,14 +8,8 @@ gallery_images:
   - "/images/art/Actos/Gisèle Corboud Lágrimas que ahogan - 6-3-2008 034.jpg"
   - "/images/art/Actos/Sant Jordi 2008 comprimida.JPG"
   - "/images/art/Actos/Fiesta Que Leer comprimida.jpg"
-  - "/images/art/Actos/promocion2008_j0115834.gif"
-  - "/images/art/Actos/promocion2008_j0115834_0000.gif"
-  - "/images/art/Actos/promocion2008_j0115834_0001.gif"
-  - "/images/art/Actos/promocion2008_j0115834_0002.gif"
   - "/images/art/Actos/f019bh02.jpg"
-  - "/images/art/Actos/promocion2008_j0115834_0003.gif"
   - "/images/art/Actos/DSC_0095.JPG"
-  - "/images/art/Actos/promocion2008_j0115834_0004.gif"
   - "/images/art/Actos/DSC_0027.JPG"
 ---
 
@@ -120,4 +114,3 @@ EN TV
 ENTREVISTA HOSPITALET_2.avi
 
 SEGUNDA PARTE DE ENTREVISTA A GISÈLE CORBOUD HECHA POR TELEVISIÓN DE L'HOSPITALET SOBRE LA VIOLENCIA DE GÉNERO EL 27 DE MARZO DE 2008
-

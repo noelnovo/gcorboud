@@ -101,4 +101,8 @@ Se han contrastado las 32 páginas HTML accesibles del sitio original. Los texto
 
 Las antiguas direcciones `/criticas/criticacasale.html` y `/talleres en curso y por iniciar.html` devuelven 404 en el sitio original. No se ha podido recuperar contenido de esas direcciones. La crítica de Ramon Casalé sí se conserva desde `/criticas/ramoncasale.html`.
 
-Se conservaron las imágenes de contenido descargadas. En la comprobación de octubre de 2026, las 242 imágenes coincidían byte por byte con el original, incluida una fotografía de los actos de 2008 cuya dirección requiere la codificación Latin-1 de los caracteres acentuados del nombre. Se restituyeron 26 imágenes que estaban descargadas pero no se mostraban en las páginas migradas; las 242 aparecen ahora en el sitio. Los iconos decorativos de la antigua plantilla y las referencias a archivos locales `file:///C:/...` no forman parte del contenido recuperable del portafolio.
+Se compararon los 242 archivos de imagen descargados con el original y todos coincidían byte por byte, incluida una fotografía de los actos de 2008 cuya dirección requiere la codificación Latin-1 de los caracteres acentuados del nombre. Se restituyeron 26 imágenes que estaban descargadas pero no se mostraban en las páginas migradas.
+
+La revisión visual posterior detectó que el recuento inicial incluía por error 39 separadores transparentes de 1×1 píxel e iconos decorativos de 15×15 píxeles de la plantilla antigua, que generaban casillas vacías en las galerías. Se retiraron esos archivos y sus casillas: no eran obras ni fotografías perdidas. Se conservan 203 archivos de imagen, incluido el logotipo; las 202 imágenes del contenido se pueden decodificar y mostrar en el navegador. No ha sido necesario descartar ninguna obra o fotografía por ser irrecuperable.
+
+Los iconos decorativos de la antigua plantilla y las referencias a archivos locales `file:///C:/...` no forman parte del contenido del portafolio.
