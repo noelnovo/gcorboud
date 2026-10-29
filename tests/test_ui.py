@@ -70,6 +70,12 @@ class UiTests(unittest.TestCase):
         self.assertIn('.image-grid .media-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }', css)
         self.assertIn('.card-grid, .image-grid { grid-template-columns: 1fr; }', css)
 
+    def test_mobile_links_are_not_hidden_before_native_navigation(self):
+        script = (ROOT / 'assets/js/site.js').read_text()
+        self.assertIn('event.relatedTarget && !header.contains(event.relatedTarget)', script)
+        self.assertNotIn('queueMicrotask(', script)
+        self.assertNotIn("nav.addEventListener('click'", script)
+
 
 if __name__ == '__main__':
     unittest.main()
