@@ -2,6 +2,6 @@
 <main id="contenido" class="page-main">
   <header class="page-heading"><p class="eyebrow">Obra visual</p><h1>{{ .Title }}</h1><p class="page-description">{{ .Description }}</p></header>
   <article class="prose">{{ .Content }}</article>
-  <div class="card-grid gallery-index">{{ range .RegularPages }}<a class="art-card" href="{{ .RelPermalink }}">{{ with index .Params.gallery_images 0 }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}<span>{{ .Title }}</span></a>{{ end }}</div>
+  <div class="card-grid gallery-index">{{ range .RegularPages }}<a class="art-card" href="{{ .RelPermalink }}">{{ with index .Params.gallery_images 0 }}{{ partial "art-image.html" (dict "src" . "alt" "") }}{{ end }}<span class="art-card-title">{{ .Title }}</span></a>{{ end }}</div>
 </main>
 {{ end }}

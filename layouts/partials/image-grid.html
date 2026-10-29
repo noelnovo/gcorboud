@@ -1,5 +1,5 @@
 {{ with .Params.gallery_images }}
 <div class="image-grid" aria-label="Obras de {{ $.Title }}">
-  {{ range . }}<figure><img src="{{ . | relURL }}" alt="Obra de {{ $.Title }}" loading="lazy"></figure>{{ end }}
+  {{ range . }}<figure>{{ partial "art-image.html" (dict "src" . "alt" (printf "Obra de %s" $.Title)) }}</figure>{{ end }}
 </div>
 {{ end }}

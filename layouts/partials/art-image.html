@@ -1,0 +1,7 @@
+{{- $src := .src -}}
+{{- $size := images.Config (printf "static%s" (urls.PathUnescape $src)) -}}
+<span class="media-frame" style="--media-ratio: {{ $size.Width }} / {{ $size.Height }}">
+  <img src="{{ $src | relURL }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ .alt }}" loading="{{ .loading | default "lazy" }}" decoding="async"{{ if eq .loading "eager" }} fetchpriority="high"{{ end }}>
+  <span class="media-placeholder" aria-hidden="true"></span>
+  <span class="media-error" aria-hidden="true" hidden>Imagen no disponible. Puedes volver a cargar la página.</span>
+</span>
