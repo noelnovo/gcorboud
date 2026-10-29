@@ -1,0 +1,29 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: harbor-pull
+  namespace: gcorboud-dev
+spec:
+  vaultAuthRef: gcorboud-dev-auth
+  mount: downops
+  path: gcorboud.pull
+  type: kv-v2
+  hmacSecretData: true
+  destination:
+    name: harbor-pull
+    create: true
+    type: kubernetes.io/dockerconfigjson
+    transformation:
+      excludeRaw: true
+      excludes:
+        - HARBOR_ROBOT_NAME
+        - HARBOR_ROBOT_SECRET
+        - HARBOR_URL
+      templates:
+        ".dockerconfigjson":
+          name: .dockerconfigjson
+          text: |
+            {{- $auth := printf "%s:%s" .Secrets.HARBOR_ROBOT_NAME .Secrets.HARBOR_ROBOT_SECRET | b64enc -}}
+            {{- $registry := dict "username" .Secrets.HARBOR_ROBOT_NAME "password" .Secrets.HARBOR_ROBOT_SECRET "auth" $auth -}}
+            {{- dict "auths" (dict "registry.int.downops.win" $registry "registry.downops.win" $registry) | toJson -}}
+  refreshAfter: 30s

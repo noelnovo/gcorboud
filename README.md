@@ -13,6 +13,20 @@ hugo --minify
 
 El sitio compilado se genera en `public/` y se puede alojar como archivos estáticos. Las URLs `.html` originales se mantienen mediante aliases.
 
+## Despliegue de desarrollo (GitOps)
+
+- URL interna: <https://gcorboud.int.downops.win/>.
+- Cada push a `dev` en GitLab ejecuta la validación Hugo, construye una imagen
+  `dev-<VERSION>-<commit>` y la publica en Harbor (`gcorboud/gcorboud`).
+- La CI actualiza `k8s/dev/deployment.yaml`, notifica el webhook de ArgoCD y
+  refleja la rama completa en GitHub. No hay un script de sondeo del registry.
+- ArgoCD aplica `k8s/dev` desde `dev` en el namespace `gcorboud-dev`; Kubernetes
+  sustituye el pod cuando cambia la referencia de imagen y comprueba `/healthz`.
+- Las credenciales de CI, descarga de imágenes y acceso GitOps proceden de Vault.
+  El token de acceso a Vault de CI es una variable protegida contra exposición en
+  los logs; los SecretID de AppRole se crean fuera de Git. No añadir secretos al repo.
+- `main` está reservado para producción. No hay un despliegue de producción activo.
+
 ## Estructura
 
 ```text
