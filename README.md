@@ -27,6 +27,15 @@ El sitio compilado se genera en `public/` y se puede alojar como archivos estát
   los logs; los SecretID de AppRole se crean fuera de Git. No añadir secretos al repo.
 - `main` está reservado para producción. No hay un despliegue de producción activo.
 
+### Secretos en Vault
+
+El motor KV-v2 dedicado es `gcorboud/`, con carpetas separadas para este sitio y
+Siarmonia. Este repo usa `gcorboud/gcorboud/harbor-ci`,
+`gcorboud/gcorboud/harbor-pull`, `gcorboud/gcorboud/github` y
+`gcorboud/gcorboud/gitops`. Cada consumidor mantiene una política de lectura
+limitada a sus rutas. Los tokens de acceso de CI y los SecretID de AppRole siguen
+siendo credenciales de arranque fuera de Git; no se incluyen en las imágenes.
+
 ## Estructura
 
 ```text

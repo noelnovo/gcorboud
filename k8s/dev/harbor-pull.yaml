@@ -5,8 +5,8 @@ metadata:
   namespace: gcorboud-dev
 spec:
   vaultAuthRef: gcorboud-dev-auth
-  mount: downops
-  path: gcorboud.pull
+  mount: gcorboud
+  path: gcorboud/harbor-pull
   type: kv-v2
   hmacSecretData: true
   destination:
