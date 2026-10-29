@@ -1,0 +1,37 @@
+{{ define "main" }}
+<main id="contenido">
+  <section class="hero">
+    <div class="hero-image"><img src="{{ site.Params.portrait | relURL }}" width="393" height="404" alt="Retrato artístico de Gisèle Corboud"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Artista · Barcelona</p>
+      <h1>Gisèle Corboud</h1>
+      <p class="hero-lede">Un recorrido por la obra plástica, la literatura y la memoria de una creadora multidisciplinar.</p>
+      <a class="text-link" href="{{ "/biografia/" | relURL }}">Conocer su trayectoria <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="intro-band">
+    <p>Bienvenidos a este portal dedicado al arte: dibujo, pintura, tapiz, grabado, diseño y literatura.</p>
+    <a href="{{ "/galerias/" | relURL }}">Explorar las galerías <span aria-hidden="true">→</span></a>
+  </section>
+  <section class="section-block">
+    <div class="section-heading"><div><p class="eyebrow">Selección</p><h2>Obra visual</h2></div><a class="text-link" href="{{ "/galerias/" | relURL }}">Todas las galerías ↗</a></div>
+    <div class="card-grid">
+      {{ with site.GetPage "section" "galerias" }}{{ range first 6 .RegularPages }}
+      <a class="art-card" href="{{ .RelPermalink }}">{{ with index .Params.gallery_images 0 }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}<span>{{ .Title }}</span></a>
+      {{ end }}{{ end }}
+    </div>
+  </section>
+  <section class="feature-row">
+    <div class="feature-copy"><p class="eyebrow">Escritura</p><h2>Literatura y testimonios</h2><p>El archivo reúne textos, libros y comentarios de lectores, además de las actividades y presentaciones conservadas del portal original.</p><a class="text-link" href="{{ "/literatura/" | relURL }}">Leer más ↗</a></div>
+    <a class="feature-image" href="{{ "/literatura/" | relURL }}"><img src="{{ "/images/art/Literatura/lagrimas%20que%20ahogan_lagrim1.jpg" | relURL }}" alt="Portada de Lágrimas que ahogan" loading="lazy"></a>
+  </section>
+  <section class="section-block news-block">
+    <div class="section-heading"><div><p class="eyebrow">Archivo</p><h2>Blog y eventos</h2></div><a class="text-link" href="{{ "/blog/" | relURL }}">Ver archivo completo ↗</a></div>
+    <div class="news-grid">
+      {{ with site.GetPage "section" "blog" }}{{ range first 3 (sort .RegularPages "Date" "desc") }}
+      <article class="news-card"><time>{{ .Date.Format "2006" }}</time><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></article>
+      {{ end }}{{ end }}
+    </div>
+  </section>
+</main>
+{{ end }}

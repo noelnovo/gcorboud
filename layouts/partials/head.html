@@ -1,0 +1,12 @@
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}{{- $title = printf "%s · %s" .Title site.Title -}}{{- end -}}
+{{- $description := or .Description site.Params.description -}}
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#252323">
+<link rel="icon" href="{{ site.Params.logo | relURL }}" type="image/gif">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

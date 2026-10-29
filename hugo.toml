@@ -1,0 +1,48 @@
+baseURL = "https://gcorboud.com/"
+locale = "es-ES"
+defaultContentLanguage = "es"
+title = "Gisèle Corboud · Arte y literatura"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Portafolio artístico de Gisèle Corboud: obra plástica, literatura, críticas y eventos."
+  email = "gcorboud@gmail.com"
+  portrait = "/images/art/Portadas/bn1%202.jpg"
+  logo = "/images/art/gcorboud.gif"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[[menus.main]]
+  name = "Inicio"
+  url = "/"
+  weight = 10
+[[menus.main]]
+  name = "Galerías"
+  url = "/galerias/"
+  weight = 20
+[[menus.main]]
+  name = "Biografía"
+  url = "/biografia/"
+  weight = 30
+[[menus.main]]
+  name = "Críticas"
+  url = "/criticas/"
+  weight = 40
+[[menus.main]]
+  name = "Literatura"
+  url = "/literatura/"
+  weight = 50
+[[menus.main]]
+  name = "Blog y eventos"
+  url = "/blog/"
+  weight = 60
+[[menus.main]]
+  name = "Fundación"
+  url = "/fundacion/"
+  weight = 70
+[[menus.main]]
+  name = "Contacto"
+  url = "/contacto/"
+  weight = 80

@@ -1,0 +1,35 @@
+# Gisèle Corboud — portafolio en Hugo
+
+Migración ligera del portal `gcorboud.com` a Hugo. Reorganiza el antiguo sitio en galerías de obra, biografía, literatura, críticas y un archivo tipo blog de eventos y comentarios.
+
+## Desarrollo y compilación
+
+Requiere Hugo (probado con Hugo extended 0.169); no necesita Node.js, base de datos ni JavaScript de cliente.
+
+```sh
+hugo server
+hugo --minify
+```
+
+El sitio compilado se genera en `public/` y se puede alojar como archivos estáticos. Las URLs `.html` originales se mantienen mediante aliases.
+
+## Estructura
+
+```text
+content/       páginas, galerías, críticas y publicaciones en Markdown
+layouts/       plantillas Hugo
+assets/css/    estilos responsive
+static/images/ imágenes originales del portafolio
+hugo.toml      menús y configuración
+```
+
+Los textos e imágenes provienen del sitio original y pertenecen a sus respectivos autores. Se han reorganizado para la nueva estructura; algunas erratas del sitio legado pueden mantenerse.
+
+## Alcance y límites
+
+- Se migraron las 32 páginas HTML accesibles que encontró el rastreo, reorganizadas como páginas, galerías, críticas y publicaciones.
+- Se conservaron las imágenes descargadas y las rutas antiguas mediante redirecciones.
+- No se reproducen los enlaces de ejemplo de osCommerce, registro, compra ni recursos `file:///C:/...` que ya estaban rotos en el original.
+- El espacio del lector es un archivo de comentarios, no un formulario activo. Los precios, contactos y afirmaciones del archivo son históricos y no se han verificado como información vigente.
+- Las entradas anuales de 2007–2010 se agrupan por año; el 31 de diciembre usado en sus metadatos es una fecha de ordenación, no la fecha de todos los actos.
+- El diseño se ha reconstruido con fondo oscuro, acentos violeta y un layout responsive; no es una réplica píxel a píxel de las tablas antiguas.

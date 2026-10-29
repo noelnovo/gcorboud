@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="contenido" class="page-main">
+  <header class="page-heading"><p class="eyebrow">Notas y archivo histórico</p><h1>{{ .Title }}</h1><p class="page-description">{{ .Description }}</p></header>
+  <article class="prose">{{ .Content }}</article>
+  <div class="news-grid">{{ range sort .RegularPages "Date" "desc" }}<article class="news-card"><time>{{ .Date.Format "2 January 2006" }}</time><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a class="text-link" href="{{ .RelPermalink }}">Leer publicación ↗</a></article>{{ end }}</div>
+</main>
+{{ end }}
