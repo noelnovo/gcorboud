@@ -1,6 +1,8 @@
 ---
 title: "Archivo del portal original"
 description: "Textos de la portada y referencias históricas conservados de gcorboud.com."
+gallery_images:
+  - "/images/art/Portadas/catalogo3.jpg"
 ---
 
 Este archivo conserva los textos de presentación y las referencias del portal original. Los anuncios, precios, contactos y enlaces son históricos: no constituyen una oferta actual ni una garantía de que los sitios externos sigan disponibles.
@@ -99,4 +101,4 @@ Se han contrastado las 32 páginas HTML accesibles del sitio original. Los texto
 
 Las antiguas direcciones `/criticas/criticacasale.html` y `/talleres en curso y por iniciar.html` devuelven 404 en el sitio original. No se ha podido recuperar contenido de esas direcciones. La crítica de Ramon Casalé sí se conserva desde `/criticas/ramoncasale.html`.
 
-Se conservaron las imágenes de contenido descargadas. En la comprobación de octubre de 2026, las 242 imágenes coincidían byte por byte con el original, incluida una fotografía de los actos de 2008 cuya dirección requiere la codificación Latin-1 de los caracteres acentuados del nombre. Los iconos decorativos de la antigua plantilla y las referencias a archivos locales `file:///C:/...` no forman parte del contenido recuperable del portafolio.
+Se conservaron las imágenes de contenido descargadas. En la comprobación de octubre de 2026, las 242 imágenes coincidían byte por byte con el original, incluida una fotografía de los actos de 2008 cuya dirección requiere la codificación Latin-1 de los caracteres acentuados del nombre. Se restituyeron 26 imágenes que estaban descargadas pero no se mostraban en las páginas migradas; las 242 aparecen ahora en el sitio. Los iconos decorativos de la antigua plantilla y las referencias a archivos locales `file:///C:/...` no forman parte del contenido recuperable del portafolio.

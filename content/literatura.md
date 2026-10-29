@@ -4,6 +4,9 @@ description: "Libros, escritura y proyectos literarios de Gisèle Corboud."
 aliases:
   - "/literatura.html"
 gallery_images:
+  - "/images/art/CARTA A MI MADRE/LIBRO CARTA A MI MADRE WEB.jpg"
+  - "/images/art/Literatura/113-2 300.jpg"
+  - "/images/art/Literatura/INVITACION MISCELANEA.jpg"
 ---
 
 Gisele Corboud Dao
@@ -95,5 +98,4 @@ lugar: Palau Alós, Sala Auditori, calle San Pere mes Baix, Barcelona
 Autores:
 
 Frances Tárrega-prosa, María Guilera-prosa, Adriana Barba-poesía y prosa, Gisèle Corboud-ensayo, Jean Sapeau-poesía Dani Ferré-poesía, Toni gassó-poesía, Frelises-poesía
-
 

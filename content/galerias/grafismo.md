@@ -4,6 +4,8 @@ description: "Trabajos de grafismo publicitario."
 aliases:
   - "/grafismo.html"
 gallery_images:
+  - "/images/art/publicidad/grafismo/articulo 1.jpg"
+  - "/images/art/publicidad/grafismo/artculo 2.jpg"
   - "/images/art/publicidad/grafismo/carta.jpg"
   - "/images/art/publicidad/grafismo/caracebado.jpg"
   - "/images/art/publicidad/grafismo/rostroVitamol.jpg"

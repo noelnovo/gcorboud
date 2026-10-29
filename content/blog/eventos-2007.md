@@ -5,6 +5,8 @@ date: "2007-12-31"
 aliases:
   - "/promocion2007.html"
 gallery_images:
+  - "/images/art/Fundacion/promocion2007_art pronto web_0000.gif"
+  - "/images/art/Actos/mona libro.JPG"
   - "/images/art/Fundacion/promocion2007_j0115834_0001.gif"
   - "/images/art/Fundacion/promocion2007_j0115834_0002.gif"
   - "/images/art/Actos/promocion2007_j0115834.gif"
@@ -341,5 +343,4 @@ VTS 01 1ENTREVISTA MATINS TV VALENCIA A GISELE CORBOUD
 Etrevista a Gisèle Corboud en el programa Matins de la TV Valenciana emitido en directo el 14 de mayo de 2007.
 
 La entrevista gira entorno al problema de la violencia que genera en nuestra sociedad y en las relaciones entre las personas, a si mismo se habla del libro Lagrimas que Ahogan, libro que narra las vivencias y sentimientos de una víctima.
-
 
