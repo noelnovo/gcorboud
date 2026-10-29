@@ -23,14 +23,17 @@ async (page) => {
       const state = await image.evaluate(async image => {
         await image.decode();
         const bounds = image.getBoundingClientRect();
+        const artwork = Boolean(image.closest('.image-grid'));
         return {
           source: image.getAttribute('src'),
           width: image.naturalWidth,
           height: image.naturalHeight,
-          visible: bounds.width > 0 && bounds.height > 0
+          visible: bounds.width > 0 && bounds.height > 0,
+          uniformArtwork: !artwork || (Math.abs(bounds.width / bounds.height - 4 / 3) < 0.01 &&
+            getComputedStyle(image).objectFit === 'contain')
         };
       });
-      if (state.width <= 32 || state.height <= 32 || !state.visible) {
+      if (state.width <= 32 || state.height <= 32 || !state.visible || !state.uniformArtwork) {
         failures.push({ location, ...state });
       }
     } catch (error) {
@@ -85,13 +88,15 @@ async (page) => {
       await page.goto(`${base}/fundacion/`, { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => document.querySelector('.header-enhanced'));
       const toggle = page.locator('.nav-toggle');
-      const closed = !await page.locator('.main-nav').isVisible();
+      const menu = page.locator('.mobile-menu');
+      const navigation = menu.locator('.main-nav');
+      const closed = !await navigation.isVisible();
       const height = await page.locator('.site-header').evaluate(e => e.getBoundingClientRect().height);
       await toggle.click();
-      const expanded = await toggle.getAttribute('aria-expanded') === 'true' &&
-        await page.locator('.main-nav a:visible').count() === 8;
+      const expanded = await menu.evaluate(e => e.open) &&
+        await navigation.locator('a:visible').count() === 8;
       await page.keyboard.press('Escape');
-      const keyboard = !await page.locator('.main-nav').isVisible() &&
+      const keyboard = !await navigation.isVisible() &&
         await toggle.evaluate(e => document.activeElement === e);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       if (!closed || height > 72 || !expanded || !keyboard || overflow) {
@@ -99,9 +104,31 @@ async (page) => {
       }
       mobileNav.push({ width, height, closed, expanded, keyboard, overflow });
     }
+    const nativeContext = await page.context().browser().newContext({
+      javaScriptEnabled: false, viewport: { width: 390, height: 844 }
+    });
+    let noJavaScript;
+    try {
+      const nativePage = await nativeContext.newPage();
+      await nativePage.goto(`${base}/galerias/`, { waitUntil: 'load' });
+      const menu = nativePage.locator('.mobile-menu');
+      const toggle = menu.locator('summary');
+      const closed = !await menu.locator('nav').isVisible();
+      const height = await nativePage.locator('.site-header').evaluate(e => e.getBoundingClientRect().height);
+      await toggle.click();
+      const links = await menu.locator('nav a:visible').count();
+      await toggle.click();
+      const closes = !await menu.locator('nav').isVisible();
+      noJavaScript = { height, closed, links, closes };
+      if (height > 72 || !closed || links !== 8 || !closes) {
+        failures.push({ location: 'Native mobile menu without JavaScript', ...noJavaScript });
+      }
+    } finally {
+      await nativeContext.close();
+    }
     if (blocked) failures.push({ error: `${blocked} artwork requests hit the ad filter` });
     if (failures.length) throw new Error(JSON.stringify(failures));
-    return { covers, galleries, images: galleries.reduce((n, g) => n + g.images, 0), blocked, alignedPhone, mobileNav, failures };
+    return { covers, galleries, images: galleries.reduce((n, g) => n + g.images, 0), blocked, alignedPhone, mobileNav, noJavaScript, failures };
   } finally {
     await page.unroute(pattern);
   }
