@@ -77,7 +77,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .prose p { margin: 0 0 1.1em; }
 .prose h2, .prose h3 { margin: 1.8em 0 .55em; color: #fff; font: 400 26px/1.2 Georgia, "Times New Roman", serif; }
 .prose h3 { font-size: 21px; }
-.prose a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; }
+.prose a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .prose a:hover { color: #fff; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--accent); color: #d9c9df; font: italic 20px/1.55 Georgia, "Times New Roman", serif; }
