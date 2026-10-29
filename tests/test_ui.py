@@ -29,8 +29,10 @@ class UiTests(unittest.TestCase):
             parser.feed(page.read_text())
             for image in parser.images:
                 with self.subTest(page=str(page), image=image.get('src')):
-                    self.assertGreater(int(image['width']), 0)
-                    self.assertGreater(int(image['height']), 0)
+                    # A successful HTTP response is not enough: old template
+                    # spacers/bullets must never become gallery artwork again.
+                    self.assertGreater(int(image['width']), 32)
+                    self.assertGreater(int(image['height']), 32)
                     self.assertIn('alt', image)
             for script in parser.scripts:
                 with self.subTest(page=str(page), script=script.get('src')):

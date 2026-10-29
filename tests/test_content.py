@@ -1,6 +1,7 @@
 """Content regression checks; run with python3 -m unittest discover -s tests."""
 import os
 import re
+import struct
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -49,6 +50,15 @@ class ContentTests(unittest.TestCase):
             for url in re.findall(r'"(/images/[^"\n]+)"', page.read_text()):
                 with self.subTest(page=str(page), image=url):
                     self.assertTrue((ROOT / 'static' / unquote(url).lstrip('/')).is_file())
+
+    def test_legacy_template_spacers_are_not_archived_as_art(self):
+        for image in (ROOT / 'static/images/art').rglob('*.gif'):
+            data = image.read_bytes()
+            if data[:3] == b'GIF':
+                with self.subTest(image=str(image)):
+                    width, height = struct.unpack('<HH', data[6:10])
+                    self.assertGreater(width, 32)
+                    self.assertGreater(height, 32)
 
     @unittest.skipUnless(os.environ.get('PUBLIC_DIR'), 'Set PUBLIC_DIR to check built HTML')
     def test_built_site_internal_links_and_images(self):

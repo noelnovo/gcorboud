@@ -10,23 +10,8 @@ gallery_images:
   - "/images/art/Fundacion/2005111828arte2.jpg"
   - "/images/art/Fundacion/2005111846arte3.jpg"
   - "/images/art/Fundacion/2005111872arte1.jpg"
-  - "/images/art/Fundacion/fundacion_sp_0008.gif"
-  - "/images/art/Fundacion/fundacion_sp_0009.gif"
-  - "/images/art/Fundacion/fundacion_sp_0010.gif"
-  - "/images/art/Fundacion/fundacion_sp_0011.gif"
-  - "/images/art/Fundacion/fundacion_sp_0012.gif"
-  - "/images/art/Fundacion/fundacion_sp_0013.gif"
-  - "/images/art/Fundacion/fundacion_sp_0014.gif"
-  - "/images/art/Fundacion/fundacion_sp_0015.gif"
-  - "/images/art/Fundacion/fundacion_sp_0016.gif"
   - "/images/art/Fundacion/fundacion_63151140074511_0000.jpg"
-  - "/images/art/Fundacion/fundacion_trans_0001.gif"
-  - "/images/art/Fundacion/fundacion_trans_0002.gif"
   - "/images/art/Fundacion/fundacion_2005111872arte1_0000.jpg"
-  - "/images/art/Fundacion/fundacion_au_0001.gif"
-  - "/images/art/Fundacion/fundacion_au_0002.gif"
-  - "/images/art/Fundacion/fundacion_j0115834_0011.gif"
-  - "/images/art/Fundacion/fundacion_j0115834_0012.gif"
 ---
 
 Fundación Gerard Corboud
@@ -432,4 +417,3 @@ www.fbarrie.org
 e-mail:
 
 smihalic@fbarrie.org
-
