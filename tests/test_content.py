@@ -51,6 +51,24 @@ class ContentTests(unittest.TestCase):
                 with self.subTest(page=str(page), image=url):
                     self.assertTrue((ROOT / 'static' / unquote(url).lstrip('/')).is_file())
 
+    def test_gallery_cover_and_images_avoid_ad_filter_paths(self):
+        for page in (ROOT / 'content/galerias').glob('*.md'):
+            if page.name == '_index.md':
+                continue
+            images = re.findall(r'"(/images/[^"\n]+)"', page.read_text())
+            with self.subTest(page=str(page)):
+                self.assertTrue(images, 'A published gallery must have a cover and artwork')
+            for url in images:
+                with self.subTest(page=str(page), image=url):
+                    # EasyList: /publicidad/*$~xmlhttprequest blocks real art too.
+                    self.assertNotIn('/publicidad/', url)
+
+    @unittest.skipUnless(os.environ.get('PUBLIC_DIR'), 'Set PUBLIC_DIR to check built HTML')
+    def test_foundation_phone_is_not_an_ordered_list_marker(self):
+        text = (Path(os.environ['PUBLIC_DIR']) / 'fundacion/index.html').read_text()
+        self.assertIn('href=tel:+34981221525', text.replace('"', ''))
+        self.assertNotRegex(text, r'<ol\s+start=["\']?981221525')
+
     def test_legacy_template_spacers_are_not_archived_as_art(self):
         for image in (ROOT / 'static/images/art').rglob('*.gif'):
             data = image.read_bytes()
