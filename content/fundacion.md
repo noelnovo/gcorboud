@@ -35,10 +35,6 @@ Impresionismo: Obras Maestras del Museo Wallraf Richartz, Fundación Corboud
 
 Contiene la mayor colección de pintura puntillista reunida por el coleccionista de nacionalidad helvética, Gerard Corboud y que actualmente se halla afincada en el Museo Wallraf Richartz de la ciudad alemana de Colonia
 
-Fundación Gerard Corboud
-
-<http://video.dainutekstai.lt/w.php?a=pDiMeT4LA5o>
-
 Gérard J. Corboud:
 
 Empresario de la industria téxtil, oriundo de Friburgo, Suiza, ha dedicado más de cuarenta años de su vida al dibujo, el arte y la pintura.
@@ -436,5 +432,4 @@ www.fbarrie.org
 e-mail:
 
 smihalic@fbarrie.org
-
 
