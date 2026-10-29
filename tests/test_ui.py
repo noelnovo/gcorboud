@@ -53,16 +53,22 @@ class UiTests(unittest.TestCase):
         # Core content is never gated on a JS-enabled root class.
         self.assertNotIn('.js main', css)
 
-    def test_mobile_menu_has_native_controls_and_keyboard_escape(self):
+    def test_mobile_menu_works_without_javascript_and_supports_escape(self):
         layout = (ROOT / 'layouts/baseof.html').read_text()
         script = (ROOT / 'assets/js/site.js').read_text()
         css = (ROOT / 'assets/css/main.css').read_text()
-        self.assertIn('<button class="nav-toggle" type="button"', layout)
-        self.assertIn('aria-controls="navegacion-principal"', layout)
-        self.assertIn('id="navegacion-principal"', layout)
+        self.assertIn('<details class="mobile-menu">', layout)
+        self.assertIn('<summary class="nav-toggle">Menú</summary>', layout)
+        self.assertNotIn('<details class="mobile-menu" open', layout)
         self.assertIn("event.key === 'Escape'", script)
         self.assertIn('toggle.focus()', script)
-        self.assertIn('.header-enhanced.menu-open .main-nav', css)
+        self.assertIn('.mobile-menu[open] .main-nav', css)
+
+    def test_artwork_uses_consistent_enlarged_frames(self):
+        css = (ROOT / 'assets/css/main.css').read_text()
+        self.assertIn('.image-grid .media-frame { aspect-ratio: 4 / 3; }', css)
+        self.assertIn('.image-grid .media-frame img { position: absolute; inset: 0; width: 100%; height: 100%; }', css)
+        self.assertIn('.card-grid, .image-grid { grid-template-columns: 1fr; }', css)
 
 
 if __name__ == '__main__':

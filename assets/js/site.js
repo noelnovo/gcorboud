@@ -8,13 +8,14 @@
     let pending = false;
 
     const show = () => header.classList.remove('header-hidden');
-    const toggle = header.querySelector('.nav-toggle');
-    const nav = header.querySelector('.main-nav');
+    const menu = header.querySelector('.mobile-menu');
+    const toggle = menu?.querySelector('.nav-toggle');
+    const nav = menu?.querySelector('.main-nav');
     const compact = window.matchMedia('(max-width: 1060px)');
     const setMenu = open => {
       header.classList.toggle('menu-open', open);
+      if (menu) menu.open = open;
       if (toggle) {
-        toggle.setAttribute('aria-expanded', String(open));
         toggle.textContent = open ? 'Cerrar' : 'Menú';
       }
       if (open) show();
@@ -33,7 +34,7 @@
       const delta = y - previousY;
       previousY = y;
 
-      if (y <= height || header.classList.contains('menu-open') || header.contains(document.activeElement)) {
+      if (y <= height || menu?.open || header.contains(document.activeElement)) {
         distance = 0;
         show();
         return;
@@ -52,11 +53,14 @@
 
     measure();
     header.classList.add('header-enhanced');
-    if (toggle && nav) {
-      toggle.hidden = false;
-      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    if (menu && toggle && nav) {
+      menu.addEventListener('toggle', () => {
+        header.classList.toggle('menu-open', menu.open);
+        toggle.textContent = menu.open ? 'Cerrar' : 'Menú';
+        if (menu.open) show();
+      });
       header.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+        if (event.key === 'Escape' && menu.open) {
           setMenu(false);
           toggle.focus();
         }
