@@ -85,16 +85,6 @@ Dibujo
 
 <http://www.artistasdelatierra.com/artistas/gcorboud>
 
-2008
-
-<http://www.artsalud.biz/exposicion_virtual.php>
-
-<http://www.artsalud.org/>
-
-2009
-
-<http://www.calbosquer.com/eventos/exposicion%20contra%20la%20violencia.html>
-
 2010 PRESENTACIÓNCALABAZA DE LA ARMONÍA
 
 SALÓN DEDICADO A LA MODA, DISEÑO Y ARTE Hotel Silken, Madrid-ESPAÑA
@@ -110,5 +100,4 @@ GALERIA VIERIA PORTUENSE, OPORTO-PORTUGAL
 OTROS: CATALUÑA: MUSEO ABELLO, TAPIZ Y GRABADO
 
 GUINEA ECUATORIAL: MUSEO NACIONAL, TAPIZ
-
 

@@ -5,6 +5,10 @@ aliases:
   - "/criticas/ramoncasale.html"
 ---
 
+Ramon Casalé i Soler · marzo de 2011 · exposición «Armonía», Galería d'Art Marga A. Sennacheribbo, Barcelona.
+
+Crítico de Arte y miembro de la Asociación Internacional de Crítics d'Art (A.I.C.A.) y del Consell Internacional de Museus (I.C.O.M.), según el índice de críticas del portal original.
+
 GISÈLE CORBOUD. LA ARMONÍA DEL COLOR
 
 “ Cada cual llama bello o lo que es expresión visible de lo que es agradable (útil), o despierta los recuerdos o aparece habitualmente ligado a ello”.
