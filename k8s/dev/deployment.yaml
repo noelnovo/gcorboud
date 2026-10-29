@@ -17,7 +17,7 @@ spec:
         - name: harbor-pull
       containers:
         - name: web
-          image: registry.int.downops.win/gcorboud/gcorboud:dev-0.1.0-bootstrap
+          image: registry.int.downops.win/gcorboud/gcorboud:dev-0.1.0-1a8ea905
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
