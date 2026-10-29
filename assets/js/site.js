@@ -65,13 +65,11 @@
           toggle.focus();
         }
       });
-      nav.addEventListener('click', event => {
-        if (event.target.closest('a')) setMenu(false);
-      });
-      header.addEventListener('focusout', () => {
-        queueMicrotask(() => {
-          if (!header.contains(document.activeElement)) setMenu(false);
-        });
+      // Touch browsers can temporarily focus <body> between blur and click.
+      // Only a known next focus target outside the header means keyboard exit.
+      // Keep native links available until the browser has navigated away.
+      header.addEventListener('focusout', event => {
+        if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
       });
       document.addEventListener('pointerdown', event => {
         if (!header.contains(event.target)) setMenu(false);
