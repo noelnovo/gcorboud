@@ -4,6 +4,8 @@ description: "Ilustraciones médicas y científicas."
 aliases:
   - "/ilustracionm.html"
 gallery_images:
+  - "/images/art/publicidad/ilustracion/aparato resp.jpg"
+  - "/images/art/publicidad/ilustracion/anatomia 1.jpg"
   - "/images/art/publicidad/ilustracion/aparatocirculatorio.jpg"
   - "/images/art/publicidad/ilustracion/equeleto1.jpg"
   - "/images/art/publicidad/ilustracion/circulator.jpg"

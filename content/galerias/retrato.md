@@ -4,6 +4,7 @@ description: "Retratos."
 aliases:
   - "/retrato.html"
 gallery_images:
+  - "/images/art/Pintura/RETRATO.jpg"
   - "/images/art/Dibujo/retrato/Autoretrato.JPG"
   - "/images/art/Dibujo/retrato/retratod.jpg"
   - "/images/art/Dibujo/retrato/luis.jpg"

@@ -13,12 +13,15 @@ class References(HTMLParser):
     def __init__(self):
         super().__init__()
         self.urls = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
             if value and ((tag == 'a' and key == 'href') or
                           (tag == 'img' and key == 'src')):
                 self.urls.append(value)
+                if tag == 'img':
+                    self.images.append(value)
 
 
 class ContentTests(unittest.TestCase):
@@ -50,9 +53,11 @@ class ContentTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get('PUBLIC_DIR'), 'Set PUBLIC_DIR to check built HTML')
     def test_built_site_internal_links_and_images(self):
         public = Path(os.environ['PUBLIC_DIR']).resolve()
+        displayed_images = set()
         for page in public.rglob('*.html'):
             parser = References()
             parser.feed(page.read_text())
+            displayed_images.update(unquote(url) for url in parser.images)
             for url in parser.urls:
                 parts = urlsplit(url)
                 if parts.scheme or parts.netloc or not parts.path:
@@ -63,6 +68,11 @@ class ContentTests(unittest.TestCase):
                     target /= 'index.html'
                 with self.subTest(page=str(page.relative_to(public)), url=url):
                     self.assertTrue(target.is_file(), str(target))
+        for image in (ROOT / 'static/images/art').rglob('*'):
+            if image.is_file():
+                with self.subTest(archived_image=str(image)):
+                    self.assertIn('/' + image.relative_to(ROOT / 'static').as_posix(),
+                                  displayed_images, 'Archived image is not displayed on any page')
 
 
 if __name__ == '__main__':

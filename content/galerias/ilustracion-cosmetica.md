@@ -4,6 +4,7 @@ description: "Ilustraciones de temática cosmética."
 aliases:
   - "/ilustracionE.html"
 gallery_images:
+  - "/images/art/publicidad/ilustracion/cempel 1.jpg"
   - "/images/art/publicidad/ilustracion/expresiones1cem.jpg"
   - "/images/art/publicidad/ilustracion/expresionescem.jpg"
   - "/images/art/publicidad/ilustracion/cemlibro1.jpg"

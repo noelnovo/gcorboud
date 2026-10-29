@@ -4,6 +4,15 @@ description: "Una serie de piezas inspiradas en los nueve palacios del Feng Shui
 aliases:
   - "/kuas.html"
 gallery_images:
+  - "/images/art/Kuas/9 comprimida 100.JPG"
+  - "/images/art/Kuas/2 buena 100.JPG"
+  - "/images/art/Kuas/3c 100.JPG"
+  - "/images/art/Kuas/KUA 9.JPG"
+  - "/images/art/Kuas/7 comprimida 100.JPG"
+  - "/images/art/Kuas/6 100.JPG"
+  - "/images/art/Kuas/5 comprimida 100.JPG"
+  - "/images/art/Kuas/8 comprimida 100.JPG"
+  - "/images/art/Pintura/kuas/252.JPG"
   - "/images/art/Kuas/DSCN0076.JPG"
   - "/images/art/Kuas/kUA.JPG"
 ---
