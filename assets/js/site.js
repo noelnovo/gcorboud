@@ -8,6 +8,17 @@
     let pending = false;
 
     const show = () => header.classList.remove('header-hidden');
+    const toggle = header.querySelector('.nav-toggle');
+    const nav = header.querySelector('.main-nav');
+    const compact = window.matchMedia('(max-width: 1060px)');
+    const setMenu = open => {
+      header.classList.toggle('menu-open', open);
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Cerrar' : 'Menú';
+      }
+      if (open) show();
+    };
     const measure = () => {
       height = header.getBoundingClientRect().height;
       document.documentElement.style.setProperty('--header-height', `${height}px`);
@@ -22,7 +33,7 @@
       const delta = y - previousY;
       previousY = y;
 
-      if (y <= height || header.contains(document.activeElement)) {
+      if (y <= height || header.classList.contains('menu-open') || header.contains(document.activeElement)) {
         distance = 0;
         show();
         return;
@@ -41,6 +52,28 @@
 
     measure();
     header.classList.add('header-enhanced');
+    if (toggle && nav) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+      header.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && header.classList.contains('menu-open')) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+      header.addEventListener('focusout', () => {
+        queueMicrotask(() => {
+          if (!header.contains(document.activeElement)) setMenu(false);
+        });
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+      compact.addEventListener('change', () => setMenu(false));
+    }
     if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
     else window.addEventListener('resize', measure, { passive: true });
 
@@ -55,6 +88,7 @@
     window.addEventListener('pageshow', () => {
       previousY = Math.max(0, window.scrollY);
       distance = 0;
+      setMenu(false);
       show();
     });
   }

@@ -53,6 +53,17 @@ class UiTests(unittest.TestCase):
         # Core content is never gated on a JS-enabled root class.
         self.assertNotIn('.js main', css)
 
+    def test_mobile_menu_has_native_controls_and_keyboard_escape(self):
+        layout = (ROOT / 'layouts/baseof.html').read_text()
+        script = (ROOT / 'assets/js/site.js').read_text()
+        css = (ROOT / 'assets/css/main.css').read_text()
+        self.assertIn('<button class="nav-toggle" type="button"', layout)
+        self.assertIn('aria-controls="navegacion-principal"', layout)
+        self.assertIn('id="navegacion-principal"', layout)
+        self.assertIn("event.key === 'Escape'", script)
+        self.assertIn('toggle.focus()', script)
+        self.assertIn('.header-enhanced.menu-open .main-nav', css)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -116,17 +116,11 @@ IMPRESIONISMO. OBRAS MAESTRAS DEL MUSEO WALLRAF-RICHARTZ-FUNDACIÓN CORBOUD
 
 Exposición de pintura.
 
-Lugar:
+**Lugar:** Fundación Pedro Barrié de la Maza. Cantón Grande, 9. La Coruña.
 
-Fundación Pedro Barrié de la Maza. Cantón Grande, 9. La Coruña.
+**Teléfono:** [981 221 525](tel:+34981221525).
 
-Teléfono:
-
-981221525.
-
-Fecha:
-
-Hasta el 5 de febrero de 2005.
+**Fecha:** Hasta el 5 de febrero de 2005.
 
 La Fundación Pedro Barrié de la Maza presenta una interesante exposición que recoge una selección de obras impresionistas pertenecientes al la Museo Wallraf-Richartz- Fundación Corboud, el más antiguo de Colonia.
 

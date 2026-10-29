@@ -105,4 +105,6 @@ Se compararon los 242 archivos de imagen descargados con el original y todos coi
 
 La revisión visual posterior detectó que el recuento inicial incluía por error 39 separadores transparentes de 1×1 píxel e iconos decorativos de 15×15 píxeles de la plantilla antigua, que generaban casillas vacías en las galerías. Se retiraron esos archivos y sus casillas: no eran obras ni fotografías perdidas. Se conservan 203 archivos de imagen, incluido el logotipo; las 202 imágenes del contenido se pueden decodificar y mostrar en el navegador. No ha sido necesario descartar ninguna obra o fotografía por ser irrecuperable.
 
+Se volvieron a recuperar con Playwright las 176 imágenes de las 14 galerías desde `gcorboud.com`. Las 77 imágenes de diseño se sirven desde una ruta neutra para evitar el falso positivo de EasyList sobre la antigua carpeta denominada «publicidad», que impedía cargar cinco galerías y sus portadas en navegadores con ese filtro. Se conservaron las 14 galerías, al poder recuperar todas sus imágenes.
+
 Los iconos decorativos de la antigua plantilla y las referencias a archivos locales `file:///C:/...` no forman parte del contenido del portafolio.

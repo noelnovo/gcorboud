@@ -9,7 +9,8 @@
         <img src="{{ site.Params.logo | relURL }}" width="263" height="85" alt="Gcorboud">
         <span>Arte · literatura · memoria</span>
       </a>
-      <nav class="main-nav" aria-label="Navegación principal">
+      <button class="nav-toggle" type="button" aria-controls="navegacion-principal" aria-expanded="false" hidden>Menú</button>
+      <nav id="navegacion-principal" class="main-nav" aria-label="Navegación principal">
         {{ range site.Menus.main }}<a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
       </nav>
     </header>
