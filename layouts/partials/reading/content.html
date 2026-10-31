@@ -1,0 +1,36 @@
+{{- $kind := "story" -}}{{- $slug := "" -}}{{- with .File }}{{ $slug = .ContentBaseName }}{{ end -}}
+{{- if .IsSection }}{{ $kind = "archive" }}
+{{- else if eq $slug "biografia" }}{{ $kind = "biography" }}
+{{- else if eq $slug "literatura" }}{{ $kind = "literature" }}
+{{- else if eq $slug "fundacion" }}{{ $kind = "foundation" }}
+{{- else if eq $slug "contacto" }}{{ $kind = "contact" }}
+{{- else if eq $slug "archivo-original" }}{{ $kind = "original" }}
+{{- else if eq $slug "espacio-del-lector" }}{{ $kind = "readers" }}
+{{- else if eq $slug "kuas-proteccion" }}{{ $kind = "kuas" }}
+{{- else if eq $slug "calabazas-de-la-armonia" }}{{ $kind = "craft" }}
+{{- else if eq .Section "criticas" }}{{ $kind = "criticism" }}
+{{- else if eq .Section "galerias" }}{{ $kind = "gallery" }}
+{{- else if hasPrefix $slug "eventos-" }}{{ $kind = "events" }}{{ end -}}
+{{- $data := dict "page" . "kind" $kind "slug" $slug "blocks" (partial "reading/blocks.html" .) "ids" (newScratch) -}}
+{{- $body := "" -}}
+{{- if eq $kind "biography" }}{{ $body = partial "reading/biography.html" $data }}
+{{- else if eq $kind "kuas" }}{{ $body = partial "reading/kuas.html" $data }}
+{{- else if eq $kind "readers" }}{{ $body = partial "reading/readers.html" $data }}
+{{- else if eq $kind "contact" }}{{ $body = partial "reading/contact.html" $data }}
+{{- else }}{{ $body = partial "reading/story.html" $data }}{{ end -}}
+{{- $body = partial "reading/readable-paragraphs.html" $body -}}
+{{- $headings := findRE "<h2 id=\"[^\"]+\"[^>]*>[\\s\\S]*?</h2>" $body -}}
+{{- if eq $kind "kuas" }}{{ $headings = findRE "<h3 id=\"[^\"]+\"[^>]*>[\\s\\S]*?</h3>" $body }}{{ end -}}
+<div class="reading-layout{{ if ge (len $headings) 3 }} reading-layout--indexed{{ end }}">
+  {{ if ge (len $headings) 3 }}
+    <aside class="reading-sidebar" aria-label="Secciones de {{ .Title }}">
+      <nav class="reading-index reading-index--desktop" aria-label="En esta página">
+        <p class="reading-index-title">En esta página</p>{{ partial "reading/index-links.html" $headings }}
+      </nav>
+      <details class="reading-index reading-index--mobile">
+        <summary>En esta página</summary><nav aria-label="En esta página">{{ partial "reading/index-links.html" $headings }}</nav>
+      </details>
+    </aside>
+  {{ end }}
+  <article class="prose prose--{{ $kind }}">{{ $body | safeHTML }}</article>
+</div>

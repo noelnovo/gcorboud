@@ -12,13 +12,17 @@ site_test:
   image:
     name: hugomods/hugo:dart-sass-0.165.0
     entrypoint: [""]
+  before_script:
+    - apk add --no-cache python3
   script:
     - hugo --minify --baseURL https://gcorboud.int.downops.win/ --destination public
     - test -s public/index.html
     - test -s public/robots.txt
     - test -s public/galerias/index.html
     - test -s public/blog/index.html
+    - PUBLIC_DIR=public python3 -m unittest discover -s tests
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_PIPELINE_SOURCE != "schedule" && ($CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main")'
 
 renew_vault_ci_token:

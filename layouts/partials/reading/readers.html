@@ -1,0 +1,17 @@
+{{ $page := .page }}{{ $open := false }}{{ $body := slice }}{{ $ferran := false }}
+{{ range $i, $block := .blocks }}
+  {{ $metadata := or (findRE "^(Date:|Fecha:)" $block) (eq $block "Respuesta al anterior comentario:") }}
+  {{ if $metadata }}
+    {{ if $body }}{{ partial "reading/reader-body.html" (dict "page" $page "blocks" $body "ferran" $ferran) }}{{ $body = slice }}{{ end }}
+    {{ if $open }}</section>{{ end }}
+    {{ $ferran = in $block "De: Ferran" }}
+    <section class="reader-comment{{ if eq $block "Respuesta al anterior comentario:" }} reader-reply{{ end }}">
+      {{ $metadataText := replaceRE "(CommentsFrom:|ComentariosDe:|Comentarios:|Time:|Hora:|De:|Comments)" " $1" $block }}
+      <h2 id="comentario-{{ $i }}" class="comment-meta">{{ replaceRE "(CommentsFrom:|ComentariosDe:|Comentarios:|Date:|Time:|Fecha:|Hora:|De:|Comments)" "<span class=\"comment-field\">$1</span>" (htmlEscape $metadataText) | safeHTML }}</h2>
+    {{ $open = true }}
+  {{ else }}
+    {{ $body = $body | append $block }}
+  {{ end }}
+{{ end }}
+{{ if $body }}{{ partial "reading/reader-body.html" (dict "page" $page "blocks" $body "ferran" $ferran) }}{{ end }}
+{{ if $open }}</section>{{ end }}

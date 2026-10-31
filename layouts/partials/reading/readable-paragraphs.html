@@ -1,0 +1,24 @@
+{{- $html := . -}}
+{{- /* Keep inline markup and quotations intact. Only long, plain narrative
+      paragraphs get visual paragraph breaks at existing sentence boundaries.
+      The rendered characters are reused verbatim, never paraphrased. */ -}}
+{{- range findRE "<p>[^<]{800,}</p>" $html -}}
+  {{- $original := . -}}
+  {{- $text := strings.TrimSuffix "</p>" (strings.TrimPrefix "<p>" $original) -}}
+  {{- $marked := replaceRE "([.!?][”\"']?)([\\t\\n ]+)([A-ZÀ-Ü¿¡])" "$1$2__GCORBOUD_READING_BOUNDARY__$3" $text -}}
+  {{- $chunks := slice -}}{{- $buffer := "" -}}
+  {{- range split $marked "__GCORBOUD_READING_BOUNDARY__" -}}
+    {{- $buffer = printf "%s%s" $buffer . -}}
+    {{- if ge (len $buffer) 480 }}{{ $chunks = $chunks | append $buffer }}{{ $buffer = "" }}{{ end -}}
+  {{- end -}}
+  {{- if $buffer -}}
+    {{- if and (lt (len $buffer) 160) (gt (len $chunks) 0) -}}
+      {{- $last := sub (len $chunks) 1 -}}
+      {{- $chunks = (first $last $chunks) | append (printf "%s%s" (index $chunks $last) $buffer) -}}
+    {{- else }}{{ $chunks = $chunks | append $buffer }}{{ end -}}
+  {{- end -}}
+  {{- $replacement := "" -}}
+  {{- range $chunks }}{{ $replacement = printf "%s<p>%s</p>" $replacement . }}{{ end -}}
+  {{- $html = replace $html $original $replacement -}}
+{{- end -}}
+{{- return ($html | safeHTML) -}}

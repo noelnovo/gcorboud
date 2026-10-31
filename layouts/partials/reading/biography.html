@@ -1,0 +1,21 @@
+{{ $page := .page }}{{ $ids := .ids }}{{ $mode := "story" }}{{ $listOpen := false }}
+{{ range .blocks }}
+  {{ if hasPrefix . "## " }}
+    {{ if $listOpen }}{{ if eq $mode "education" }}</ul>{{ else }}</ol>{{ end }}{{ $listOpen = false }}{{ end }}
+    {{ partial "reading/heading.html" (dict "page" $page "ids" $ids "text" . "level" 2) }}
+    {{ if eq . "## Educación" }}{{ $mode = "education" }}<ul class="education-list">{{ $listOpen = true }}
+    {{ else if eq . "## Exposiciones" }}{{ $mode = "timeline" }}<ol class="career-timeline">{{ $listOpen = true }}
+    {{ else }}{{ $mode = "story" }}{{ end }}
+  {{ else if eq $mode "education" }}
+    <li>{{ $page.RenderString (dict "display" "inline") . }}</li>
+  {{ else if eq $mode "timeline" }}
+    {{ $year := "" }}{{ with findRE "^[0-9]{4}" . 1 }}{{ $year = index . 0 }}{{ end }}
+    <li class="timeline-entry{{ if not $year }} timeline-continuation{{ end }}">
+      {{ if $year }}<time class="timeline-year">{{ $year }}</time>{{ else }}<span class="timeline-year" aria-hidden="true"></span>{{ end }}
+      <div>{{ $page.RenderString (dict "display" "inline") (cond (ne $year "") (strings.TrimPrefix $year .) .) }}</div>
+    </li>
+  {{ else }}
+    {{ partial "reading/paragraph.html" (dict "page" $page "text" . "class" "reading-lede") }}
+  {{ end }}
+{{ end }}
+{{ if $listOpen }}{{ if eq $mode "education" }}</ul>{{ else }}</ol>{{ end }}{{ end }}
