@@ -1,0 +1,8 @@
+{{- $text := replaceRE "^#{1,6}\\s+" "" .text -}}
+{{- $base := anchorize $text -}}
+{{- $count := default 0 (.ids.Get $base) -}}
+{{- .ids.Set $base (add $count 1) -}}
+{{- $id := $base -}}
+{{- if $count }}{{ $id = printf "%s-%d" $base $count }}{{ end -}}
+{{- $tag := printf "h%d" .level -}}
+{{ printf "<%s id=\"%s\" class=\"%s\">" $tag $id (default "" .class) | safeHTML }}{{ .page.RenderString (dict "display" "inline") $text }}{{ printf "</%s>" $tag | safeHTML }}

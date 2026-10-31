@@ -79,19 +79,117 @@ main :target, main :focus { scroll-margin-top: calc(var(--header-height) + 16px)
 .news-card p, .listing-card p { color: #cbc4c7; font-size: 14px; }
 
 .page-main { min-height: 60vh; padding: 58px 0 80px; }
-.page-heading { max-width: 900px; margin: 0 auto 34px; padding: 0 20px 27px; border-bottom: 1px solid var(--line); text-align: center; }
+.page-heading { max-width: 1070px; margin: 0 auto 40px; padding: 0 0 28px; border-bottom: 1px solid var(--line); text-align: left; }
 .page-heading .eyebrow { margin: 0; }
 .page-heading h1 { margin: 9px 0 12px; font: 400 clamp(38px, 6vw, 68px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
-.page-description { max-width: 700px; margin: 0 auto; color: var(--muted); font: 400 19px/1.5 Georgia, "Times New Roman", serif; }
-.prose { max-width: 900px; margin: 0 auto 40px; color: #e4dfe1; font-size: 16px; line-height: 1.8; }
+.page-description { max-width: 60ch; margin: 0; color: var(--muted); font: 400 20px/1.55 Georgia, "Times New Roman", serif; }
+.prose { width: 100%; min-width: 0; max-width: 70ch; margin: 0 auto 40px; color: #e4dfe1; font-size: 18px; line-height: 1.75; overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.1em; }
-.prose h2, .prose h3 { margin: 1.8em 0 .55em; color: #fff; font: 400 26px/1.2 Georgia, "Times New Roman", serif; }
-.prose h3 { font-size: 21px; }
+.prose h2, .prose h3, .prose h4 { margin: 2em 0 .75em; color: #fff; font: 400 30px/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
+.prose h3 { font-size: 24px; }
+.prose h4 { font-size: 20px; }
 .prose a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .prose a:hover { color: #fff; }
 .prose ul, .prose ol { padding-left: 1.4em; }
 .prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--accent); color: #d9c9df; font: italic 20px/1.55 Georgia, "Times New Roman", serif; }
+
+/* Reading formats follow the content's role, not a uniform paragraph wall.
+   All source Markdown, dates, names, figures, links and artwork stay intact. */
+.reading-layout { max-width: 1190px; margin-inline: auto; }
+.reading-layout--indexed { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(30px, 4vw, 64px); align-items: start; }
+.reading-layout--indexed .prose { margin-inline: 0; }
+.reading-sidebar { position: sticky; top: calc(var(--header-height) + 24px); min-width: 0; }
+.reading-index { padding: 18px 0; border-top: 2px solid var(--accent-soft); font-size: 14px; line-height: 1.5; }
+.reading-index--desktop { max-height: calc(100dvh - var(--header-height) - 48px); overflow-y: auto; }
+.reading-index--mobile { display: none; }
+.reading-index-title { margin: 0 0 14px; color: var(--text); font-weight: 700; }
+.reading-index ul { margin: 0; padding: 0; list-style: none; }
+.reading-index li + li { margin-top: 10px; }
+.reading-index a { display: block; color: var(--muted); overflow-wrap: anywhere; }
+.reading-index a:hover, .reading-index a:focus-visible { color: var(--accent-soft); }
+.reading-index summary { min-height: 44px; padding-block: 10px; font-weight: 700; cursor: pointer; }
+.reading-index summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.prose .reading-lede { font: 400 22px/1.65 Georgia, "Times New Roman", serif; color: var(--text); margin-bottom: 1.5em; }
+.prose .source-line { margin: 0 0 1.4em; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.prose .document-signature { margin-top: 1.5em; color: var(--accent-soft); font-size: 15px; font-weight: 700; }
+.prose .source-line + h2 { margin-top: 1em; }
+.prose--biography > h2:first-child { margin-bottom: 18px; color: var(--muted); font: 700 15px/1.5 Arial, Helvetica, sans-serif; }
+.prose--biography > h2:first-child + h2 { margin-top: 0; }
+.reading-list dl { margin: 1.5em 0; }
+.reading-list dt { font-weight: 700; }
+.reading-list dd { margin: .5em 0 1.2em; }
+.prose .document-quotation { margin: 30px 0; padding: 8px 0 8px 24px; font-size: 22px; line-height: 1.65; }
+.document-quotation p:last-child { margin-bottom: 0; }
+.prose .archive-note { padding: 20px 24px; border-left: 2px solid var(--accent-soft); background: var(--ink-deep); color: var(--muted); font-size: 16px; line-height: 1.7; }
+.prose--gallery { max-width: 60ch; margin-bottom: 28px; }
+.prose--gallery .reading-lede { font-size: 22px; }
+.intro-band p { max-width: 62ch; line-height: 1.6; }
+.feature-copy p:not(.eyebrow) { font-size: 18px; line-height: 1.7; }
+.news-card p, .listing-card p { font-size: 16px; line-height: 1.65; }
+.news-card time { letter-spacing: .02em; font-size: 13px; }
+
+.prose .education-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; margin: 22px 0 36px; padding: 0; list-style: none; }
+.education-list li { padding: 10px 0 10px 16px; border-left: 2px solid var(--line); }
+.prose .career-timeline { margin: 24px 0 0; padding: 0; list-style: none; }
+.timeline-entry { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.timeline-year { color: var(--accent-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.timeline-continuation { padding-top: 0; padding-bottom: 14px; border-top: 0; }
+.timeline-entry a { overflow-wrap: anywhere; }
+
+.prose--kuas { max-width: none; }
+.prose--kuas > p { max-width: 70ch; }
+.kua-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+.kua-sheet { min-width: 0; padding: 22px; border: 1px solid var(--line); background: var(--ink-deep); }
+.prose .kua-sheet h3 { margin: 0 0 20px; color: var(--accent-soft); font-size: 26px; }
+.fact-list { display: grid; grid-template-columns: minmax(6.5em, .42fr) minmax(0, 1fr); gap: 12px 14px; margin: 0; font-size: 15px; line-height: 1.6; }
+.fact-list dt { color: var(--muted); }
+.fact-list dd { margin: 0; color: var(--text); }
+.artist-roster { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 14px 26px; margin: 24px 0 40px; font-size: 16px; }
+.artist-roster dt { font-weight: 700; }
+.artist-roster dd { margin: 0; color: var(--muted); }
+
+.reader-comment { margin-bottom: 42px; padding-top: 22px; border-top: 1px solid var(--line); }
+.prose .comment-meta { margin: 0 0 22px; font: 400 14px/1.8 Arial, Helvetica, sans-serif; text-wrap: wrap; }
+.comment-field { display: inline-block; margin: 0 5px 0 10px; color: var(--accent-soft); font-weight: 700; }
+.comment-field:first-child { margin-left: 0; }
+.reader-reply { padding: 22px 24px 1px; border-top: 0; border-left: 2px solid var(--accent-soft); background: var(--ink-deep); }
+.prose .event-day { margin-top: 2.5em; padding-top: 24px; border-top: 1px solid var(--line); font: 600 22px/1.4 Arial, Helvetica, sans-serif; }
+.prose .event-detail { padding: 14px 18px; border-left: 2px solid var(--accent-soft); background: var(--ink-deep); font-size: 17px; }
+.schedule-entry { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.schedule-time { color: var(--accent-soft); font-weight: 700; font-variant-numeric: tabular-nums; }
+.prose .interview-question { margin-top: 1.8em; color: var(--text); font-weight: 700; }
+.prose .interview-answer { margin-left: 20px; color: #cbc4c7; }
+.contact-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin-top: 26px; }
+.contact-detail { min-width: 0; padding-top: 20px; border-top: 1px solid var(--line); font-style: normal; }
+.contact-detail:last-child { grid-column: 1 / -1; }
+.prose .contact-label { margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+.contact-detail a { display: inline-block; padding-block: 4px; font-size: 19px; }
+
+@media (max-width: 980px) {
+  .reading-layout--indexed { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .reading-layout--indexed .prose { margin-inline: auto; }
+  .reading-sidebar { position: static; }
+  .reading-index--desktop { display: none; }
+  .reading-index--mobile { display: block; padding-block: 0; }
+  .reading-index--mobile[open] nav { padding: 6px 0 18px; }
+}
+@media (max-width: 760px) {
+  .kua-grid, .contact-details, .prose .education-list { grid-template-columns: minmax(0, 1fr); }
+  .contact-detail:last-child { grid-column: auto; }
+  .artist-roster { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .artist-roster dd { margin-bottom: 18px; }
+}
+@media (max-width: 600px) {
+  .prose { font-size: 17px; }
+  .prose .reading-lede { font-size: 21px; }
+  .prose h2 { font-size: 27px; }
+  .prose h3 { font-size: 23px; }
+  .kua-sheet { padding: 18px; }
+  .timeline-entry { grid-template-columns: 3.8rem minmax(0, 1fr); gap: 12px; }
+  .schedule-entry { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; font-size: 16px; }
+  .prose .document-quotation { padding-left: 18px; font-size: 21px; }
+}
 .listing-grid { max-width: 1050px; margin: 34px auto 0; }
 .listing-card { padding: 24px; background: #302d30; border-top: 2px solid var(--accent); }
 .listing-card p.eyebrow { margin: 0; }
@@ -176,4 +274,8 @@ main :target, main :focus { scroll-margin-top: calc(var(--header-height) + 16px)
   .media-placeholder, .media-error { display: none; }
   .media-frame.is-error img { opacity: 1; }
   .prose, .page-heading h1 { color: #000; }
+  .reading-sidebar { display: none; }
+  .reading-layout--indexed { display: block; }
+  .kua-sheet, .prose .archive-note, .reader-reply, .prose .event-detail { background: transparent; border-color: #aaa; }
+  .prose :is(p, h2, h3, h4, dt, dd, time, span) { color: #000; }
 }

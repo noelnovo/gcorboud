@@ -1,7 +1,7 @@
 {{ define "main" }}
 <main id="contenido" class="page-main">
   <header class="page-heading"><p class="eyebrow">{{ if .Date }}{{ .Date.Format "2 January 2006" }}{{ else }}Archivo de Gisèle Corboud{{ end }}</p><h1>{{ .Title }}</h1>{{ with .Description }}<p class="page-description">{{ . }}</p>{{ end }}</header>
-  <article class="prose">{{ .Content }}</article>
+  {{ partial "reading/content.html" . }}
   {{ partial "image-grid.html" . }}
 </main>
 {{ end }}

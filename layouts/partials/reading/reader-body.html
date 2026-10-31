@@ -1,0 +1,15 @@
+{{- $blocks := .blocks -}}
+{{- if .ferran -}}
+  {{- $blocks = slice -}}{{- $buffer := "" -}}
+  {{- $starts := slice "No sabría precisarte" "Lo primero que quiero" "Te dije que era" "Por otra parte" "Sigo sin comprender" "Creo que las personas" "No sé si será" "Quizás sea precisamente" -}}
+  {{- range .blocks -}}
+    {{- $text := . -}}{{- $start := false -}}
+    {{- range $starts }}{{ if hasPrefix $text . }}{{ $start = true }}{{ end }}{{ end -}}
+    {{- if and $start $buffer }}{{ $blocks = $blocks | append $buffer }}{{ $buffer = "" }}{{ end -}}
+    {{- $buffer = strings.TrimSpace (printf "%s %s" $buffer $text) -}}
+  {{- end -}}
+  {{- if $buffer }}{{ $blocks = $blocks | append $buffer }}{{ end -}}
+{{- end -}}
+{{- /* Render each complete comment in one pass: typographic quotation marks
+      can span paragraphs and must remain identical to the original. */ -}}
+{{- .page.RenderString (dict "display" "block") (delimit $blocks "\n\n") -}}

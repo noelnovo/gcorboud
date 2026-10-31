@@ -1,0 +1,14 @@
+{{- $result := slice -}}{{- $skip := 0 -}}
+{{- range $i, $block := .blocks -}}
+  {{- if gt $skip 0 -}}{{- $skip = sub $skip 1 -}}
+  {{- else -}}
+    {{- $count := default 1 (index $.joins $block) -}}
+    {{- $merged := $block -}}
+    {{- if gt $count 1 -}}
+      {{- range after (add $i 1) (first (add $i $count) $.blocks) -}}{{ $merged = printf "%s %s" $merged . }}{{ end -}}
+      {{- $skip = sub $count 1 -}}
+    {{- end -}}
+    {{- $result = $result | append $merged -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}
