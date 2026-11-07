@@ -99,7 +99,7 @@ write_dev_manifest:
       curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
         --resolve argocd.int.downops.win:443:10.2.0.10 \
         -H "Content-Type: application/json" -H "X-Gitlab-Event: Push Hook" \
-        --data-binary '{"object_kind":"push","ref":"refs/heads/dev","project":{"web_url":"https://10.2.0.11/root/gcorboud","git_ssh_url":"ssh://git@10.2.0.11:2222/root/gcorboud.git"},"repository":{"url":"ssh://git@10.2.0.11:2222/root/gcorboud.git"}}' \
+        --data-binary '{"object_kind":"push","ref":"refs/heads/dev","project":{"web_url":"https://10.2.0.11/gcorboud/gcorboud","git_ssh_url":"ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git"},"repository":{"url":"ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git"}}' \
         https://argocd.int.downops.win/api/webhook
       GITHUB_DATA="$(curl --fail --silent --show-error --connect-timeout 10 --max-time 30 -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/gcorboud/data/gcorboud/github")"
       umask 077
