@@ -19,7 +19,7 @@
 .buenos-dias-entry { padding-block: 28px; border-bottom: 1px solid var(--line); }
 .buenos-dias-entry:first-child { padding-top: 0; }
 .buenos-dias-entry time { color: var(--muted); font-size: 14px; }
-.buenos-dias-entry h2 { margin: 8px 0 16px; font: 400 clamp(26px, 4vw, 36px)/1.2 Georgia, serif; }
+.buenos-dias-entry h2 { margin: 6px 0 0; font: 400 clamp(26px, 4vw, 36px)/1.2 Georgia, serif; }
 .buenos-dias-entry p { color: var(--text); font-size: 18px; }
 .buenos-dias-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .buenos-dias-pagination { display: flex; justify-content: space-between; gap: 24px; padding-top: 32px; }
