@@ -1,5 +1,6 @@
 """Offline production boundary and exact Vault audience/read-set contracts."""
 import json
+import ipaddress
 import os
 from pathlib import Path
 import secrets
@@ -57,6 +58,15 @@ class DeliveryTests(unittest.TestCase):
             config = (ROOT / "deploy/nginx.conf").read_text()
             self.assertIn("location ^~ /v1/ { return 404; }", config)
             self.assertNotIn("8443", config)
+
+    def test_scoped_keycloak_aliases_keep_public_tls_name(self):
+        if self.site == "gcorboud":
+            resources = json.loads((ROOT / "k8s/prod/publishing.json").read_text())["items"]
+            deployment = next(r for r in resources if r["kind"] == "Deployment")
+            aliases = deployment["spec"]["template"]["spec"]["hostAliases"]
+            self.assertEqual(len(aliases), 2)
+            self.assertTrue(all(ipaddress.ip_address(a["ip"]).is_global for a in aliases))
+            self.assertTrue(all(a["hostnames"] == ["keycloak.downops.win"] for a in aliases))
 
 
 if __name__ == "__main__":
