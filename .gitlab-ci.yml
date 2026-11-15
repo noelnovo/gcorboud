@@ -1,5 +1,6 @@
 workflow:
   rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_MESSAGE =~ /^\[gitops\]/'
       when: never
@@ -25,6 +26,8 @@ site_test:
     - test -s public/galerias/index.html
     - test -s public/blog/index.html
     - PUBLIC_DIR=public python3 -m unittest discover -s tests
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
 
 publisher_test:
   stage: test
@@ -35,6 +38,16 @@ publisher_test:
   script:
     - PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_*.py' -v
     - python3 -m compileall -q ci publisher
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
+
+renew_legacy_token:
+  stage: test
+  image: python:3.13-alpine
+  script:
+    - python3 ci/renew_legacy_token.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 publish:
   stage: publish
