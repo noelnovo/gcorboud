@@ -72,6 +72,13 @@ solo al webhook. El backend NO recibe ese secreto. La CA está en
 PKI `gcorboud-pki`. VSO renueva automáticamente los certificados de 7 días y el
 backend los recarga sin reiniciarse. Nunca desactivar la verificación TLS.
 
+El DNS del clúster devolvía de forma intermitente `10.2.0.10` para el issuer
+público de Keycloak, causando errores de conexión. Solo los pods de Gcorboud y
+WhatsApp fijan sus dos IPv4 públicas verificadas mediante `hostAliases` en las
+declaraciones versionadas. El nombre HTTPS, SNI, issuer y validación de
+certificado se mantienen; no se ha cambiado CoreDNS/AdGuard ni se usa TLS
+inseguro. Revisar esas direcciones si cambia la publicación pública de Keycloak.
+
 Los IDs de mensajes se hashean y son claves de idempotencia: el mismo mensaje
 no duplica entradas aunque se reintente. Reutilizar un ID con otro texto da 409.
 Límite adicional de publicación: 30 entradas/hora. El webhook reintenta fallos
