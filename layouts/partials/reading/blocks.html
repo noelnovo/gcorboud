@@ -1,0 +1,12 @@
+{{- $blocks := slice -}}
+{{- range split (replaceRE "\n[\t ]*\n+" "\n\n" .RawContent) "\n\n" -}}
+  {{- $block := strings.TrimSpace . -}}
+  {{- if $block -}}
+    {{- if and (hasPrefix $block ": ") (gt (len $blocks) 0) -}}
+      {{- $last := sub (len $blocks) 1 -}}
+      {{- $definition := printf "%s\n\n%s" (index $blocks $last) $block -}}
+      {{- $blocks = (first $last $blocks) | append $definition -}}
+    {{- else }}{{ $blocks = $blocks | append $block }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $blocks -}}

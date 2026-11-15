@@ -1,0 +1,12 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: gcorboud-dev-auth
+  namespace: gcorboud-dev
+spec:
+  method: appRole
+  mount: approle
+  vaultConnectionRef: vault-secrets-operator/default
+  appRole:
+    roleId: "2c2edef3-bc82-0399-cea0-4785811041a8"
+    secretRef: gcorboud-vault-approle

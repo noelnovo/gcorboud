@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gcorboud-gitops-credentials
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git
+    targetRevision: dev
+    path: argocd/credentials
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

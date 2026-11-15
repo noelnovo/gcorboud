@@ -39,6 +39,10 @@ disableKinds = ["taxonomy", "term"]
   url = "/blog/"
   weight = 60
 [[menus.main]]
+  name = "Buenos días"
+  url = "/buenos-dias/"
+  weight = 65
+[[menus.main]]
   name = "Fundación"
   url = "/fundacion/"
   weight = 70

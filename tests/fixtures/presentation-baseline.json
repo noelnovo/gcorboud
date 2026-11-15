@@ -1,0 +1,1718 @@
+{
+  "contract": "Gcorboud presentation only; preserve all original content and values",
+  "source_files": {
+    "content/_index.md": "e35fe448a1408266e4e1ae7c3468fa4725ee8e76a00ca76a812daf45c9512d7e",
+    "content/archivo-original.md": "f144e484ee7a1f6bf33af6e2f7c6c8dab20e8c1baffba1ab29446dcb796f064d",
+    "content/biografia.md": "1a5e49b09b5104cfd94ed94e81ac467dae0893f9ecdc7fba3e9f81edde61956d",
+    "content/blog/_index.md": "be2e929e3748ff0a1cd9a5639acf9fd11da2397fac47c606a3b6e48a0839a6e3",
+    "content/blog/armonia-2011.md": "b952812ddd33ea683585d073249cc223cae77f48299f8dae5300f53683dd32b5",
+    "content/blog/carta-a-mi-madre-2013.md": "9be44e105ac4baf0c4e20cf32ef2e72d5a51cc0d6c3e8240d0db58e1a072c00d",
+    "content/blog/espacio-del-lector.md": "085dd28d8d30b46610138984013a0cedfbee7891b6e72bb12084db619510f3aa",
+    "content/blog/eventos-2007.md": "6e0a48416259eba80eb9fb66acca595f25a64fcb78d0701a3ad1fdbc144d32ba",
+    "content/blog/eventos-2008.md": "f8f12ff5bef05f1c8bacef1ff6323fbc7f8fcce5f58d4b87337da6eac658279b",
+    "content/blog/eventos-2009.md": "e9d5f12520a7d8a6d6750181543812511baaa761299c6091d0b1deff802f3223",
+    "content/blog/eventos-2010.md": "3431c0354903ff44f90fef38b80080e3c81b45d6b0c77b9caf34bc292fda1466",
+    "content/blog/miscelania-poetica-2012.md": "aff65912b4c5d6e0ad000960118cfaab4059efef4194b81311569908b3153609",
+    "content/contacto.md": "24576b2af07ba329527d6c98aec0b6a16ab17f94194faef39ec49dc5f722fbb4",
+    "content/criticas/_index.md": "d61dc83a721a423cb5dfc13b57d432ef378d6fb564688ed241bf2186b7ada935",
+    "content/criticas/francesc-gali.md": "16c360460ceb59c12e4ab3bfdbc6d74adadc333b9986b6771067225b12e79c03",
+    "content/criticas/jose-serra.md": "1cfcfe70f9dfab4fa1e2cc3c80ac5998a69536910e8973690174e559fc5d026d",
+    "content/criticas/josep-valles.md": "1c7f4bdb1aedccb2a4b57ce38d7c092193e65ece7eaa98b48d27f7269aa3e801",
+    "content/criticas/lina-font.md": "6a34733533f563f9a59c508fe113ff344b6dc28c626d4db2aa4d566a97a645ac",
+    "content/criticas/lluis-montane.md": "2e277ec90cc8e9869e8823615bcdf9f27ba93bf30afbd4e7d69b3d2d70fd6971",
+    "content/criticas/ramon-casale.md": "15ec473018da45a4de3b8adfe51a0b08ce2822e6fa7f6fbc2bdac40500f75817",
+    "content/criticas/rodriguez-cruells.md": "7fc886cceb3528c2784b331f7e51256cd06b9785d994481327e55dea9b06a3de",
+    "content/fundacion.md": "5d77ba3fd50658c72329ef5d1f13dceab3d8e1ca3c2442e0cafadc4d7c065e63",
+    "content/galerias/_index.md": "f35d019f04e8a2b9880f29b18061ff1df1b43ee9d24f138fc610ce5280cbbd7f",
+    "content/galerias/anagramas.md": "94853f7e37871a57708f48e83dc46841fc7ffce47a2182c34a1663ebbd7f1cfb",
+    "content/galerias/calabazas-de-la-armonia.md": "7c6c8fced9c654897ea3875c1d654ad3bb0afd271b350eeb3477415f491a02ad",
+    "content/galerias/decoracion.md": "118016a6e60c3e2580d5985e0240873c691c02e3ab414453f80aece95b2f53ef",
+    "content/galerias/dibujo-carbon-lapiz.md": "f905b4fba854ad1829b8209323a6ee3c6efcf7b86f76e3ad4a3c5404dc7835cc",
+    "content/galerias/dibujo-tecnica-mixta.md": "8d8091e7a5f36ed4b0efc161eb4cace9d67811ac196602d54d813d24b4888cb8",
+    "content/galerias/grabado.md": "059cc0c8943eacd643da460f258c26ec1d436de7e4724ace938ca7233bdee120",
+    "content/galerias/grafismo.md": "138d3e1466e81f1a75b822fbeecd724df7f14a47fbdf62a928acac9687d57f4a",
+    "content/galerias/ilustracion-cosmetica.md": "56c1994600c48078ffd93ed04c0746e394e68f9a5ed0d5458727f4b729f67784",
+    "content/galerias/ilustracion-medica.md": "3049d27e30b8d14a181c4bb5f2c63e20caeb2b300119e6a72b7123e9880b0a32",
+    "content/galerias/kuas-proteccion.md": "f57fa67f701d4524f510002abc8bd692cf644b17b5ec01a6deb8ad71b513dd00",
+    "content/galerias/orlas-etiquetas.md": "4019d745e069d5f9abb6a96d1f5b529c07fc95b533f0a829325aff6c0d5d0c61",
+    "content/galerias/pintura.md": "c2ac96d603e52c621623e994619187d41f3060659b64b84611882ef3059fab37",
+    "content/galerias/retrato.md": "7ea9d7c9e189173b45cbace12045691b907d5d971b9c9264aea846825f32717d",
+    "content/galerias/tapiz.md": "11a3608db53c265fd659a46d92dffbfab6f159a72b6de59f39af2f32c35afca4",
+    "content/literatura.md": "fba28b018fe867466de1686b1321ec19b5a79ea53ee005b8238808720393c1ef"
+  },
+  "pages": {
+    "archivo-original/index.html": {
+      "text_sha256": "5245773b9c28dee4d63223774cc628985c1f0ee7d0925c038524b5c9deaf8e31",
+      "links": [
+        "/galerias/",
+        "/literatura/",
+        "/galerias/kuas-proteccion/",
+        "/galerias/calabazas-de-la-armonia/",
+        "http://calabazadelaarmonia.blogspot.com.es/p/blog-page_15.html",
+        "http://youtu.be/Ms5iU0JKftw",
+        "http://www.ivoox.com/2012-03-18-viatge-interior_md_1116928_1.mp3",
+        "/blog/armonia-2011/",
+        "/blog/miscelania-poetica-2012/",
+        "http://www.tufengshui.com",
+        "http://www.vanesabc.com/VBARAMBIO/",
+        "http://www.calbosquer.com/",
+        "http://luchacontralaviolenciadegenero.blogspot.com/",
+        "http://escritores.doomby.es/",
+        "http://www.siarmonia.org/siarmonia2/BIENVENIDA.html",
+        "http://tenslaparaulabcn.blogspot.com.es/p/creacions-literaries.html",
+        "http://catartgroup.jimdo.com/exposicions/",
+        "http://www.gcorboud.blogspot.com/",
+        "http://cartaamimadre2013.blogspot.com.es/",
+        "/fundacion/",
+        "http://www.liceus.com/cgi-bin/gui/03/3775.asp",
+        "http://www.gh.profes.net/apieaula2.asp?id_contenido=46434",
+        "http://www.elconfidencial.com/ocio/indice.asp?id=1353",
+        "mailto:mariajose@elconfidencial.com",
+        "http://www.galiciadigital.com/images/notas/nota.php?id=3071",
+        "http://actualidad.terra.es/articulo/html/av2585228.htm",
+        "http://www.fbarrie.org/fundacion/gallego/jsp/notasdeprensa/nota25231.jsp?cserie=",
+        "/blog/",
+        "http://www.rtve.es/FRONT_PROGRAMAS?go=111b735a516af85ca6718fb8e6a6ee87aaadb9250b9d0c1305f2a5be8116462a7679fde711ec1cf3f8aeb400935cfeb6d2677dd48a8d8dcf66a1904dddf1a6668409ad4438c748600d3154090905fb1bf90a13d2584f7102",
+        "http://www.comradio.com/cercar/default.asp",
+        "http://www.abc.es/hemeroteca/historico-16-04-2007/abc/Catalunya/lagrimas-que-ahogan-relato-de-la-violencia-en-casa_1632558135899.html",
+        "mailto:assumptara@gmail.com",
+        "http://huellas-foro.es/viewtopic.php?p=5243",
+        "http://www.tv3.cat/ptvcatalunya/tvcSinopsi.jsp?idint=222307267",
+        "http://youtu.be/K7Q_CxTe5vE",
+        "http://youtu.be/ElpcwXtpPN0",
+        "http://youtu.be/Ay0unzadKws"
+      ],
+      "images": [
+        {
+          "src": "/images/art/Portadas/catalogo3.jpg",
+          "alt": "Obra de Archivo del portal original",
+          "width": "197",
+          "height": "153"
+        }
+      ],
+      "heading_ids": [
+        "arte-plástico",
+        "literatura",
+        "arte-esotérico",
+        "calabaza-de-la-armonía",
+        "actualidades-y-noticias",
+        "webs-amigas-y-proyectos-relacionados",
+        "fuentes-de-los-artículos-de-la-fundación-corboud",
+        "entrevistas-y-promoción-literaria",
+        "límites-del-archivo"
+      ]
+    },
+    "biografia/index.html": {
+      "text_sha256": "30d2f9551d10cffededfb3ddc814a0b7e957b1a011fb1269bd99b57ddcb40304",
+      "links": [
+        "http://www.gcorboud.com",
+        "http://gisele.artelista.com",
+        "http://www.artistasdelatierra.com/artistas/gcorboud"
+      ],
+      "images": [],
+      "heading_ids": [
+        "currículum-vitae",
+        "origen",
+        "educación",
+        "exposiciones"
+      ]
+    },
+    "blog/armonia-2011/index.html": {
+      "text_sha256": "8b8437264adaf2ea43162b949e80a4333aaff01619dfcb24c8fa988eff3d1b9e",
+      "links": [
+        "/criticas/ramon-casale/",
+        "https://www.youtube.com/watch?v=XU0CYAYL22U"
+      ],
+      "images": [
+        {
+          "src": "/images/art/Imagen%2020%20doc.jpg",
+          "alt": "Obra de Armonía · exposición de Gisèle Corboud",
+          "width": "1024",
+          "height": "721"
+        }
+      ],
+      "heading_ids": []
+    },
+    "blog/carta-a-mi-madre-2013/index.html": {
+      "text_sha256": "685dad6e8e5fcab0f34c7607b932895fcc007aad5603317a4b787af2eaff483b",
+      "links": [
+        "/literatura/"
+      ],
+      "images": [],
+      "heading_ids": []
+    },
+    "blog/espacio-del-lector/index.html": {
+      "text_sha256": "da11104501af338f2a66dd5801846669f9d4452c00f9a33dbff170853b232223",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "blog/eventos-2007/index.html": {
+      "text_sha256": "3d079d2428655da070923570a2b9cd77dbc681ea7da100b8c524a42536685774",
+      "links": [
+        "http://www.youtube.com/watch?v=K7Q_CxTe5vE",
+        "http://www.rac1.org/index.php?page_id=51",
+        "http://www.rtve.es/tve/b/continuara/propera.htm",
+        "mailto:assumptara@gmail.com",
+        "http://www.radionou.com/multimedia/au0000012663.asf",
+        "https://www.lasprovincias.es/alicante/prensa/"
+      ],
+      "images": [
+        {
+          "src": "/images/art/Fundacion/promocion2007_art%20pronto%20web_0000.gif",
+          "alt": "Obra de Actividades y promoción · 2007",
+          "width": "326",
+          "height": "640"
+        },
+        {
+          "src": "/images/art/Actos/mona%20libro.JPG",
+          "alt": "Obra de Actividades y promoción · 2007",
+          "width": "448",
+          "height": "253"
+        },
+        {
+          "src": "/images/art/Actos/DSC_0232.JPG",
+          "alt": "Obra de Actividades y promoción · 2007",
+          "width": "448",
+          "height": "298"
+        },
+        {
+          "src": "/images/art/Actos/DSC_0235.JPG",
+          "alt": "Obra de Actividades y promoción · 2007",
+          "width": "448",
+          "height": "298"
+        },
+        {
+          "src": "/images/art/Actos/actos_clip_image001_0001.jpg",
+          "alt": "Obra de Actividades y promoción · 2007",
+          "width": "240",
+          "height": "172"
+        }
+      ],
+      "heading_ids": []
+    },
+    "blog/eventos-2008/index.html": {
+      "text_sha256": "77f9bfc25426d466fe8c523c26ed73e6a9df6790a645d8de7f64b4c7af741af3",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Actos/Gis%c3%a8le%20Corboud%20L%c3%a1grimas%20que%20ahogan%20-%206-3-2008%20034.jpg",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "448",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Actos/Sant%20Jordi%202008%20comprimida.JPG",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "448",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Actos/Fiesta%20Que%20Leer%20comprimida.jpg",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "448",
+          "height": "300"
+        },
+        {
+          "src": "/images/art/Actos/f019bh02.jpg",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "200",
+          "height": "140"
+        },
+        {
+          "src": "/images/art/Actos/DSC_0095.JPG",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "448",
+          "height": "298"
+        },
+        {
+          "src": "/images/art/Actos/DSC_0027.JPG",
+          "alt": "Obra de Actividades y promoción · 2008",
+          "width": "448",
+          "height": "316"
+        }
+      ],
+      "heading_ids": []
+    },
+    "blog/eventos-2009/index.html": {
+      "text_sha256": "baccad20664de11a9b2a9f4139a244b1db42ce1ce68fbf9689577649de1b43a3",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "blog/eventos-2010/index.html": {
+      "text_sha256": "518e3c35f0244d9fed0784db5ad38ea0482a7978c47991cab0cb75a53db55ad6",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "blog/index.html": {
+      "text_sha256": "d3de842adb91777745eda96664d132086cd77c9d23e581e64f0340f49589e996",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "blog/miscelania-poetica-2012/index.html": {
+      "text_sha256": "6fab00ac16247e1a0fc8c997e97c8a613f5ed89bf14169450deca91eadd43e76",
+      "links": [
+        "/literatura/",
+        "http://pageflip.revue.ch/?title_id=34&issue_id=605&lang=es"
+      ],
+      "images": [],
+      "heading_ids": [
+        "otras-noticias-del-archivo-de-2012"
+      ]
+    },
+    "contacto/index.html": {
+      "text_sha256": "4e7130c4f347c04ac43ef4fe650336423d0788d401938ff3372c93884c324157",
+      "links": [
+        "tel:+34687800108",
+        "mailto:gcorboud@gmail.com",
+        "mailto:gcorboud@gcorboud.com"
+      ],
+      "images": [],
+      "heading_ids": [
+        "gisèle-corboud"
+      ]
+    },
+    "criticas/francesc-gali/index.html": {
+      "text_sha256": "4da867b0a69135640f1d2c171b2d6e932d936f84d602fd8826a9681acf1cdf9e",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/index.html": {
+      "text_sha256": "420608565f9b8ff65b12179cd668792f0915c700e022b63d4080a207c131f63d",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/jose-serra/index.html": {
+      "text_sha256": "6a06524d34d87a86672557e1aa8a2ab3e66c4b6a883d67247561345b53c103a2",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/josep-valles/index.html": {
+      "text_sha256": "f4a8d7d69133b176bbbd8bf299c85d1289ac5819a3715db92714e6b7d99e5224",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/lina-font/index.html": {
+      "text_sha256": "040cdde48cbb7e4697b89a359adaf8d7db7ce02cfa13dfa7ea64d864da98e720",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/lluis-montane/index.html": {
+      "text_sha256": "a30bfda226a0e2eea33b438ee6ade695f6773dabcc4b3ea25de42abc54be3c9a",
+      "links": [
+        "https://www.revue.ch"
+      ],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/ramon-casale/index.html": {
+      "text_sha256": "963eb0474fcc5c06a6dfaf9993ac74ae74a1f83c398c14d1556fad8a847ff7b7",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "criticas/rodriguez-cruells/index.html": {
+      "text_sha256": "fe30bc3f93027c87e953475127eec2fe3e53ad3becc50b57b6c3853c15cd1a0d",
+      "links": [],
+      "images": [],
+      "heading_ids": []
+    },
+    "fundacion/index.html": {
+      "text_sha256": "d6966b7c503a157f6385898d3d9887b629da55ea58561f36342248eb03f519d6",
+      "links": [
+        "tel:+34981221525",
+        "http://www.fbarrie.org",
+        "https://www.fbarrie.org",
+        "mailto:smihalic@fbarrie.org"
+      ],
+      "images": [
+        {
+          "src": "/images/art/Fundacion/48251.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "144",
+          "height": "185"
+        },
+        {
+          "src": "/images/art/Fundacion/aussenansichtlo.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "158",
+          "height": "87"
+        },
+        {
+          "src": "/images/art/Fundacion/2005111814arte4.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "173",
+          "height": "143"
+        },
+        {
+          "src": "/images/art/Fundacion/2005111828arte2.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "173",
+          "height": "143"
+        },
+        {
+          "src": "/images/art/Fundacion/2005111846arte3.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "173",
+          "height": "143"
+        },
+        {
+          "src": "/images/art/Fundacion/2005111872arte1.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "173",
+          "height": "143"
+        },
+        {
+          "src": "/images/art/Fundacion/fundacion_63151140074511_0000.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "300",
+          "height": "250"
+        },
+        {
+          "src": "/images/art/Fundacion/fundacion_2005111872arte1_0000.jpg",
+          "alt": "Obra de Fundación Corboud",
+          "width": "173",
+          "height": "143"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/anagramas/index.html": {
+      "text_sha256": "6c5b25faaa964f282d8fbacc25af5f925ed64d532ced3d17a075654fc1c19795",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/anagramas/tutormedica%201.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "375",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/estudiobozena.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "244",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/AnagramaMagda.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "302",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/cdara.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "237",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/ecovet.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "448",
+          "height": "186"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/embasa.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "448",
+          "height": "314"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/ams1.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "448",
+          "height": "291"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/tarjetadara.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "293",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/anagramagabinete.jpg",
+          "alt": "Obra de Anagramas",
+          "width": "448",
+          "height": "287"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/calabazas-de-la-armonia/index.html": {
+      "text_sha256": "257fa293ae1052ae638683efe54c132a673287ef0700b65f59b0e57e725e97e5",
+      "links": [
+        "https://www.virtualgallery.com/#/gisele_corboud_a24069/armonia_s5398"
+      ],
+      "images": [
+        {
+          "src": "/images/art/Portadas/catalogo2.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "198",
+          "height": "153"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n1.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "262",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n2.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "290",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n3.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "284",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n4.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "251",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n5.pg.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "279",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n6.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "283",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n7.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "257",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n8.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "237",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n9.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "254",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n10.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "229",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n11.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "244",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n12.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "259",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n13.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "275",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n14.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "320",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n15.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "284",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n16.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "254",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n18.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "278",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N19.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "336",
+          "height": "435"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/n20.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "260",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N21.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "336",
+          "height": "400"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N22.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "288",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N23.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "334",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N24.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "336",
+          "height": "433"
+        },
+        {
+          "src": "/images/art/Calabazadelaarmonia/N26.jpg",
+          "alt": "Obra de Calabazas de la armonía",
+          "width": "258",
+          "height": "448"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/decoracion/index.html": {
+      "text_sha256": "09e8deafab661e756780778835d8876b12e14c200f10c0a763d94f1ac815d528",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/decoracion/ams.JPG",
+          "alt": "Obra de Decoración",
+          "width": "1548",
+          "height": "707"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/dibujo-carbon-lapiz/index.html": {
+      "text_sha256": "f5a7aba3c5eea946520b41ab13957c6c7201b60c0987c9ad87577e7c4c2b6987",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Dibujo/lapiz/Dorso%20frontal.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "313"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN0133.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "323",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN0136.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "322",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN0015.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "302",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN2584.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "309"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/Dorso.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "312"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN2603.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "317"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN0005.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "301"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/DSCN2611.JPG",
+          "alt": "Obra de Dibujo: carbón y lápiz",
+          "width": "448",
+          "height": "313"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/dibujo-tecnica-mixta/index.html": {
+      "text_sha256": "16522383714257ba1717046a98ae2a2af37dfdd61d4951a77f4e882d119699d3",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2709.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "312"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/Colina..jpg",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "314"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2671.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "334"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/Caza..jpg",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "309"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/piedras.jpg",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "312"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2665.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "317"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN0132.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "323",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/Montana.jpg",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "312",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2715.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "313"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2614.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "311",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2607.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "312",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/avalancha.jpg",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "314",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2644.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "311"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2674.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "332"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/Duplo.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "324"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/Replica.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "325"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2653.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "445",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2639.JPG",
+          "alt": "Obra de Dibujo: técnica mixta",
+          "width": "448",
+          "height": "325"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/grabado/index.html": {
+      "text_sha256": "e94c118021084d57cb0f7efeb0915ada2a0b453a3868b5ec3737c07b51fc758f",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Grabados/DSCN0008.JPG",
+          "alt": "Obra de Grabado",
+          "width": "448",
+          "height": "307"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0009.JPG",
+          "alt": "Obra de Grabado",
+          "width": "448",
+          "height": "328"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0011.JPG",
+          "alt": "Obra de Grabado",
+          "width": "396",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0127.JPG",
+          "alt": "Obra de Grabado",
+          "width": "448",
+          "height": "326"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0117.JPG",
+          "alt": "Obra de Grabado",
+          "width": "335",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0118.JPG",
+          "alt": "Obra de Grabado",
+          "width": "336",
+          "height": "447"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0124.JPG",
+          "alt": "Obra de Grabado",
+          "width": "336",
+          "height": "424"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/grafismo/index.html": {
+      "text_sha256": "41ad39fc678a5775a8371cb1db9a427cd8488741bb0ecb9d77c770b9c4e94674",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/grafismo/articulo%201.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "336",
+          "height": "426"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/artculo%202.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "448",
+          "height": "321"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/carta.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "323",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/caracebado.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "336",
+          "height": "403"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/rostroVitamol.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "228",
+          "height": "383"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/cartelsubasta.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "294",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/cartadepolvos.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "314",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/cartadesombras.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "330",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/rostrohc.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "286",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/rostropeluqueria.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "331",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/carahenrycolomer.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "333",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/pelm.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "236",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/pelh.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "241",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/piel.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "336",
+          "height": "403"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/pel.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "336",
+          "height": "446"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/maquillaje.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "336",
+          "height": "373"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/pkcatalogo.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "448",
+          "height": "319"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/cartamf.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "448",
+          "height": "283"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/Cartelmf.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "340",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/felicitacionvitamol.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "323",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/peluqueria.jpg",
+          "alt": "Obra de Grafismo",
+          "width": "448",
+          "height": "271"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/ilustracion-cosmetica/index.html": {
+      "text_sha256": "5f1817f74eb5656ce37767084ebd7972ffddd1fef3ac0e300d21f1330ab7839a",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/ilustracion/cempel%201.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "336",
+          "height": "403"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/expresiones1cem.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "336",
+          "height": "377"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/expresionescem.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "336",
+          "height": "378"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/cemlibro1.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "322",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/estetica1.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "336",
+          "height": "438"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/estetita.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "336",
+          "height": "443"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/posturas.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "448",
+          "height": "215"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/posturas1.jpg",
+          "alt": "Obra de Ilustración cosmética",
+          "width": "444",
+          "height": "311"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/ilustracion-medica/index.html": {
+      "text_sha256": "1eb423c31dd2bf7eee67f3b23457bf043864f3854b10859a04b5c22ea79794d6",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/ilustracion/aparato%20resp.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "319",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/anatomia%201.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "448",
+          "height": "325"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/aparatocirculatorio.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "302",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/equeleto1.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "295",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/circulator.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "297",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/aparatooseocem.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "297",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/anato.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "336",
+          "height": "447"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/linfa.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "279",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/neg.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "250",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/columnaf.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "318",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/columnaperfil.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "303",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/micro1.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "295",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/aparatoreproductor.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "294",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/celula.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "328",
+          "height": "321"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/divisioncelular.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "336",
+          "height": "338"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/micreo3.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "448",
+          "height": "296"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/micro.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "444",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/micreo4.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "446",
+          "height": "237"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/vit.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "404",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/gine.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "336",
+          "height": "341"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/aparatodigestivo.jpg",
+          "alt": "Obra de Ilustración médica",
+          "width": "284",
+          "height": "448"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/index.html": {
+      "text_sha256": "20ded5717cbf70126a5c5c5a47db7f3496f07aa6ad412363c9f3ef587b88e561",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/anagramas/tutormedica%201.jpg",
+          "alt": null,
+          "width": "375",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Portadas/catalogo2.jpg",
+          "alt": null,
+          "width": "198",
+          "height": "153"
+        },
+        {
+          "src": "/images/art/decoracion/ams.JPG",
+          "alt": null,
+          "width": "1548",
+          "height": "707"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/Dorso%20frontal.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "313"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2709.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "312"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0008.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "307"
+        },
+        {
+          "src": "/images/art/diseno/grafismo/articulo%201.jpg",
+          "alt": null,
+          "width": "336",
+          "height": "426"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/cempel%201.jpg",
+          "alt": null,
+          "width": "336",
+          "height": "403"
+        },
+        {
+          "src": "/images/art/diseno/ilustracion/aparato%20resp.jpg",
+          "alt": null,
+          "width": "319",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Kuas/9%20comprimida%20100.JPG",
+          "alt": null,
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla_50.jpg",
+          "alt": null,
+          "width": "337",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Pintura/DSCN0109.JPG",
+          "alt": null,
+          "width": "329",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Pintura/RETRATO.jpg",
+          "alt": null,
+          "width": "336",
+          "height": "353"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizl.jpg",
+          "alt": null,
+          "width": "336",
+          "height": "425"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/kuas-proteccion/index.html": {
+      "text_sha256": "d9de2ff866e2d9b0c2b997b1f9dc1669534ac28a4849086d2f40c28a363c9f5d",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Kuas/9%20comprimida%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Kuas/2%20buena%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Kuas/3c%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "98"
+        },
+        {
+          "src": "/images/art/Kuas/KUA%209.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "99"
+        },
+        {
+          "src": "/images/art/Kuas/7%20comprimida%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Kuas/6%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "98"
+        },
+        {
+          "src": "/images/art/Kuas/5%20comprimida%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Kuas/8%20comprimida%20100.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Pintura/kuas/252.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "138",
+          "height": "250"
+        },
+        {
+          "src": "/images/art/Kuas/DSCN0076.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "100"
+        },
+        {
+          "src": "/images/art/Kuas/kUA.JPG",
+          "alt": "Obra de Kuas de protección",
+          "width": "100",
+          "height": "99"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/orlas-etiquetas/index.html": {
+      "text_sha256": "78cd91caaffe9bb1d1c798da569b30fdc3da3f415a70e41ffafb198b8b65b797",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/diseno/orlas/orla_50.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "337",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla3.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "372",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla4.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "337",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o5inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "350",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla6.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "350",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o1inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "372",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o4inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "337",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o3inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "448",
+          "height": "215"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o2inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "337",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla5.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "448",
+          "height": "215"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o6inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "448",
+          "height": "319"
+        },
+        {
+          "src": "/images/art/diseno/orlas/orla_5.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "448",
+          "height": "319"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o7inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "253",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/orlas/etiquetavinoinv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "293",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/orlas/o8inv.JPG",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "260",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/orlas/plvera2.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "253",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/orlas/polvera.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "260",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/diseno/orlas/etiqueta.jpg",
+          "alt": "Obra de Orlas y etiquetas",
+          "width": "293",
+          "height": "448"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/pintura/index.html": {
+      "text_sha256": "04594c24bc9e78aa404746fa1b56ace12b6809f8aa6db7fa31904431dab1e49f",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Pintura/DSCN0109.JPG",
+          "alt": "Obra de Pintura",
+          "width": "329",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Pintura/scaner.JPG",
+          "alt": "Obra de Pintura",
+          "width": "336",
+          "height": "426"
+        },
+        {
+          "src": "/images/art/Pintura/DSCN0034.JPG",
+          "alt": "Obra de Pintura",
+          "width": "336",
+          "height": "398"
+        },
+        {
+          "src": "/images/art/Pintura/DSCN0106.JPG",
+          "alt": "Obra de Pintura",
+          "width": "439",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Pintura/agua1.jpg",
+          "alt": "Obra de Pintura",
+          "width": "500",
+          "height": "375"
+        },
+        {
+          "src": "/images/art/Pintura/DSCN0104.JPG",
+          "alt": "Obra de Pintura",
+          "width": "336",
+          "height": "443"
+        },
+        {
+          "src": "/images/art/Pintura/DSCN0105.JPG",
+          "alt": "Obra de Pintura",
+          "width": "336",
+          "height": "403"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/retrato/index.html": {
+      "text_sha256": "2d2d81c3313ef97b7c2ce14bb283f1c6d0695c3575809264ecf1a9c2a528a7fd",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Pintura/RETRATO.jpg",
+          "alt": "Obra de Retrato",
+          "width": "336",
+          "height": "353"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/Autoretrato.JPG",
+          "alt": "Obra de Retrato",
+          "width": "314",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/retratod.jpg",
+          "alt": "Obra de Retrato",
+          "width": "448",
+          "height": "273"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/luis.jpg",
+          "alt": "Obra de Retrato",
+          "width": "315",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/DSCN0016.JPG",
+          "alt": "Obra de Retrato",
+          "width": "336",
+          "height": "431"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/DSCN0018.JPG",
+          "alt": "Obra de Retrato",
+          "width": "336",
+          "height": "377"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/retratoeva.JPG",
+          "alt": "Obra de Retrato",
+          "width": "448",
+          "height": "316"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/Conchita.jpg",
+          "alt": "Obra de Retrato",
+          "width": "448",
+          "height": "318"
+        },
+        {
+          "src": "/images/art/Dibujo/retrato/Susi.JPG",
+          "alt": "Obra de Retrato",
+          "width": "448",
+          "height": "321"
+        }
+      ],
+      "heading_ids": []
+    },
+    "galerias/tapiz/index.html": {
+      "text_sha256": "c2eaf7086ad796f8bd0eb41e9aaeeea9d6b122e5625e47827da6c954091a2bcc",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Tapiz/tapizl.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "336",
+          "height": "425"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizv.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "257",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizb.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "300",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizabello.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "327",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizm.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "448",
+          "height": "320"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizvanesa.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "336",
+          "height": "340"
+        },
+        {
+          "src": "/images/art/Tapiz/scn0001.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "326",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Tapiz/tapizp.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "448",
+          "height": "233"
+        },
+        {
+          "src": "/images/art/Tapiz/DSCN0035.JPG",
+          "alt": "Obra de Tapiz",
+          "width": "336",
+          "height": "430"
+        },
+        {
+          "src": "/images/art/Tapiz/miesculturasa.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "448",
+          "height": "330"
+        },
+        {
+          "src": "/images/art/Tapiz/esposicionTarragona.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "448",
+          "height": "313"
+        },
+        {
+          "src": "/images/art/Tapiz/miesculturasb.jpg",
+          "alt": "Obra de Tapiz",
+          "width": "448",
+          "height": "329"
+        }
+      ],
+      "heading_ids": []
+    },
+    "index.html": {
+      "text_sha256": "c74c6b0ff26062fae54d9c6ec4e6f3b0d64195136f23b59fbf507cb3c6b8c1b4",
+      "links": [],
+      "images": [
+        {
+          "src": "/images/art/Portadas/bn1%202.jpg",
+          "alt": "Retrato artístico de Gisèle Corboud",
+          "width": "393",
+          "height": "404"
+        },
+        {
+          "src": "/images/art/diseno/anagramas/tutormedica%201.jpg",
+          "alt": null,
+          "width": "375",
+          "height": "336"
+        },
+        {
+          "src": "/images/art/Portadas/catalogo2.jpg",
+          "alt": null,
+          "width": "198",
+          "height": "153"
+        },
+        {
+          "src": "/images/art/decoracion/ams.JPG",
+          "alt": null,
+          "width": "1548",
+          "height": "707"
+        },
+        {
+          "src": "/images/art/Dibujo/lapiz/Dorso%20frontal.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "313"
+        },
+        {
+          "src": "/images/art/Dibujo/Mixta/DSCN2709.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "312"
+        },
+        {
+          "src": "/images/art/Grabados/DSCN0008.JPG",
+          "alt": null,
+          "width": "448",
+          "height": "307"
+        },
+        {
+          "src": "/images/art/Literatura/lagrimas%20que%20ahogan_lagrim1.jpg",
+          "alt": "Portada de Lágrimas que ahogan",
+          "width": "247",
+          "height": "341"
+        }
+      ],
+      "heading_ids": []
+    },
+    "literatura/index.html": {
+      "text_sha256": "61f8087041c68fc0607143acda69a6aebf39ff5a4102f79f6f4ecb49b181ddf1",
+      "links": [
+        "https://www.styria.es"
+      ],
+      "images": [
+        {
+          "src": "/images/art/CARTA%20A%20MI%20MADRE/LIBRO%20CARTA%20A%20MI%20MADRE%20WEB.jpg",
+          "alt": "Obra de Literatura",
+          "width": "335",
+          "height": "448"
+        },
+        {
+          "src": "/images/art/Literatura/113-2%20300.jpg",
+          "alt": "Obra de Literatura",
+          "width": "300",
+          "height": "359"
+        },
+        {
+          "src": "/images/art/Literatura/INVITACION%20MISCELANEA.jpg",
+          "alt": "Obra de Literatura",
+          "width": "448",
+          "height": "317"
+        }
+      ],
+      "heading_ids": []
+    }
+  }
+}

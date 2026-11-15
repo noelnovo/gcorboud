@@ -1,0 +1,583 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "gcorboud-prod",
+        "labels": {
+          "pod-security.kubernetes.io/enforce": "restricted",
+          "pod-security.kubernetes.io/enforce-version": "latest"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "gcorboud-prod-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultAuth",
+      "metadata": {
+        "name": "gcorboud-prod-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultConnectionRef": "vault-secrets-operator/default",
+        "method": "jwt",
+        "mount": "jwt",
+        "jwt": {
+          "role": "gcorboud-prod-pull",
+          "serviceAccount": "gcorboud-prod-pull",
+          "audiences": [
+            "vault-vso"
+          ],
+          "tokenExpirationSeconds": 600
+        }
+      }
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultStaticSecret",
+      "metadata": {
+        "name": "harbor-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultAuthRef": "gcorboud-prod-pull",
+        "mount": "gcorboud",
+        "path": "gcorboud/harbor-pull",
+        "type": "kv-v2",
+        "refreshAfter": "60s",
+        "hmacSecretData": true,
+        "destination": {
+          "name": "harbor-pull",
+          "create": true,
+          "type": "kubernetes.io/dockerconfigjson",
+          "transformation": {
+            "excludeRaw": true,
+            "excludes": [
+              ".*"
+            ],
+            "templates": {
+              ".dockerconfigjson": {
+                "text": "{{- $a := printf \"%s:%s\" .Secrets.HARBOR_ROBOT_NAME .Secrets.HARBOR_ROBOT_SECRET | b64enc -}}{{ dict \"auths\" (dict \"registry.int.downops.win\" (dict \"username\" .Secrets.HARBOR_ROBOT_NAME \"password\" .Secrets.HARBOR_ROBOT_SECRET \"auth\" $a)) | toJson }}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gcorboud",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "gcorboud"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "targetPort": 8080
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "gcorboud-prod-tls",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultAuth",
+      "metadata": {
+        "name": "gcorboud-prod-tls",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultConnectionRef": "vault-secrets-operator/default",
+        "method": "jwt",
+        "mount": "jwt",
+        "jwt": {
+          "role": "gcorboud-prod-tls",
+          "serviceAccount": "gcorboud-prod-tls",
+          "audiences": [
+            "vault-vso"
+          ],
+          "tokenExpirationSeconds": 600
+        }
+      }
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultPKISecret",
+      "metadata": {
+        "name": "publisher-tls",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultAuthRef": "gcorboud-prod-tls",
+        "mount": "gcorboud-pki",
+        "role": "publisher-prod",
+        "commonName": "gcorboud-publisher.gcorboud-prod.svc.cluster.local",
+        "ttl": "168h",
+        "expiryOffset": "24h",
+        "revoke": true,
+        "destination": {
+          "name": "publisher-tls",
+          "create": true,
+          "type": "kubernetes.io/tls",
+          "transformation": {
+            "excludeRaw": true,
+            "excludes": [
+              ".*"
+            ],
+            "templates": {
+              "tls.crt": {
+                "text": "{{ .Secrets.certificate }}"
+              },
+              "tls.key": {
+                "text": "{{ .Secrets.private_key }}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gcorboud-publisher",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "gcorboud"
+        },
+        "ports": [
+          {
+            "name": "https",
+            "port": 8443,
+            "targetPort": 8443
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "buenos-dias",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "storageClassName": "local-path",
+        "resources": {
+          "requests": {
+            "storage": "256Mi"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "Role",
+      "metadata": {
+        "name": "publisher-token-request",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "serviceaccounts/token"
+          ],
+          "resourceNames": [
+            "gcorboud-prod-pull",
+            "gcorboud-prod-tls"
+          ],
+          "verbs": [
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "name": "publisher-token-request",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "publisher-token-request"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "vault-secrets-operator-controller-manager",
+          "namespace": "vault-secrets-operator"
+        }
+      ]
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "gcorboud",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "replicas": 1,
+        "strategy": {
+          "type": "Recreate",
+          "rollingUpdate": null
+        },
+        "selector": {
+          "matchLabels": {
+            "app": "gcorboud"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "gcorboud"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "fsGroup": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "imagePullSecrets": [
+              {
+                "name": "harbor-pull"
+              }
+            ],
+            "containers": [
+              {
+                "name": "web",
+                "image": "registry.int.downops.win/gcorboud/gcorboud:bootstrap",
+                "imagePullPolicy": "IfNotPresent",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "runAsUser": 101,
+                  "runAsGroup": 101
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http"
+                  },
+                  "periodSeconds": 20
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "25m",
+                    "memory": "32Mi"
+                  },
+                  "limits": {
+                    "cpu": "200m",
+                    "memory": "128Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "nginx-tmp",
+                    "mountPath": "/tmp"
+                  }
+                ]
+              },
+              {
+                "name": "publisher",
+                "image": "gcorboud-publisher:bootstrap",
+                "imagePullPolicy": "IfNotPresent",
+                "ports": [
+                  {
+                    "name": "publisher-https",
+                    "containerPort": 8443
+                  }
+                ],
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  },
+                  "runAsUser": 10001,
+                  "runAsGroup": 10001
+                },
+                "env": [
+                  {
+                    "name": "OIDC_ISSUER",
+                    "value": "https://keycloak.downops.win/realms/downops"
+                  },
+                  {
+                    "name": "OIDC_AUDIENCE",
+                    "value": "gcorboud-posts-api"
+                  },
+                  {
+                    "name": "OIDC_PUBLISHER_CLIENT",
+                    "value": "gcorboud-whatsapp-publisher-prod"
+                  },
+                  {
+                    "name": "OIDC_PUBLISHER_SUB",
+                    "value": "f88157a1-45ae-4e2f-9340-144bd78564ff"
+                  },
+                  {
+                    "name": "PUBLIC_BASE_URL",
+                    "value": "https://gcorboud.com"
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "python3",
+                      "-c",
+                      "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',timeout=2).read()"
+                    ]
+                  },
+                  "periodSeconds": 10,
+                  "timeoutSeconds": 3
+                },
+                "livenessProbe": {
+                  "tcpSocket": {
+                    "port": 8443
+                  },
+                  "periodSeconds": 20
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "40Mi"
+                  },
+                  "limits": {
+                    "cpu": "300m",
+                    "memory": "128Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "posts",
+                    "mountPath": "/data"
+                  },
+                  {
+                    "name": "tls",
+                    "mountPath": "/run/publisher-tls",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "nginx-tmp",
+                "emptyDir": {
+                  "sizeLimit": "32Mi"
+                }
+              },
+              {
+                "name": "posts",
+                "persistentVolumeClaim": {
+                  "claimName": "buenos-dias"
+                }
+              },
+              {
+                "name": "tls",
+                "secret": {
+                  "secretName": "publisher-tls",
+                  "defaultMode": 288
+                }
+              }
+            ],
+            "hostAliases": [
+              {
+                "ip": "104.21.48.118",
+                "hostnames": [
+                  "keycloak.downops.win"
+                ]
+              },
+              {
+                "ip": "172.67.151.14",
+                "hostnames": [
+                  "keycloak.downops.win"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "web-and-publisher",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "gcorboud"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ],
+        "ingress": [
+          {
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          },
+          {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "whatsapp-bot"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "whatsapp-bot"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8443
+              }
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "ipBlock": {
+                  "cidr": "0.0.0.0/0",
+                  "except": [
+                    "10.0.0.0/8",
+                    "172.16.0.0/12",
+                    "192.168.0.0/16",
+                    "169.254.0.0/16"
+                  ]
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 443
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

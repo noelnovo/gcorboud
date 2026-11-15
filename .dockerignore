@@ -1,0 +1,9 @@
+.git
+.gitignore
+.gitlab-ci.yml
+README.md
+CHANGELOG.md
+public
+resources
+.presentation-audit
+**/__pycache__

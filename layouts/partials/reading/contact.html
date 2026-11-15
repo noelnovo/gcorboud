@@ -1,0 +1,13 @@
+{{ $page := .page }}{{ $ids := .ids }}
+{{ range $i, $block := .blocks }}
+  {{ if hasPrefix $block "## " }}
+    {{ partial "reading/heading.html" (dict "page" $page "ids" $ids "text" $block "level" 2) }}
+    <div class="contact-details">
+  {{ else if eq $i 1 }}
+    <address class="contact-detail">{{ $page.RenderString (dict "display" "block") $block }}</address>
+  {{ else }}
+    {{ $parts := split $block ":" }}
+    <div class="contact-detail"><p class="contact-label">{{ index $parts 0 }}:</p><p>{{ $page.RenderString (dict "display" "inline") (delimit (after 1 $parts) ":") }}</p></div>
+  {{ end }}
+{{ end }}
+</div>

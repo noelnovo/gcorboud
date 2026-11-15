@@ -1,0 +1,106 @@
+{{ $page := .page }}{{ $ids := .ids }}{{ $kind := .kind }}{{ $slug := .slug }}
+{{ $headings := dict }}{{ $joins := dict }}{{ $sources := slice }}
+{{ if eq $kind "foundation" }}
+  {{ $headings = dict
+    "Fundación Gerard Corboud" 2
+    "Impresionismo: Obras Maestras del Museo Wallraf Richartz, Fundación Corboud" 3
+    "Gérard J. Corboud:" 3 "LA COLECCIÓN" 2
+    "'Impresionismo. Obras maestras del Museo Wallraf-Richartz'" 2
+    "Más información:" 3 "Fundación Pedro Barrié de la Maza (A Coruña)" 4
+    "Fundación Pedro Barrié de la Maza (Vigo)" 4 "La luz de la genialidad" 2
+    "IMPRESIONISMO. OBRAS MAESTRAS DEL MUSEO WALLRAF-RICHARTZ-FUNDACIÓN CORBOUD" 3
+    "Visita de SS.AA.RR. los Príncipes de Asturias a la nueva sede de la Fundación Pedro Barrié de la Maza en Vigo y a la exposición Impresionismo. Obras maestras del Museo Wallraf-Richartz-Fundación Corboud" 2
+    "La Fundación Pedro Barrié de la Maza presenta las obras maestras del Wallraf-Richartz" 2
+    "Interés histórico" 3 "Enlaces Fundación Pedro Barrié de la Maza:" 3
+    "EXPOSICIÓN" 2 "IMPRESIONISMO. OBRAS MESTRAS DO MUSEO WALLRAF-RICHARTZ-FUNDACIÓN CORBOUD" 3
+    "SEDES E DATAS:" 3 "ORGANIZACIÓN" 3 "A COLECCIÓN" 3
+    "ARTISTAS REPRESENTADOS NA EXPOSICIÓN" 3 }}
+  {{ $sources = slice "liceus.com" "EFE / Profes.net" "profes.net" "@Elisa Morales" "el confidencial" "galicia digital" "actualidad terra" "(galego)" }}
+  {{ $joins = dict
+    "Courbet, Pissarro, Sisley, Monet, Renoir, Cézanne, Gauguin, Toulouse-Lautrec" 4
+    "La muestra abarca desde los inicios de la pintura impresionista hasta sus discípulos en un montaje cronológico que arranca de un cuadro de" 11
+    "Según la directora de la Fundación," 3
+    "El Museo Wallraf-Richartz recibe a su vez el nombre el nombre de Fundación Corboud en honor a su benefactor," 7
+    "A través dunha coidada escolma de 41 paisaxes a exposición amosa, desde os inicios da pintura ao" 3
+    "Tras varias décadas, G. J. Corboud e a súa dona Marisol decidiron albergar a súa colección en Colonia.Para se aseguraren de que a obra da súa vida ficaría unida, en marzo de 2001 realizaron unha doazón en concepto de “préstamo eterno” para proveito do Museo Wallraf-Richartz. Desde entón, este museo leva integrado no seu nome o do seu benefactor:" 3 }}
+{{ else if eq $kind "literature" }}
+  {{ $headings = dict
+    "¿Por qué comencé a escribir el texto que finalmente daría nacimiento a este libro?" 2
+    "próxima presentación del libro \"carta a mi madre\"" 2
+    "“carta a mi madre”" 2 "Argumento:" 3 "Quienes lo han leído han dicho:" 3
+    "\"miscel-lànea poètica\"" 2 }}
+  {{ $sources = slice "Gisele Corboud Dao" "www.styria.es" "presentación libro" "cat pitons edicions" }}
+  {{ $joins = dict "El acto de presentación tendrá lugar" 2 "blog presentación libro" 2 "J. SAPEAU “" 3 }}
+{{ else if eq $kind "criticism" }}
+  {{ $headings = dict "GISÈLE CORBOUD. LA ARMONÍA DEL COLOR" 2
+    "1.- Gisèle Corboud, la emblematicidad del dibujo" 2
+    "2.- GISÈLE CORBOUD, le nu et le paysage" 2
+    "Gisèle Corboud, le nu et le paysage" 2
+    "JOSEP VALLES ROVIRA, 1979, 6 de marzo – Tele/eXpres" 2 }}
+  {{ $sources = slice "Federico Nietzche. Aforismos y otros escritos filosóficos"
+    "Joan Lluís Montané" "De la Asociación Internacional de Críticos de Arte"
+    "Joan Lluis Montane" "De l'Association internationale de critiques d'Art"
+    "Ramon Casalé" "Associación Internacional de Críticos de Arte" "Barcelone:" "www.revue.ch" }}
+  {{ $joins = dict "En réalité, ses paysages de nus sont des instantanés de l’âme et de la conscience de l’être qui cherche a trouver et être trouvé, parce que" 2 }}
+{{ else if eq $kind "events" }}
+  {{ $headings = dict "entrevistas en televisión:" 2 "ELS MATINS TV Valencia:" 3
+    "ENTREVISTAS DE TV" 2 "TV ESPAÑOLA" 3 "ESPAÑA DIRECTO" 3
+    "Presentación en Rubí" 3 "Lágrimas que ahogan», relato de la violencia en casa" 3
+    "La RAZÓN" 2 "Huellas" 2 "EL MIRADOR:" 2 "EL TESTIMONIO DE UN CHANTAJE EMOCIONAL" 3
+    "Víctima y maltratador" 3 "VTS 01 1ENTREVISTA MATINS TV VALENCIA A GISELE CORBOUD" 2
+    "Firma de libros Sant Jordi:" 3 "Entrega de premios de la revista \"Que Leer\":" 3
+    "Firma de libros:" 3 "Presentación en Instituto Francés de Barcelona" 2
+    "Entrevista Radio Cope" 3 "Presentación Corte Ingles de Barcelona" 3
+    "ENTREVISTAS" 2 "EN TV" 3 "ENTREVISTA HOSPITALET_2.avi" 3 }}
+  {{ $sources = slice "J. P. YÁNIZ" "D'Ara Novo" "Amilibia" "TERESA TORRES" }}
+  {{ $joins = dict
+    "Bajo el patrocinio del Ayuntamiento de Rubí, el 28 de marzo se realizó una mesa para la presentación del libro ”Lágrimas que ahogan”, con la colaboración de la Pastissería De Sant Jordi, que a la finalización del acto sorprendió dulcemente a los asistentes con el obsequio de una mona de chocolate para la autora. Esperanza Fernández de" 3
+    "\"En l’apartat de llibres, recomanarem el testimoni de l’escriptora" 4
+    "Escolta-la en els darrers" 4
+    "21:00 Presentación del libro en acto organizado por la Colla Aspe de Barcelona, a la cual puede acudir quien lo desee. Contactar con Assumpta" 3
+    "13:30 Programa" 3 "Giséle Corboud" 2
+    "El libro es de la editorial Styria y la autora se llama" 3
+    "Reflejo de la situación que sufre cualquier víctima, hombre o mujer, durante y después del maltrato psicológico de su pareja, es, precisamente, lo que desvela" 2
+    "Gisèle Corboud (Sant Cugat del Vallès, 1949) se casó a los 21 años y vivió un tormentoso matrimonio que acabó tras 33 penosos años en un divorcio \"traumático y sórdido\". Ahora le ha aplicado el bisturí a su historia y el resultado es el libro" 5
+    "--" 2 }}
+{{ else if eq $kind "craft" }}
+  {{ $headings = dict "SU DELICADO CUIDADO:" 2 "EL INICIO DEL TRABAJO PINTÓRICO" 2 }}
+{{ end }}
+
+{{ $blocks := partial "reading/coalesce.html" (dict "blocks" .blocks "joins" $joins) }}
+{{ $roster := false }}{{ $seenStory := false }}
+{{ range $i, $block := $blocks }}
+  {{ if and $roster (hasPrefix $block "Para información adicional") }}</dl>{{ $roster = false }}{{ end }}
+  {{ if $roster }}
+    {{ if hasPrefix $block "(" }}<dd>{{ $page.RenderString (dict "display" "inline") $block }}</dd>
+    {{ else }}<dt>{{ $page.RenderString (dict "display" "inline") $block }}</dt>{{ end }}
+  {{ else }}
+    {{ $level := default 0 (index $headings $block) }}
+    {{ if findRE "^#{1,6} " $block }}{{ $level = len (index (findRE "^#{1,6}" $block) 0) }}{{ end }}
+    {{ if and (eq $kind "events") (findRE "^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)\\b" $block) }}{{ $level = 2 }}{{ end }}
+    {{ if $level }}
+      {{ partial "reading/heading.html" (dict "page" $page "ids" $ids "text" $block "level" $level "class" (cond (and (eq $kind "events") (gt (len (findRE "^(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)" $block)) 0)) "event-day" "")) }}
+      {{ $seenStory = false }}
+      {{ if eq $block "ARTISTAS REPRESENTADOS NA EXPOSICIÓN" }}<dl class="artist-roster">{{ $roster = true }}{{ end }}
+    {{ else }}
+      {{ $class := "" }}
+      {{ if or (in $sources $block) (hasPrefix $block "actos de promocion") (and (eq $kind "criticism") (or (eq $i 0) (and (eq $slug "ramon-casale") (eq $i 1)))) }}
+        {{ $class = "source-line" }}
+      {{ else if or (findRE "^(Del [0-9]|[0-9]{1,2}[-/]|[0-9]{1,2} de |Sábado,|fecha:|lugar:|\\*\\*(Lugar|Teléfono|Fecha):)" $block) (hasPrefix $block "El acto de presentación tendrá lugar") }}
+        {{ $class = "event-detail" }}
+      {{ else if and (eq $kind "events") (findRE "^[0-9]{1,2}[.:][0-9]{2}" $block) }}
+        {{ $class = "schedule-entry" }}
+      {{ else if and (eq $kind "events") (findRE "^--?" $block) }}
+        {{ $class = cond (or (in $block "¿") (gt (len (findRE "^-(Dicen|Perdone|No sé si se|Se pregunta|En fin|«Lágrimas)" $block)) 0)) "interview-question" "interview-answer" }}
+      {{ else if and (eq $kind "original") (eq $i 0) }}
+        {{ $class = "archive-note" }}
+      {{ else if or (eq $slug "eventos-2010") (and (eq $kind "archive") (eq $i 0)) }}
+        {{ $class = "archive-note" }}
+      {{ else if not $seenStory }}{{ if le (len $block) 600 }}{{ $class = "reading-lede" }}{{ end }}{{ $seenStory = true }}{{ end }}
+      {{ $quote := or (hasPrefix $block "“ Cada cual") (hasPrefix $block "\"desde el amor") (hasPrefix $block "A.PÀNIQUER") (hasPrefix $block "J. SAPEAU") (hasPrefix $block "No hay nada mejor que una calabaza") }}
+      {{ if $quote }}<blockquote class="document-quotation">{{ partial "reading/paragraph.html" (dict "page" $page "text" $block) }}</blockquote>
+      {{ else }}{{ partial "reading/paragraph.html" (dict "page" $page "text" $block "class" $class) }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if $roster }}</dl>{{ end }}

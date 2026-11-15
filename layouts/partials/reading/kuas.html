@@ -1,0 +1,23 @@
+{{ $page := .page }}{{ $ids := .ids }}{{ $grid := false }}{{ $sheet := false }}{{ $pending := false }}
+{{ range $i, $block := .blocks }}
+  {{ if eq $block "kuas de protección" }}
+    {{ partial "reading/heading.html" (dict "page" $page "ids" $ids "text" $block "level" 2) }}
+    <div class="kua-grid">{{ $grid = true }}
+  {{ else if and $grid (or (in (slice "SUN" "LI" "K'UN" "CHEN" "Tai Chi" "TUI" "KEN") $block) (eq $block "Dirección: norte")) }}
+    {{ if $sheet }}</dl></section>{{ end }}
+    <section class="kua-sheet">
+      {{ partial "reading/heading.html" (dict "page" $page "ids" $ids "text" $block "level" 3) }}
+      <dl class="fact-list">{{ $sheet = true }}
+  {{ else if $sheet }}
+    {{ if $pending }}<dd>{{ $page.RenderString (dict "display" "inline") $block }}</dd>{{ $pending = false }}
+    {{ else }}
+      {{ $parts := split $block ":" }}
+      <dt>{{ index $parts 0 }}:</dt>
+      {{ $value := strings.TrimSpace (delimit (after 1 $parts) ":") }}
+      {{ if $value }}<dd>{{ $page.RenderString (dict "display" "inline") $value }}</dd>{{ else }}{{ $pending = true }}{{ end }}
+    {{ end }}
+  {{ else }}
+    {{ partial "reading/paragraph.html" (dict "page" $page "text" $block "class" (cond (eq $i 0) "reading-lede" "")) }}
+  {{ end }}
+{{ end }}
+{{ if $sheet }}</dl></section>{{ end }}{{ if $grid }}</div>{{ end }}
