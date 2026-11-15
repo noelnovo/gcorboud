@@ -15,7 +15,10 @@ class PresentationTests(unittest.TestCase):
         expected = json.loads(SNAPSHOT.read_text())['source_files']
         actual = {file.relative_to(ROOT).as_posix(): hashlib.sha256(file.read_bytes()).hexdigest()
                   for file in (ROOT / 'content').rglob('*.md')}
-        self.assertEqual(actual, expected, 'This task does not authorize changing text, numbers, URLs or images.')
+        self.assertEqual({name: digest for name, digest in actual.items() if name in expected}, expected,
+                         'Original archival text, numbers, URLs and images must stay unchanged.')
+        self.assertEqual(set(actual) - set(expected), {'content/buenos-dias/_index.md'},
+                         'Only the explicitly requested Buenos días section may be added.')
 
     @unittest.skipUnless(os.environ.get('PUBLIC_DIR'), 'Set PUBLIC_DIR to check built HTML')
     def test_all_pages_keep_their_complete_content_links_images_and_legacy_anchors(self):

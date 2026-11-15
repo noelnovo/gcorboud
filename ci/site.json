@@ -1,0 +1,17 @@
+{
+  "site": "gcorboud",
+  "project_id": 25,
+  "harbor_path": "gcorboud/harbor-ci",
+  "dev_url": "https://gcorboud.int.downops.win",
+  "prod_url": "https://gcorboud.com",
+  "publishers": {
+    "dev": {
+      "client_id": "gcorboud-whatsapp-publisher-dev",
+      "subject": "b06c8ac8-82f0-4cc8-b849-58163b6edfc9"
+    },
+    "prod": {
+      "client_id": "gcorboud-whatsapp-publisher-prod",
+      "subject": "f88157a1-45ae-4e2f-9340-144bd78564ff"
+    }
+  }
+}

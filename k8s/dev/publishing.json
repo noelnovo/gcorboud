@@ -1,0 +1,244 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "gcorboud-dev-tls",
+        "namespace": "gcorboud-dev",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultAuth",
+      "metadata": {
+        "name": "gcorboud-dev-tls",
+        "namespace": "gcorboud-dev",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultConnectionRef": "vault-secrets-operator/default",
+        "method": "jwt",
+        "mount": "jwt",
+        "jwt": {
+          "role": "gcorboud-dev-tls",
+          "serviceAccount": "gcorboud-dev-tls",
+          "audiences": [
+            "vault-vso"
+          ],
+          "tokenExpirationSeconds": 600
+        }
+      }
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultPKISecret",
+      "metadata": {
+        "name": "publisher-tls",
+        "namespace": "gcorboud-dev",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultAuthRef": "gcorboud-dev-tls",
+        "mount": "gcorboud-pki",
+        "role": "publisher-dev",
+        "commonName": "gcorboud-publisher.gcorboud-dev.svc.cluster.local",
+        "ttl": "168h",
+        "expiryOffset": "24h",
+        "revoke": true,
+        "destination": {
+          "name": "publisher-tls",
+          "create": true,
+          "type": "kubernetes.io/tls",
+          "transformation": {
+            "excludeRaw": true,
+            "excludes": [
+              ".*"
+            ],
+            "templates": {
+              "tls.crt": {
+                "text": "{{ .Secrets.certificate }}"
+              },
+              "tls.key": {
+                "text": "{{ .Secrets.private_key }}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gcorboud-publisher",
+        "namespace": "gcorboud-dev"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "gcorboud"
+        },
+        "ports": [
+          {
+            "name": "https",
+            "port": 8443,
+            "targetPort": 8443
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolumeClaim",
+      "metadata": {
+        "name": "buenos-dias",
+        "namespace": "gcorboud-dev"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "storageClassName": "local-path",
+        "resources": {
+          "requests": {
+            "storage": "256Mi"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "Role",
+      "metadata": {
+        "name": "publisher-token-request",
+        "namespace": "gcorboud-dev",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "rules": [
+        {
+          "apiGroups": [
+            ""
+          ],
+          "resources": [
+            "serviceaccounts/token"
+          ],
+          "resourceNames": [
+            "gcorboud-dev-tls"
+          ],
+          "verbs": [
+            "create"
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1",
+      "kind": "RoleBinding",
+      "metadata": {
+        "name": "publisher-token-request",
+        "namespace": "gcorboud-dev",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "roleRef": {
+        "apiGroup": "rbac.authorization.k8s.io",
+        "kind": "Role",
+        "name": "publisher-token-request"
+      },
+      "subjects": [
+        {
+          "kind": "ServiceAccount",
+          "name": "vault-secrets-operator-controller-manager",
+          "namespace": "vault-secrets-operator"
+        }
+      ]
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "web-and-publisher",
+        "namespace": "gcorboud-dev"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "gcorboud"
+          }
+        },
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ],
+        "ingress": [
+          {
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        ],
+        "egress": [
+          {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "ipBlock": {
+                  "cidr": "0.0.0.0/0",
+                  "except": [
+                    "10.0.0.0/8",
+                    "172.16.0.0/12",
+                    "192.168.0.0/16",
+                    "169.254.0.0/16"
+                  ]
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 443
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

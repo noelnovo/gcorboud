@@ -13,3 +13,8 @@
 ## Unreleased
 
 - Initial gcorboud dev deployment via GitLab CI, Harbor, Vault, and ArgoCD.
+# 0.3.0
+
+- Sección «Buenos días» con lectura pública, texto íntegro y almacenamiento persistente.
+- Publicación privada por TLS, cuenta de servicio Keycloak, JWT con permisos exactos e idempotencia.
+- Producción gcorboud.com separada de dev; releases con OIDC de CI, digests y sync manual de Argo.
