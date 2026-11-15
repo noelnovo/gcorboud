@@ -83,7 +83,7 @@ def main():
                 "resources": {"requests": {"cpu": "10m", "memory": "40Mi"}, "limits": {"cpu": "300m", "memory": "128Mi"}},
                 "volumeMounts": [{"name": "posts", "mountPath": "/data"}, {"name": "tls", "mountPath": "/run/publisher-tls", "readOnly": True}]}]
             volumes += [{"name": "posts", "persistentVolumeClaim": {"claimName": "buenos-dias"}}, {"name": "tls", "secret": {"secretName": "publisher-tls", "defaultMode": 288}}]
-        deployment = obj("Deployment", site, ns, {"replicas": 1, "strategy": {"type": "Recreate"}, "selector": {"matchLabels": {"app": site}},
+        deployment = obj("Deployment", site, ns, {"replicas": 1, "strategy": {"type": "Recreate", "rollingUpdate": None}, "selector": {"matchLabels": {"app": site}},
             "template": {"metadata": {"labels": {"app": site}}, "spec": {"automountServiceAccountToken": False,
                 "securityContext": {"runAsNonRoot": True, "fsGroup": 10001, "seccompProfile": {"type": "RuntimeDefault"}},
                 "imagePullSecrets": [{"name": "harbor-pull"}], "containers": containers, "volumes": volumes}}}, "apps/v1")
