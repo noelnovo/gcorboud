@@ -11,7 +11,7 @@
     const menu = header.querySelector('.mobile-menu');
     const toggle = menu?.querySelector('.nav-toggle');
     const nav = menu?.querySelector('.main-nav');
-    const compact = window.matchMedia('(max-width: 1060px)');
+    const compact = window.matchMedia('(max-width: 1200px)');
     const setMenu = open => {
       header.classList.toggle('menu-open', open);
       if (menu) menu.open = open;

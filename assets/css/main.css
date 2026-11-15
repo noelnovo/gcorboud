@@ -13,6 +13,17 @@
   --header-height: 80px;
 }
 
+/* Live writing shares the archival site's typography and quiet violet accent. */
+.buenos-dias .page-heading, .buenos-dias-list, .buenos-dias-pagination { max-width: 70ch; margin-inline: auto; }
+.buenos-dias h1, .buenos-dias h2, .buenos-dias-entry p { overflow-wrap: anywhere; }
+.buenos-dias-entry { padding-block: 28px; border-bottom: 1px solid var(--line); }
+.buenos-dias-entry:first-child { padding-top: 0; }
+.buenos-dias-entry time { color: var(--muted); font-size: 14px; }
+.buenos-dias-entry h2 { margin: 8px 0 16px; font: 400 clamp(26px, 4vw, 36px)/1.2 Georgia, serif; }
+.buenos-dias-entry p { color: var(--text); font-size: 18px; }
+.buenos-dias-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.buenos-dias-pagination { display: flex; justify-content: space-between; gap: 24px; padding-top: 32px; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 16px); }
 body {
@@ -227,7 +238,7 @@ main :target, main :focus { scroll-margin-top: calc(var(--header-height) + 16px)
   @keyframes media-loading { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1200px) {
   .site-header { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 0 12px; min-height: 68px; padding: 8px 0; }
   .brand { flex-direction: row; align-items: center; gap: 14px; }
   .desktop-nav { display: none; }

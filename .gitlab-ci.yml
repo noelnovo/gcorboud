@@ -1,11 +1,15 @@
-stages: [test, build, deploy]
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_MESSAGE =~ /^\[gitops\]/'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "push"'
 
+stages: [test, publish]
 variables:
-  REGISTRY_HOST: registry.downops.win
-  IMAGE_REPOSITORY: registry.downops.win/gcorboud/gcorboud
   DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
-  DOCKER_DRIVER: overlay2
 
 site_test:
   stage: test
@@ -13,105 +17,60 @@ site_test:
     name: hugomods/hugo:dart-sass-0.165.0
     entrypoint: [""]
   before_script:
+    - unset VAULT_TOKEN
     - apk add --no-cache python3
   script:
-    - hugo --minify --baseURL https://gcorboud.int.downops.win/ --destination public
+    - hugo --minify --destination public
     - test -s public/index.html
     - test -s public/robots.txt
     - test -s public/galerias/index.html
     - test -s public/blog/index.html
     - PUBLIC_DIR=public python3 -m unittest discover -s tests
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_PIPELINE_SOURCE != "schedule" && ($CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main")'
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
 
-renew_vault_ci_token:
+publisher_test:
   stage: test
-  image: alpine:3.21
+  image: python:3.13-alpine
   before_script:
-    - apk add --no-cache curl ca-certificates
+    - unset VAULT_TOKEN
+    - pip install --no-cache-dir -r publisher/requirements.txt
   script:
-    - |
-      set -eu
-      curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
-        --request POST -H "X-Vault-Token: ${VAULT_TOKEN}" \
-        "${VAULT_ADDR}/v1/auth/token/renew-self" >/dev/null
-      echo "Vault CI token renewed"
+    - PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_*.py' -v
+    - python3 -m compileall -q ci publisher
   rules:
-    - if: '$CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
 
-build_dev:
-  stage: build
-  image: docker:27-cli
+renew_legacy_token:
+  stage: test
+  image: python:3.13-alpine
+  script:
+    - python3 ci/renew_legacy_token.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
+publish:
+  stage: publish
+  image: docker:27
   services:
     - name: docker:27-dind
-      alias: docker
       command: ["--tls=false"]
-  needs: [site_test, renew_vault_ci_token]
+  resource_group: gcorboud-publication
+  timeout: 25m
+  id_tokens:
+    VAULT_ID_TOKEN:
+      aud: https://vault.int.downops.win/gcorboud
   before_script:
-    - apk add --no-cache curl jq ca-certificates
+    - unset VAULT_TOKEN
+    - apk add --no-cache python3 git openssh-client ca-certificates
   script:
-    - |
-      set -eu
-      VAULT_DATA="$(curl --fail --silent --show-error --connect-timeout 10 --max-time 30 -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/gcorboud/data/gcorboud/harbor-ci")"
-      HARBOR_ROBOT_NAME="$(printf '%s' "$VAULT_DATA" | jq -er '.data.data.HARBOR_ROBOT_NAME')"
-      HARBOR_ROBOT_SECRET="$(printf '%s' "$VAULT_DATA" | jq -er '.data.data.HARBOR_ROBOT_SECRET')"
-      printf '%s' "$HARBOR_ROBOT_SECRET" | docker login "$REGISTRY_HOST" --username "$HARBOR_ROBOT_NAME" --password-stdin
-      VERSION="$(tr -d '\r\n' < VERSION)"
-      IMAGE_TAG="dev-${VERSION}-${CI_COMMIT_SHORT_SHA}"
-      docker build --build-arg HUGO_BASEURL="https://gcorboud.int.downops.win/" --tag "${IMAGE_REPOSITORY}:${IMAGE_TAG}" .
-      docker run --rm "${IMAGE_REPOSITORY}:${IMAGE_TAG}" nginx -t
-      docker push "${IMAGE_REPOSITORY}:${IMAGE_TAG}"
-      unset HARBOR_ROBOT_NAME HARBOR_ROBOT_SECRET VAULT_DATA
-      printf 'IMAGE_TAG=%s\n' "$IMAGE_TAG" > image.env
+    - python3 ci/delivery.py
   artifacts:
-    reports:
-      dotenv: image.env
+    paths: [production-receipt.json]
+    when: on_success
+    expire_in: 7 days
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev" && $CI_COMMIT_MESSAGE !~ /^chore: deploy dev image/'
-
-write_dev_manifest:
-  stage: deploy
-  image: alpine:3.21
-  needs: [build_dev]
-  resource_group: gcorboud-dev
-  environment:
-    name: dev
-    url: https://gcorboud.int.downops.win
-  before_script:
-    - apk add --no-cache git openssh-client curl jq ca-certificates
-  script:
-    - |
-      set -eu
-      git fetch origin dev
-      if [ "$(git rev-parse origin/dev)" != "$CI_COMMIT_SHA" ]; then
-        echo "A newer dev commit exists; skipping this superseded deployment."
-        exit 0
-      fi
-      sed -i "s#^          image: .*#          image: registry.int.downops.win/gcorboud/gcorboud:${IMAGE_TAG}#" k8s/dev/deployment.yaml
-      git config user.name "GitLab CI"
-      git config user.email "gitlab-ci@gcorboud.invalid"
-      git add k8s/dev/deployment.yaml
-      if ! git diff --cached --quiet; then
-        git commit -m "chore: deploy dev image ${IMAGE_TAG}"
-        git -c http.extraHeader="JOB-TOKEN: ${CI_JOB_TOKEN}" push "${CI_SERVER_URL}/${CI_PROJECT_PATH}.git" HEAD:dev
-      fi
-      curl --fail --silent --show-error --connect-timeout 10 --max-time 30 \
-        --resolve argocd.int.downops.win:443:10.2.0.10 \
-        -H "Content-Type: application/json" -H "X-Gitlab-Event: Push Hook" \
-        --data-binary '{"object_kind":"push","ref":"refs/heads/dev","project":{"web_url":"https://10.2.0.11/gcorboud/gcorboud","git_ssh_url":"ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git"},"repository":{"url":"ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git"}}' \
-        https://argocd.int.downops.win/api/webhook
-      GITHUB_DATA="$(curl --fail --silent --show-error --connect-timeout 10 --max-time 30 -H "X-Vault-Token: ${VAULT_TOKEN}" "${VAULT_ADDR}/v1/gcorboud/data/gcorboud/github")"
-      umask 077
-      mkdir -p "$HOME/.ssh"
-      printf '%s' "$GITHUB_DATA" | jq -er '.data.data.GITHUB_SSH_PRIVATE_KEY' > "$HOME/.ssh/gcorboud-mirror"
-      trap 'rm -f "$HOME/.ssh/gcorboud-mirror"' EXIT
-      ssh-keyscan -H github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
-      GIT_SSH_COMMAND="ssh -i $HOME/.ssh/gcorboud-mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-        git push git@github.com:noelnovo/gcorboud.git HEAD:dev
-      unset GITHUB_DATA
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev" && $CI_COMMIT_MESSAGE !~ /^chore: deploy dev image/'
-
-# main is reserved for a future production release. No production deploy job or
-# ArgoCD Application exists yet; do not activate one from the dev branch.
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev" && $CI_COMMIT_REF_PROTECTED == "true"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/ && $CI_COMMIT_REF_PROTECTED == "true"'
+      when: manual
+      allow_failure: false
