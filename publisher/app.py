@@ -210,8 +210,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def page(self, title, content, status=200, canonical="/buenos-dias/"):
         shell = self.server.shell
-        shell = re.sub(r"<title>.*?</title>", "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
-        shell = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
+        shell = re.sub(r"<title>.*?</title>", lambda _: "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
+        shell = re.sub(r'<link rel="canonical"[^>]*>', lambda _: '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
         self.reply(status, shell.replace(MARKER, content).encode(), "text/html; charset=utf-8")
 
     def do_GET(self):
