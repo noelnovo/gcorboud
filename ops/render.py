@@ -87,6 +87,13 @@ def main():
             "template": {"metadata": {"labels": {"app": site}}, "spec": {"automountServiceAccountToken": False,
                 "securityContext": {"runAsNonRoot": True, "fsGroup": 10001, "seccompProfile": {"type": "RuntimeDefault"}},
                 "imagePullSecrets": [{"name": "harbor-pull"}], "containers": containers, "volumes": volumes}}}, "apps/v1")
+        if site == "gcorboud":
+            # Cluster DNS intermittently returns the NPM IP for this PUBLIC
+            # issuer. Public A records independently verified via HTTPS DNS.
+            # Scope transport selection to these pods; retain original Host,
+            # issuer, SNI and full public certificate/hostname verification.
+            deployment["spec"]["template"]["spec"]["hostAliases"] = [
+                {"ip": ip, "hostnames": ["keycloak.downops.win"]} for ip in ["104.21.48.118", "172.67.151.14"]]
         if env == "dev":
             web["image"] = "registry.int.downops.win/gcorboud/gcorboud:dev-0.2.0-e3a54888"
             write("k8s/dev/deployment.yaml", deployment)
