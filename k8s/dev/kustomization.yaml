@@ -8,5 +8,19 @@
     "service.yaml",
     "vault-auth.yaml",
     "harbor-pull.yaml"
+  ],
+  "images": [
+    {
+      "name": "registry.int.downops.win/gcorboud/gcorboud",
+      "newName": "registry.int.downops.win/gcorboud/gcorboud",
+      "newTag": "dev-0.3.0-6bcf26ee7afdb985ca012e978e41a2192749123e",
+      "digest": "sha256:d5aeb62718a491783ffff4b37faf516b7c54307ce69be27d4f4a1734370f873b"
+    },
+    {
+      "name": "gcorboud-publisher",
+      "newName": "registry.int.downops.win/gcorboud/gcorboud",
+      "newTag": "publisher-dev-0.3.0-6bcf26ee7afdb985ca012e978e41a2192749123e",
+      "digest": "sha256:d9da3f882e20591fdb57761b4e0b061ec83b49a8db95221dad357fe55dad8503"
+    }
   ]
 }
