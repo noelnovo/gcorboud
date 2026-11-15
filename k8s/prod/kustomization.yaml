@@ -3,5 +3,19 @@
   "kind": "Kustomization",
   "resources": [
     "publishing.json"
+  ],
+  "images": [
+    {
+      "name": "registry.int.downops.win/gcorboud/gcorboud",
+      "newName": "registry.int.downops.win/gcorboud/gcorboud",
+      "newTag": "0.3.0-55cd3134061e36a9737c7064764a20497318f876",
+      "digest": "sha256:fed150e005b21ce36eaf60a9529a27d2680066468ee0da5633143f66ac1793f3"
+    },
+    {
+      "name": "gcorboud-publisher",
+      "newName": "registry.int.downops.win/gcorboud/gcorboud",
+      "newTag": "publisher-0.3.0-55cd3134061e36a9737c7064764a20497318f876",
+      "digest": "sha256:20c7aa0d403bcf22b9e816e127de75cdae7f2ea6d20d7bd675841ffa4b52d3af"
+    }
   ]
 }
