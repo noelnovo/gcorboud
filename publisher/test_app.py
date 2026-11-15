@@ -128,6 +128,13 @@ class PublisherTests(unittest.TestCase):
             with self.subTest():
                 self.assertEqual(self.call(payload=payload)[0], 400)
 
+    def test_title_backslashes_are_literal(self):
+        self.payload["text"] = r"Una reflexión \1 y \g<name>"
+        self.assertEqual(self.call()[0], 201)
+        status, body, _ = self.call(self.public, "GET", "/buenos-dias/" + self.payload["message_id"] + "/")
+        self.assertEqual(status, 200)
+        self.assertIn(r"Una reflexión \1 y \g&lt;name&gt;", body)
+
     def test_empty_state_and_not_found(self):
         self.assertIn("Todavía no hay publicaciones", self.call(self.public, "GET", "/buenos-dias/")[1])
         self.assertEqual(self.call(self.public, "GET", "/buenos-dias/" + "a" * 64 + "/")[0], 404)

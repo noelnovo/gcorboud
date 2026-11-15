@@ -20,13 +20,14 @@ El sitio compilado se genera en `public/` y se puede alojar como archivos estát
 - URL interna: <https://gcorboud.int.downops.win/>.
 - Cada push a `dev` en GitLab ejecuta la validación Hugo, construye una imagen
   `dev-<VERSION>-<commit>` y la publica en Harbor (`gcorboud/gcorboud`).
-- La CI actualiza `k8s/dev/deployment.yaml`, notifica el webhook de ArgoCD y
+- La CI fija los digests en `k8s/dev/kustomization.yaml`, notifica el webhook de ArgoCD y
   refleja la rama completa en GitHub. No hay un script de sondeo del registry.
 - ArgoCD aplica `k8s/dev` desde `dev` en el namespace `gcorboud-dev`; Kubernetes
   sustituye el pod cuando cambia la referencia de imagen y comprueba `/healthz`.
 - Las credenciales de CI, descarga de imágenes y acceso GitOps proceden de Vault.
-  El token de acceso a Vault de CI es una variable protegida contra exposición en
-  los logs; los SecretID de AppRole se crean fuera de Git. No añadir secretos al repo.
+  La publicación utiliza OIDC de GitLab; el acceso GitOps y la descarga de dev
+  conservan sus AppRoles existentes. Los nuevos lectores usan JWT proyectados.
+  Los SecretID de AppRole se crean fuera de Git. No añadir secretos al repo.
 - Producción: <https://gcorboud.com/>. Se prepara mediante una MR de release
   `dev` → `main`, etiqueta protegida `v<VERSION>` y publicación manual de CI.
   La CI entrega `production-receipt.json` con los digests probados; una MR separada
@@ -90,7 +91,7 @@ PYTHONPATH=publisher .venv/bin/python -m unittest discover -s publisher -p 'test
 
 Las pruebas usan claves y datos sintéticos, incluyendo firma falsa, token
 caducado, otra audiencia/identidad/permiso, XSS, contenido largo, persistencia,
-idempotencia y límites. No publicar fixtures en producción para hacer pruebas.
+idempotencia y límites. Las pruebas automáticas no solicitan credenciales de producción.
 
 ### Secretos en Vault
 

@@ -92,6 +92,7 @@ class Store:
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, created TEXT NOT NULL, payload_hash TEXT NOT NULL)")
+            db.execute("CREATE INDEX IF NOT EXISTS posts_created ON posts(created DESC,id DESC)")
 
     @contextmanager
     def connect(self):
@@ -210,8 +211,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def page(self, title, content, status=200, canonical="/buenos-dias/"):
         shell = self.server.shell
-        shell = re.sub(r"<title>.*?</title>", "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
-        shell = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
+        shell = re.sub(r"<title>.*?</title>", lambda _: "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
+        shell = re.sub(r'<link rel="canonical"[^>]*>', lambda _: '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
         self.reply(status, shell.replace(MARKER, content).encode(), "text/html; charset=utf-8")
 
     def do_GET(self):
