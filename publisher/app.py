@@ -92,6 +92,7 @@ class Store:
         with self.connect() as db:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, created TEXT NOT NULL, payload_hash TEXT NOT NULL)")
+            db.execute("CREATE INDEX IF NOT EXISTS posts_created ON posts(created DESC,id DESC)")
 
     @contextmanager
     def connect(self):
