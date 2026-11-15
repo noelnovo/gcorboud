@@ -244,7 +244,8 @@ class Handler(BaseHTTPRequestHandler):
                 content += '<div class="buenos-dias-list">'
                 for row in rows[:20]:
                     href = "/buenos-dias/" + row["id"] + "/"
-                    content += '<article class="buenos-dias-entry"><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time><h2><a href="' + href + '">' + html.escape(row["title"]) + '</a></h2><p>' + html.escape(row["body"][:250]) + ('…' if len(row["body"]) > 250 else '') + '</p><a class="text-link" href="' + href + '">Leer publicación →</a></article>'
+                    # Headline-only list; the linked page carries the full text.
+                    content += '<article class="buenos-dias-entry"><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time><h2><a href="' + href + '">' + html.escape(row["title"]) + '</a></h2></article>'
                 content += '</div><nav class="buenos-dias-pagination" aria-label="Páginas de publicaciones">'
                 if page > 1:
                     content += '<a class="text-link" href="?page=' + str(page - 1) + '">← Anteriores</a>'

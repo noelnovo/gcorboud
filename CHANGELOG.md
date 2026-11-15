@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — Listado compacto de Buenos días
+
+- La lista de Buenos días muestra solo la fecha y el titular, enlazado al
+  artículo completo; el texto íntegro deja de repetirse en el listado.
+- Ningún archivo de `content/` se modifica y el contenido de cada artículo
+  publicado permanece íntegro en su página.
+
 ## 0.2.0 — Presentación editorial del archivo
 
 - Formatos de lectura según el contenido: cronología y formación, textos

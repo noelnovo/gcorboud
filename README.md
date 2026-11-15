@@ -39,22 +39,24 @@ El sitio compilado se genera en `public/` y se puede alojar como archivos estát
 
 ## Buenos días: publicar desde WhatsApp
 
-Desde el remitente ya autorizado, enviar un mensaje de texto así:
+Desde el remitente ya autorizado, envía cualquier mensaje de texto; se publica
+íntegro, con sus párrafos y saltos de línea:
 
 ```text
-/buenosdias
 Título o primera frase
 
-El texto completo, con sus párrafos y saltos de línea.
+El texto completo.
 ```
 
 El webhook existente verifica la firma de Meta, el número de negocio y el
-remitente antes de encolar el mensaje. Otros textos no se publican; `health`
-conserva su comprobación de WalletTracker. No se envían respuestas de WhatsApp.
-El texto se publica íntegro, sin Markdown/HTML ejecutable ni reescritura. La
-primera línea sirve de título (máximo 120 caracteres en el título, sin recortar
-el cuerpo). Límite del servicio: 65.536 caracteres; WhatsApp puede imponer uno
-menor. La lista muestra 20 entradas por página.
+remitente antes de encolar el mensaje. Solo `health` se reserva para su
+comprobación de WalletTracker; los mensajes en blanco se ignoran. No se envían
+respuestas de WhatsApp. El texto se publica íntegro, sin Markdown/HTML
+ejecutable ni reescritura. La primera línea sirve de título (máximo 120
+caracteres en el título, sin recortar el cuerpo). Límite del servicio: 65.536
+caracteres; WhatsApp puede imponer uno menor. La lista muestra 20 entradas por
+página, **solo con la fecha y el titular**; el texto íntegro queda dentro de
+cada artículo enlazado.
 
 El escritor solo escucha por TLS en el servicio ClusterIP privado
 `gcorboud-publisher.gcorboud-prod.svc.cluster.local:8443`, ruta

@@ -139,6 +139,18 @@ class PublisherTests(unittest.TestCase):
         self.assertIn("Todavía no hay publicaciones", self.call(self.public, "GET", "/buenos-dias/")[1])
         self.assertEqual(self.call(self.public, "GET", "/buenos-dias/" + "a" * 64 + "/")[0], 404)
 
+    def test_listing_shows_headline_only_and_links_full_text(self):
+        self.payload["text"] = "Titular de la publicación\n\n" + "Cuerpo extenso que no debe aparecer en el listado.\n" * 40
+        self.call()
+        status, listing, _ = self.call(self.public, "GET", "/buenos-dias/")
+        self.assertEqual(status, 200)
+        self.assertIn("Titular de la publicación", listing)
+        self.assertNotIn("Cuerpo extenso", listing)
+        self.assertIn('/buenos-dias/' + self.payload["message_id"] + '/', listing)
+        status, detail, _ = self.call(self.public, "GET", "/buenos-dias/" + self.payload["message_id"] + "/")
+        self.assertEqual(status, 200)
+        self.assertIn("Cuerpo extenso", detail)
+
     def test_database_survives_reopen(self):
         self.call()
         reopened = app.Store(self.store.path)
