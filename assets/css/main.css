@@ -19,8 +19,8 @@
 .buenos-dias-entry { padding-block: 28px; border-bottom: 1px solid var(--line); }
 .buenos-dias-entry:first-child { padding-top: 0; }
 .buenos-dias-entry time { color: var(--muted); font-size: 14px; }
-.buenos-dias-entry h2 { margin: 6px 0 0; font: 400 clamp(26px, 4vw, 36px)/1.2 Georgia, serif; }
-.buenos-dias-entry p { color: var(--text); font-size: 18px; }
+.buenos-dias-entry h2 { margin: 6px 0 0; font: 400 clamp(26px, 4vw, 36px)/1.2 "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; }
+.buenos-dias-entry p { color: var(--text); font-size: 18px; font-family: "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; }
 .buenos-dias-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .buenos-dias-pagination { display: flex; justify-content: space-between; gap: 24px; padding-top: 32px; }
 
@@ -30,7 +30,7 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--ink);
-  font: 16px/1.65 Arial, Helvetica, sans-serif;
+  font: 16px/1.65 "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -94,16 +94,16 @@ main :target, main :focus { scroll-margin-top: calc(var(--header-height) + 16px)
 .page-heading .eyebrow { margin: 0; }
 .page-heading h1 { margin: 9px 0 12px; font: 400 clamp(38px, 6vw, 68px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
 .page-description { max-width: 60ch; margin: 0; color: var(--muted); font: 400 20px/1.55 Georgia, "Times New Roman", serif; }
-.prose { width: 100%; min-width: 0; max-width: 70ch; margin: 0 auto 40px; color: #e4dfe1; font-size: 18px; line-height: 1.75; overflow-wrap: break-word; }
+.prose { width: 100%; min-width: 0; max-width: 70ch; margin: 0 auto 40px; color: #e4dfe1; font-size: 18px; line-height: 1.75; overflow-wrap: break-word; font-family: "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.1em; }
-.prose h2, .prose h3, .prose h4 { margin: 2em 0 .75em; color: #fff; font: 400 30px/1.25 Georgia, "Times New Roman", serif; text-wrap: balance; }
+.prose h2, .prose h3, .prose h4 { margin: 2em 0 .75em; color: #fff; font: 400 30px/1.25 "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; text-wrap: balance; }
 .prose h3 { font-size: 24px; }
 .prose h4 { font-size: 20px; }
 .prose a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .prose a:hover { color: #fff; }
 .prose ul, .prose ol { padding-left: 1.4em; }
-.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--accent); color: #d9c9df; font: italic 20px/1.55 Georgia, "Times New Roman", serif; }
+.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid var(--accent); color: #d9c9df; font: italic 20px/1.55 "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; }
 
 /* Reading formats follow the content's role, not a uniform paragraph wall.
    All source Markdown, dates, names, figures, links and artwork stay intact. */
@@ -121,7 +121,7 @@ main :target, main :focus { scroll-margin-top: calc(var(--header-height) + 16px)
 .reading-index a:hover, .reading-index a:focus-visible { color: var(--accent-soft); }
 .reading-index summary { min-height: 44px; padding-block: 10px; font-weight: 700; cursor: pointer; }
 .reading-index summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.prose .reading-lede { font: 400 22px/1.65 Georgia, "Times New Roman", serif; color: var(--text); margin-bottom: 1.5em; }
+.prose .reading-lede { font: 400 22px/1.65 "Century Gothic", "CenturyGothic", Futura, "Trebuchet MS", sans-serif; color: var(--text); margin-bottom: 1.5em; }
 .prose .source-line { margin: 0 0 1.4em; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .prose .document-signature { margin-top: 1.5em; color: var(--accent-soft); font-size: 15px; font-weight: 700; }
 .prose .source-line + h2 { margin-top: 1em; }
