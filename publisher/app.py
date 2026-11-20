@@ -1,6 +1,7 @@
 """Buenos días: public read-only HTML and a separate, authenticated TLS writer."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import base64
 import hashlib
 import html
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -93,6 +94,10 @@ class Store:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, created TEXT NOT NULL, payload_hash TEXT NOT NULL)")
             db.execute("CREATE INDEX IF NOT EXISTS posts_created ON posts(created DESC,id DESC)")
+            for col, decl in (("image_blob", "BLOB"), ("image_type", "TEXT")):
+                cols = {r[1] for r in db.execute("PRAGMA table_info(posts)")}
+                if col not in cols:
+                    db.execute("ALTER TABLE posts ADD COLUMN " + col + " " + decl)
 
     @contextmanager
     def connect(self):
@@ -104,8 +109,13 @@ class Store:
         finally:
             db.close()
 
+    _IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
+    _IMAGE_MAX = 5 * 1024 * 1024
+
     def publish(self, payload):
-        if not isinstance(payload, dict) or set(payload) != {"message_id", "text"}:
+        if not isinstance(payload, dict) or not {"message_id", "text"} <= set(payload):
+            raise Rejected(400)
+        if set(payload) - {"message_id", "text", "image"}:
             raise Rejected(400)
         mid, text = payload["message_id"], payload["text"]
         if not isinstance(mid, str) or not re.fullmatch("[a-f0-9]{64}", mid):
@@ -114,6 +124,20 @@ class Store:
             raise Rejected(400)
         if any(ord(c) < 32 and c not in "\r\n\t" for c in text):
             raise Rejected(400)
+        image_blob, image_type = None, None
+        image = payload.get("image")
+        if image is not None:
+            if not isinstance(image, dict) or set(image) != {"content_type", "data"}:
+                raise Rejected(400)
+            image_type = image["content_type"]
+            if image_type not in self._IMAGE_TYPES:
+                raise Rejected(415)
+            try:
+                image_blob = base64.b64decode(image["data"], validate=True)
+            except (ValueError, TypeError):
+                raise Rejected(400)
+            if not image_blob or len(image_blob) > self._IMAGE_MAX:
+                raise Rejected(413)
         # Preserve text verbatim. It is always escaped on output, never executed
         # as HTML, Markdown or a Hugo template.
         digest = hashlib.sha256(text.encode()).hexdigest()
@@ -129,7 +153,8 @@ class Store:
             cutoff = datetime.fromtimestamp(time.time() - 3600, timezone.utc).isoformat()
             if db.execute("SELECT COUNT(*) FROM posts WHERE created>?", (cutoff,)).fetchone()[0] >= 30:
                 raise Rejected(429)
-            db.execute("INSERT INTO posts VALUES (?,?,?,?,?)", (mid, title, text, datetime.now(timezone.utc).isoformat(), digest))
+            db.execute("INSERT INTO posts (id,title,body,created,payload_hash,image_blob,image_type) VALUES (?,?,?,?,?,?,?)",
+                       (mid, title, text, datetime.now(timezone.utc).isoformat(), digest, image_blob, image_type))
         return True
 
     def list(self, page):
@@ -253,12 +278,21 @@ class Handler(BaseHTTPRequestHandler):
                     content += '<a class="text-link" href="?page=' + str(page + 1) + '">Más publicaciones →</a>'
                 content += '</nav>'
             self.page("Buenos días", content)
+        elif re.fullmatch(r"/buenos-dias/[a-f0-9]{64}/image", url.path):
+            row = self.server.store.get(url.path.split("/")[2])
+            if row is None or row["image_blob"] is None:
+                self.reply(404)
+                return
+            self.reply(200, row["image_blob"], row["image_type"])
         elif re.fullmatch(r"/buenos-dias/[a-f0-9]{64}/", url.path):
             row = self.server.store.get(url.path.split("/")[2])
             if row is None:
                 self.page("No encontrado", '<div class="prose"><h1>Publicación no encontrada</h1><a href="/buenos-dias/">Volver a Buenos días</a></div>', 404)
                 return
-            content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header><div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
+            image = ""
+            if row["image_blob"] is not None:
+                image = '<figure class="buenos-dias-image"><img src="/buenos-dias/' + row["id"] + '/image" alt="' + html.escape(row["title"]) + '" loading="lazy"></figure>'
+            content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header>' + image + '<div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
             self.page(row["title"], content, canonical=url.path)
         else:
             self.reply(404)
