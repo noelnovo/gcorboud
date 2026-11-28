@@ -110,14 +110,18 @@ class Store:
         mid, text = payload["message_id"], payload["text"]
         if not isinstance(mid, str) or not re.fullmatch("[a-f0-9]{64}", mid):
             raise Rejected(400)
-        if not isinstance(text, str) or not text.strip() or len(text) > MAX_TEXT:
+        if not isinstance(text, str) or len(text) > MAX_TEXT:
+            raise Rejected(400)
+        if payload.get("image") is None and not text.strip():
             raise Rejected(400)
         if any(ord(c) < 32 and c not in "\r\n\t" for c in text):
             raise Rejected(400)
         # Preserve text verbatim. It is always escaped on output, never executed
         # as HTML, Markdown or a Hugo template.
         digest = hashlib.sha256(text.encode()).hexdigest()
-        first = next(line.strip() for line in text.splitlines() if line.strip())
+        first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+        if not first and image_blob is not None:
+            first = "Imagen"
         title = first[:117] + "…" if len(first) > 120 else first
         with self.lock, self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
