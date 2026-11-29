@@ -123,7 +123,7 @@ hugo.toml      menús y configuración
 
 Los textos e imágenes provienen del sitio original y pertenecen a sus respectivos autores. Se han reorganizado para la nueva estructura; algunas erratas del sitio legado pueden mantenerse.
 
-## Arquitectura (visión DevOps / portfolio)
+## Arquitectura (visión DevOps)
 
 Gcorboud es un sitio estático en Hugo servido desde Kubernetes, con un pequeño
 servicio Python para "Buenos días" que acepta publicaciones desde un remitente
