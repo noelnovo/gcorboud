@@ -85,6 +85,71 @@ class Auth:
             raise Rejected(503) from None
 
 
+def generate_title(text):
+    """Best-effort title via OpenCode/Beam Free; falls back to first line."""
+    url = os.environ.get("OPENCODE_URL", "").rstrip("/")
+    client_id = os.environ.get("OPENCODE_CLIENT_ID", "")
+    secret = ""
+    try:
+        secret = (Path(os.environ.get("OPENCODE_SECRET_FILE", "/run/secrets/opencode/OPENCODE_CLIENT_SECRET")).read_text().strip())
+    except FileNotFoundError:
+        secret = os.environ.get("OPENCODE_CLIENT_SECRET", "")
+    if not url or not client_id or not secret:
+        return None
+    token_url = os.environ.get("OPENCODE_TOKEN_URL", "https://keycloak.downops.win/realms/downops/protocol/openid-connect/token")
+    agent = os.environ.get("OPENCODE_AGENT", "buenos-dias-title")
+    model = os.environ.get("OPENCODE_MODEL", "opencode-go/beam-free")
+    directory = os.environ.get("OPENCODE_SESSION_DIR", "/app")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    # token
+    try:
+        data = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": client_id, "client_secret": secret}).encode()
+        req = urllib.request.Request(token_url, data=data, headers={"User-Agent": "Gcorboud-Publisher"})
+        with opener.open(req, timeout=10) as resp:
+            token = json.loads(resp.read(8193)).get("access_token")
+        if not isinstance(token, str):
+            return None
+        headers = {"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "Gcorboud-Publisher"}
+        # create session
+        req = urllib.request.Request(url + "/session?directory=" + urllib.parse.quote(directory), data=json.dumps({"title": "title-gen"}).encode(), headers=headers)
+        with opener.open(req, timeout=10) as resp:
+            session_id = json.loads(resp.read(8193)).get("id")
+        if not isinstance(session_id, str):
+            return None
+        # prompt async
+        provider, _, model_id = model.partition("/")
+        body = {"agent": agent, "parts": [{"type": "text", "text": text[:4000]}]}
+        if provider and model_id:
+            body["model"] = {"providerID": provider, "modelID": model_id}
+        req = urllib.request.Request(url + "/session/" + session_id + "/prompt_async?directory=" + urllib.parse.quote(directory), data=json.dumps(body).encode(), headers=headers)
+        with opener.open(req, timeout=10) as resp:
+            resp.read()
+        # poll messages
+        deadline = time.monotonic() + 8
+        while time.monotonic() < deadline:
+            time.sleep(2)
+            req = urllib.request.Request(url + "/session/" + session_id + "/message?directory=" + urllib.parse.quote(directory), headers={"Authorization": "Bearer " + token, "User-Agent": "Gcorboud-Publisher"})
+            with opener.open(req, timeout=10) as resp:
+                messages = json.loads(resp.read(262145))
+            # find latest assistant completed message text
+            for msg in reversed(messages if isinstance(messages, list) else []):
+                info = msg.get("info", {}) if isinstance(msg, dict) else {}
+                if info.get("role") != "assistant":
+                    continue
+                if not info.get("time", {}).get("completed"):
+                    continue
+                parts = msg.get("parts", [])
+                texts = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("type") == "text"]
+                title = " ".join(t.strip() for t in texts if t.strip()).strip()
+                if title:
+                    # take first line, truncate
+                    title = title.splitlines()[0].strip()
+                    return title[:120]
+        return None
+    except Exception:
+        return None
+
+
 class Store:
     def __init__(self, path):
         self.path = str(path)
@@ -119,9 +184,13 @@ class Store:
         # Preserve text verbatim. It is always escaped on output, never executed
         # as HTML, Markdown or a Hugo template.
         digest = hashlib.sha256(text.encode()).hexdigest()
-        first = next((line.strip() for line in text.splitlines() if line.strip()), "")
-        if not first and image_blob is not None:
-            first = "Imagen"
+        generated = generate_title(text) if text.strip() else None
+        if generated:
+            first = generated
+        else:
+            first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+            if not first and image_blob is not None:
+                first = "Imagen"
         title = first[:117] + "…" if len(first) > 120 else first
         with self.lock, self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
