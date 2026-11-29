@@ -117,7 +117,7 @@ siendo credenciales de arranque fuera de Git; no se incluyen en las imágenes.
 content/       páginas, galerías, críticas y publicaciones en Markdown
 layouts/       plantillas Hugo
 assets/css/    estilos responsive
-static/images/ imágenes originales del portafolio
+static/images/ imágenes originales del sitio
 hugo.toml      menús y configuración
 ```
 
