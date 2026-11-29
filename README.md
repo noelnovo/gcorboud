@@ -1,4 +1,4 @@
-# Gisèle Corboud — portafolio en Hugo
+# Gisèle Corboud — sitio en Hugo
 
 Migración ligera del portal `gcorboud.com` a Hugo. Reorganiza el antiguo sitio en galerías de obra, biografía, literatura, críticas y un archivo tipo blog de eventos y comentarios.
 
