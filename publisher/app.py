@@ -131,8 +131,27 @@ def generate_title(text):
                     continue
                 texts = []
                 for part in msg.get("content", []) or msg.get("parts", []) or []:
-                    if isinstance(part, dict) and part.get("type") == "text":
+                    if not isinstance(part, dict):
+                        continue
+                    if part.get("type") == "text":
                         texts.append(part.get("text", ""))
+                    elif part.get("type") == "tool":
+                        state = part.get("state", {}) if isinstance(part.get("state"), dict) else {}
+                        content = state.get("content", state.get("output", ""))
+                        if isinstance(content, list):
+                            for c in content:
+                                if isinstance(c, dict) and c.get("type") == "text":
+                                    txt = c.get("text", "")
+                                    # strip subagent wrapper
+                                    import re
+                                    m = re.search(r"<subagent[^>]*>\s*(.*?)\s*</subagent>", txt, re.S)
+                                    if m:
+                                        txt = m.group(1)
+                                    texts.append(txt)
+                        elif isinstance(content, str):
+                            import re
+                            m = re.search(r"<subagent[^>]*>\s*(.*?)\s*</subagent>", content, re.S)
+                            texts.append(m.group(1) if m else content)
                 title = " ".join(t.strip() for t in texts if t.strip()).strip()
                 if title:
                     title = title.splitlines()[0].strip()
@@ -200,6 +219,9 @@ class Store:
         # as HTML, Markdown or a Hugo template.
         digest = hashlib.sha256(text.encode()).hexdigest()
         generated = generate_title(text) if text.strip() else None
+        if not generated and text.strip():
+            time.sleep(2)
+            generated = generate_title(text)
         if generated:
             first = generated
         else:
@@ -355,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             image = ""
             if row["image_blob"] is not None:
-                image = '<figure class="buenos-dias-image"><img src="data:' + row["image_type"] + ';base64,' + base64.b64encode(row["image_blob"]).decode("ascii") + '" alt="' + html.escape(row["title"]) + '" loading="lazy"></figure>'
+                image = '<figure class="buenos-dias-image" style="text-align:center;margin:24px auto;"><img src="data:' + row["image_type"] + ';base64,' + base64.b64encode(row["image_blob"]).decode("ascii") + '" alt="' + html.escape(row["title"]) + '" style="max-width:100%;height:auto;" loading="lazy"></figure>'
             content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header>' + image + '<div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
             self.page(row["title"], content, canonical=url.path)
         else:
