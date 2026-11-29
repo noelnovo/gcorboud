@@ -1,4 +1,4 @@
-# Gisèle Corboud — portafolio en Hugo
+# Gisèle Corboud — sitio en Hugo
 
 Migración ligera del portal `gcorboud.com` a Hugo. Reorganiza el antiguo sitio en galerías de obra, biografía, literatura, críticas y un archivo tipo blog de eventos y comentarios.
 
@@ -123,7 +123,7 @@ hugo.toml      menús y configuración
 
 Los textos e imágenes provienen del sitio original y pertenecen a sus respectivos autores. Se han reorganizado para la nueva estructura; algunas erratas del sitio legado pueden mantenerse.
 
-## Arquitectura (visión DevOps / portfolio)
+## Arquitectura (visión DevOps)
 
 Gcorboud es un sitio estático en Hugo servido desde Kubernetes, con un pequeño
 servicio Python para "Buenos días" que acepta publicaciones desde un remitente
