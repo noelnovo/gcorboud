@@ -13,14 +13,14 @@
     {
       "name": "registry.int.downops.win/gcorboud/gcorboud",
       "newName": "registry.int.downops.win/gcorboud/gcorboud",
-      "newTag": "dev-0.3.1-4e24f2d45c819d39185ed4b42b114b60a3410432",
-      "digest": "sha256:510b85f76db2d2892fbec119402cb34bd64fbdc7cc653fd6ed5cf47ef544532f"
+      "newTag": "dev-0.3.1-a357e3ec584e2c1d1e4e1682e678f3a0d1af8bc9",
+      "digest": "sha256:b1d1f6e3d30d0b6e06b23a30a6bedc7dd4634ddb03f01e7afa9287d4aebf445b"
     },
     {
       "name": "gcorboud-publisher",
       "newName": "registry.int.downops.win/gcorboud/gcorboud",
-      "newTag": "publisher-dev-0.3.1-4e24f2d45c819d39185ed4b42b114b60a3410432",
-      "digest": "sha256:f8200a7312dbbcacb0d98065f5c25eb4a8ac3546ccee8b98a8527f586a4da964"
+      "newTag": "publisher-dev-0.3.1-a357e3ec584e2c1d1e4e1682e678f3a0d1af8bc9",
+      "digest": "sha256:075319832f21a7c8fac0e1c36e82226256e795563d58b05688817126522ab475"
     }
   ]
 }
