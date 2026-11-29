@@ -355,7 +355,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             image = ""
             if row["image_blob"] is not None:
-                image = '<figure class="buenos-dias-image"><img src="/buenos-dias/' + row["id"] + '/image" alt="' + html.escape(row["title"]) + '" loading="lazy"></figure>'
+                image = '<figure class="buenos-dias-image"><img src="data:' + row["image_type"] + ';base64,' + base64.b64encode(row["image_blob"]).decode("ascii") + '" alt="' + html.escape(row["title"]) + '" loading="lazy"></figure>'
             content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header>' + image + '<div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
             self.page(row["title"], content, canonical=url.path)
         else:
