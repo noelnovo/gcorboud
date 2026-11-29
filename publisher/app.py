@@ -116,7 +116,7 @@ def generate_title(text):
         req = urllib.request.Request(url + "/api/session/" + session_id + "/prompt?directory=" + urllib.parse.quote(directory), data=json.dumps(body).encode(), headers=headers)
         with opener.open(req, timeout=10) as resp:
             resp.read()
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 25
         while time.monotonic() < deadline:
             time.sleep(3)
             req = urllib.request.Request(url + "/api/session/" + session_id + "/message?directory=" + urllib.parse.quote(directory), headers={"Authorization": "Bearer " + token, "User-Agent": "Gcorboud-Publisher"})
