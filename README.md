@@ -1,24 +1,148 @@
 # Gisèle Corboud — Hugo site
 
-Lightweight migration of the `gcorboud.com` portal to Hugo. Galleries, biography, literature, criticism, and a dynamic "Buenos días" blog with AI-generated titles.
+Lightweight migration of the `gcorboud.com` portal to Hugo. Reorganizes the old site into artwork galleries, biography, literature, criticism, and a blog-style archive of events and comments.
 
-## Architecture
+## Development and build
 
-### Request flow (Buenos días)
+The artwork archive uses Hugo (tested with Hugo extended 0.169). The dynamic
+"Buenos días" section adds a persistent Python service and SQLite; it does not
+use AI and requires no human session to publish.
+
+```sh
+hugo server
+hugo --minify
+```
+
+The compiled site is generated in `public/` and can be hosted as static files. Original `.html` URLs are preserved via aliases.
+
+## Development deployment (GitOps)
+
+- Internal URL: <https://gcorboud.int.downops.win/>.
+- Every push to `dev` on GitLab runs Hugo validation, builds a
+  `dev-<VERSION>-<commit>` image, and publishes it to Harbor (`gcorboud/gcorboud`).
+- CI pins digests in `k8s/dev/kustomization.yaml`, notifies the ArgoCD webhook, and
+  mirrors the full branch to GitHub. There is no registry polling script.
+- ArgoCD applies `k8s/dev` from `dev` in the `gcorboud-dev` namespace; Kubernetes
+  replaces the pod when the image reference changes and checks `/healthz`.
+- CI credentials, image pulls, and GitOps access come from Vault. Publishing uses
+  GitLab OIDC; GitOps access and dev pulls keep their existing AppRoles. New
+  readers use projected JWTs. AppRole SecretIDs are created outside Git. Do not
+  add secrets to the repo.
+- Production: <https://gcorboud.com/>. Prepared via a release MR `dev` → `main`,
+  a protected `v<VERSION>` tag, and manual CI publish. CI delivers
+  `production-receipt.json` with tested digests; a separate MR pins those images
+  in `k8s/prod/kustomization.yaml`. Argo `gcorboud-prod` syncs manually to the
+  approved commit. A push to dev never publishes to prod.
+- New CI uses GitLab Client JWT/OIDC to read only this site's Harbor and mirror
+  credentials from Vault. Periodic tokens and their previous renewals are retained;
+  they are not the new publishing mechanism.
+
+## Buenos días: publishing from WhatsApp
+
+From the already authorized sender, send any text message; it is published
+verbatim, with paragraphs and line breaks:
+
+```text
+Title or first sentence
+
+The full text.
+```
+
+The existing webhook verifies Meta's signature, the business number, and the
+sender before enqueuing. Only `health` is reserved for its WalletTracker check;
+blank messages are ignored. No WhatsApp replies are sent. The text is published
+verbatim, without executable Markdown/HTML or rewriting. The first line serves
+as the title (max 120 characters in the title, body not truncated). Service
+limit: 65,536 characters; WhatsApp may impose a smaller one. The list shows
+20 entries per page, **only date and title**, linked to the full article.
+
+The writer listens on TLS only, on the private ClusterIP service
+`gcorboud-publisher.gcorboud-prod.svc.cluster.local:8443`, route
+`POST /v1/buenos-dias/posts`. Nginx and Cloudflare do NOT route this API. The
+network only
+admits the WhatsApp pod and still requires a JWT from the
+`gcorboud-whatsapp-publisher-prod` service account. RS256, issuer, audience
+`gcorboud-posts-api`, expiry, client, subject, and exact permission are verified.
+Dev has a different identity, database, and certificate; it does not publish to prod.
+
+The webhook obtains 5-minute access tokens via Client Credentials, keeps them
+only in memory, and replaces them automatically. The persistent client secret
+is in `gcorboud/gcorboud/publisher/prod`; VSO projects it only to the webhook.
+The backend does NOT receive that secret. The CA is in
+`gcorboud/gcorboud/publisher/ca`; the signing key stays internal in Vault PKI
+`gcorboud-pki`. VSO renews the 7-day certificates automatically and the
+backend reloads them without restarting. Never disable TLS verification.
+
+Cluster DNS intermittently returned `10.2.0.10` for the public Keycloak issuer,
+causing connection errors. Only Gcorboud and WhatsApp pods pin its two verified
+public IPv4 addresses via `hostAliases` in the versioned declarations. HTTPS
+name, SNI, issuer, and certificate validation are preserved; CoreDNS/AdGuard
+were not changed and insecure TLS is not used. Review those addresses if
+Keycloak's public publication changes.
+
+Message IDs are hashed and act as idempotency keys: the same message does not
+create duplicate entries even on retry. Reusing an ID with different text
+returns 409. Additional publish limit: 30 entries/hour. The webhook retries
+failures for up to 24 hours, then marks the job failed. The temporary queue
+body is deleted on completion or retry exhaustion; it is not logged. Posts are
+kept in the `buenos-dias` PVC (dev/prod separate). There is no public
+delete/edit or scheduled application backups: only Vault has Kubernetes backups.
+Losing the disk/node may lose articles.
+
+### Writer tests
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r publisher/requirements.txt
+PYTHONPATH=publisher .venv/bin/python -m unittest discover -s publisher -p 'test_*.py'
+```
+
+Tests use synthetic keys and data, including forged signature, expired token,
+wrong audience/identity/permission, XSS, long content, persistence,
+idempotency, and limits. Automated tests do not request production credentials.
+
+### Secrets in Vault
+
+The dedicated KV-v2 engine is `gcorboud/`, with separate folders for this site
+and Siarmonia. This repo uses `gcorboud/gcorboud/harbor-ci`,
+`gcorboud/gcorboud/harbor-pull`, `gcorboud/gcorboud/github`, and
+`gcorboud/gcorboud/gitops`. Each consumer keeps a read policy limited to its
+paths. CI access tokens and AppRole SecretIDs remain bootstrap credentials
+outside Git; they are not included in images.
+
+## Structure
+
+```text
+content/       pages, galleries, criticism, and posts in Markdown
+layouts/       Hugo templates
+assets/css/    responsive styles
+static/images/ original portfolio images
+hugo.toml      menus and configuration
+```
+
+Texts and images come from the original site and belong to their respective
+authors. They have been reordanized for the new structure; some typos from the
+legacy site may remain.
+
+## Architecture (DevOps overview)
+
+Gcorboud is a static Hugo site served from Kubernetes, with a small Python
+"Buenos días" service that accepts posts from an authorized WhatsApp sender and
+renders them dynamically. Titles are generated automatically by an OpenCode
+agent (Beam Free).
+
+### Buenos días publishing flow
 
 ```mermaid
 flowchart LR
-    WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot<br/>namespace: whatsapp-bot]
-    Bot -->|validate + download image| Bot
-    Bot -->|HTTPS + JWT<br/>port 8443| Pub[Publisher<br/>namespace: gcorboud-prod]
-    Pub -->|client_credentials| KC[Keycloak]
-    Pub -->|session + prompt| OC[OpenCode<br/>Beam Free]
-    OC -->|title| Pub
-    Pub -->|INSERT| DB[(SQLite PVC)]
+    WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot]
+    Bot -->|HTTPS + JWT| Pub[Publisher]
+    Pub -->|generate title| OC[OpenCode / Beam Free]
+    Pub -->|store| DB[(SQLite PVC)]
     Visitor[Visitor] -->|HTTPS| CF[Cloudflare]
-    CF --> Nginx[Nginx + Hugo]
-    Nginx -->|proxy /buenos-dias/| PubRead[Publisher port 8081]
-    PubRead -->|SELECT| DB
+    CF --> Nginx Nginx + Hugo]
+    Nginx -->|proxy /buenos-dias/| Pub
+    Pub -->|read| DB
 ```
 
 ### Delivery (GitOps)
@@ -26,54 +150,39 @@ flowchart LR
 ```mermaid
 flowchart LR
     Dev[Push to dev] --> CI[GitLab CI]
-    CI -->|Hugo build + tests| Harbor[Harbor registry]
-    Harbor -->|digest pin| Manifests[k8s manifests]
-    Manifests --> Argo[ArgoCD]
+    CI -->|build + test| Harbor[Harbor registry]
+    Harbor -->|digest pin| GitOps[k8s manifests]
+    GitOps --> Argo[ArgoCD]
     Argo --> K8s[Kubernetes]
-    K8s -->|healthz| Ready[Ready]
+    K8s -->|healthz| OK[Ready]
 ```
 
-## Stack
+### Key points
+- **Static + dynamic**: Hugo builds the site; the publisher serves only the
+  "Buenos días" section from SQLite.
+- **Private by design**: the write API (`:8443`) is not publicly exposed; only
+  the bot reaches it over internal network with JWT.
+- **Embedded images**: stored in SQLite and served as base64 (avoids routes
+  blocked by the edge).
+- **AI titles**: an OpenCode agent (Beam Free) generates concise titles;
+  falls back to the first line on failure.
+- **CI/CD\**: imutable images in Harbor, digest pinning, manual ArgoCD sync
+  to production.
+- **Secrets\**: Vault (KV-v2) with least-privilege policies;VSO projects
+  credentials; nothing in Git.
+- **Multi-sender**: configurable allowlist (owner + grandmother).
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | Hugo (static) + Nginx, responsive CSS |
-| Backend | Python publisher (SQLite, TLS, JWT auth via Keycloak) |
-| AI | OpenCode agent `buenos-dias-title` (model `opencode-go/beam-free`) |
-| Infra | Kubernetes (k3s), ArgoCD, Harbor, Vault (KV-v2), Keycloak |
-| CI/CD | GitLab CI → immutable images → digest pinning → manual prod sync |
+## Scope and limits
 
-## Buenos días (WhatsApp publishing)
-
-- Authorized sender (allowlist in Vault) sends text or image → published verbatim.
-- Images downloaded from WhatsApp Graph API, stored as BLOB, served as base64 `data:` URI.
-- Titles auto-generated by Beam Free agent (fallback to first line on timeout/failure; retries once).
-- Multi-sender allowlist: owner + grandmother.
-- Write API (port 8443) is private (ClusterIP); only the bot reaches it via internal DNS + JWT. Nginx/Cloudflare never route it.
-- Idempotent: hashed message IDs prevent duplicates; 30 entries/hour limit; 24h retry window.
-
-## Deployment
-
-- **Dev**: push to `dev` → CI builds `dev-<VERSION>-<commit>` → ArgoCD syncs `gcorboud-dev` namespace.
-- **Prod**: MR `dev` → `main`, protected tag `v<VERSION>`, manual CI publish, separate MR pins digests in `k8s/prod`. Argo `gcorboud-prod` syncs manually.
-- Secrets in Vault (KV-v2); VSO projects credentials into pods; nothing in Git.
-- NetworkPolicy: publisher egress → DNS, public HTTPS, OpenCode port 4096 (10.2.0.9). Bot egress → DNS, public HTTPS, publisher port 8443.
-
-## Structure
-
-```text
-content/       pages, galleries, criticism, posts (Markdown)
-layouts/       Hugo templates
-assets/css/    responsive styles
-static/images/ original site images
-hugo.toml      menus and configuration
-publisher/     Python publisher (app.py, tests, requirements)
-ops/           non-secret GitOps declarations (render.py)
-k8s/           Kubernetes manifests (dev/prod)
-```
-
-## Scope
-- 32 migrated HTML pages reorganized as pages, galleries, criticism, publications.
-- Old routes preserved via redirects.
-- Dark theme with violet accents, responsive layout.
-- No scheduled application backups (only Vault has Kubernetes backups).
+- The 32 accessible HTML pages found by the crawl were migrated, reorganized
+  as pages, galleries, criticism, and publications.
+- Downloaded images and old routes were preserved via redirects.
+- Broken osCommerce example links, registration, purchase, and `file:///C:/...`
+  resources from the original are not reproduced.
+- The reader space is a comment archive, not an active form. Prices, contacts,
+  and statements in the archive are historical and not verified as current
+  information.
+- Annual entries from 2007–2010 are grouped by year; the December 31 used in
+  their metadata is a sorting date, not the date of every event.
+- The design was rebuilt with a dark background, violet accents, and a
+  responsive layout; it is not a pixel-perfect replica of the old tables.
