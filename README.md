@@ -1,96 +1,94 @@
-# Gisèle Corboud — portafolio en Hugo
+# Gisèle Corboud — Hugo site
 
-Migración ligera del portal `gcorboud.com` a Hugo. Reorganiza el antiguo sitio en galerías de obra, biografía, literatura, críticas y un archivo tipo blog de eventos y comentarios.
+Lightweight migration of the `gcorboud.com` portal to Hugo. Reorganizes the old site into artwork galleries, biography, literature, criticism, and a blog-style archive of events and comments.
 
-## Desarrollo y compilación
+## Development and build
 
-El archivo artístico usa Hugo (probado con Hugo extended 0.169). La sección
-dinámica «Buenos días» añade un servicio Python y SQLite persistente; no utiliza
-IA ni necesita una sesión humana para publicar.
+The artwork archive uses Hugo (tested with Hugo extended 0.169). The dynamic
+"Buenos días" section adds a persistent Python service and SQLite; it does not
+use AI and requires no human session to publish.
 
 ```sh
 hugo server
 hugo --minify
 ```
 
-El sitio compilado se genera en `public/` y se puede alojar como archivos estáticos. Las URLs `.html` originales se mantienen mediante aliases.
+The compiled site is generated in `public/` and can be hosted as static files. Original `.html` URLs are preserved via aliases.
 
-## Despliegue de desarrollo (GitOps)
+## Development deployment (GitOps)
 
-- URL interna: <https://gcorboud.int.downops.win/>.
-- Cada push a `dev` en GitLab ejecuta la validación Hugo, construye una imagen
-  `dev-<VERSION>-<commit>` y la publica en Harbor (`gcorboud/gcorboud`).
-- La CI fija los digests en `k8s/dev/kustomization.yaml`, notifica el webhook de ArgoCD y
-  refleja la rama completa en GitHub. No hay un script de sondeo del registry.
-- ArgoCD aplica `k8s/dev` desde `dev` en el namespace `gcorboud-dev`; Kubernetes
-  sustituye el pod cuando cambia la referencia de imagen y comprueba `/healthz`.
-- Las credenciales de CI, descarga de imágenes y acceso GitOps proceden de Vault.
-  La publicación utiliza OIDC de GitLab; el acceso GitOps y la descarga de dev
-  conservan sus AppRoles existentes. Los nuevos lectores usan JWT proyectados.
-  Los SecretID de AppRole se crean fuera de Git. No añadir secretos al repo.
-- Producción: <https://gcorboud.com/>. Se prepara mediante una MR de release
-  `dev` → `main`, etiqueta protegida `v<VERSION>` y publicación manual de CI.
-  La CI entrega `production-receipt.json` con los digests probados; una MR separada
-  fija esas imágenes en `k8s/prod/kustomization.yaml`. Argo `gcorboud-prod` se
-  sincroniza manualmente al commit aprobado. Un push a dev nunca publica en prod.
-- La CI nueva usa Client JWT/OIDC de GitLab para leer únicamente las credenciales
-  Harbor y de espejo de este sitio en Vault. Los tokens periódicos y sus
-  renovaciones anteriores se conservan; no son el mecanismo de publicación nuevo.
+- Internal URL: <https://gcorboud.int.downops.win/>.
+- Every push to `dev` on GitLab runs Hugo validation, builds a
+  `dev-<VERSION>-<commit>` image, and publishes it to Harbor (`gcorboud/gcorboud`).
+- CI pins digests in `k8s/dev/kustomization.yaml`, notifies the ArgoCD webhook, and
+  mirrors the full branch to GitHub. There is no registry polling script.
+- ArgoCD applies `k8s/dev` from `dev` in the `gcorboud-dev` namespace; Kubernetes
+  replaces the pod when the image reference changes and checks `/healthz`.
+- CI credentials, image pulls, and GitOps access come from Vault. Publishing uses
+  GitLab OIDC; GitOps access and dev pulls keep their existing AppRoles. New
+  readers use projected JWTs. AppRole SecretIDs are created outside Git. Do not
+  add secrets to the repo.
+- Production: <https://gcorboud.com/>. Prepared via a release MR `dev` → `main`,
+  a protected `v<VERSION>` tag, and manual CI publish. CI delivers
+  `production-receipt.json` with tested digests; a separate MR pins those images
+  in `k8s/prod/kustomization.yaml`. Argo `gcorboud-prod` syncs manually to the
+  approved commit. A push to dev never publishes to prod.
+- New CI uses GitLab Client JWT/OIDC to read only this site's Harbor and mirror
+  credentials from Vault. Periodic tokens and their previous renewals are retained;
+  they are not the new publishing mechanism.
 
-## Buenos días: publicar desde WhatsApp
+## Buenos días: publishing from WhatsApp
 
-Desde el remitente ya autorizado, envía cualquier mensaje de texto; se publica
-íntegro, con sus párrafos y saltos de línea:
+From the already authorized sender, send any text message; it is published
+verbatim, with paragraphs and line breaks:
 
 ```text
-Título o primera frase
+Title or first sentence
 
-El texto completo.
+The full text.
 ```
 
-El webhook existente verifica la firma de Meta, el número de negocio y el
-remitente antes de encolar el mensaje. Solo `health` se reserva para su
-comprobación de WalletTracker; los mensajes en blanco se ignoran. No se envían
-respuestas de WhatsApp. El texto se publica íntegro, sin Markdown/HTML
-ejecutable ni reescritura. La primera línea sirve de título (máximo 120
-caracteres en el título, sin recortar el cuerpo). Límite del servicio: 65.536
-caracteres; WhatsApp puede imponer uno menor. La lista muestra 20 entradas por
-página, **solo con la fecha y el titular**; el texto íntegro queda dentro de
-cada artículo enlazado.
+The existing webhook verifies Meta's signature, the business number, and the
+sender before enqueuing. Only `health` is reserved for its WalletTracker check;
+blank messages are ignored. No WhatsApp replies are sent. The text is published
+verbatim, without executable Markdown/HTML or rewriting. The first line serves
+as the title (max 120 characters in the title, body not truncated). Service
+limit: 65,536 characters; WhatsApp may impose a smaller one. The list shows
+20 entries per page, **only date and title**, linked to the full article.
 
-El escritor solo escucha por TLS en el servicio ClusterIP privado
-`gcorboud-publisher.gcorboud-prod.svc.cluster.local:8443`, ruta
-`POST /v1/buenos-dias/posts`. Nginx y Cloudflare NO enrutan esa API. La red solo
-admite al pod de WhatsApp y aun así exige un JWT de la cuenta de servicio
-`gcorboud-whatsapp-publisher-prod`. Se verifica RS256, issuer, audiencia
-`gcorboud-posts-api`, caducidad, cliente, subject y permiso exactos. Dev tiene
-otra identidad, otra base de datos y otro certificado; no publica en prod.
+The writer listens on TLS only, on the private ClusterIP service
+`gcorboud-publisher.gcorboud-prod.svc.cluster.local:8443`, route
+`POST /v1/buenos-dias/posts`. Nginx and Cloudflare do NOT route this API. The
+network only admits the WhatsApp pod and still requires a JWT from the
+`gcorboud-whatsapp-publisher-prod` service account. RS256, issuer, audience
+`gcorboud-posts-api`, expiry, client, subject, and exact permission are verified.
+Dev has a different identity, database, and certificate; it does not publish to prod.
 
-El webhook obtiene tokens de acceso de 5 minutos mediante Client Credentials,
-los mantiene solo en memoria y los sustituye automáticamente. El secreto
-persistente del cliente está en `gcorboud/gcorboud/publisher/prod`; VSO lo proyecta
-solo al webhook. El backend NO recibe ese secreto. La CA está en
-`gcorboud/gcorboud/publisher/ca`; la clave de firma se mantiene interna en Vault
-PKI `gcorboud-pki`. VSO renueva automáticamente los certificados de 7 días y el
-backend los recarga sin reiniciarse. Nunca desactivar la verificación TLS.
+The webhook obtains 5-minute access tokens via Client Credentials, keeps them
+only in memory, and replaces them automatically. The persistent client secret
+is in `gcorboud/gcorboud/publisher/prod`; VSO projects it only to the webhook.
+The backend does NOT receive that secret. The CA is in
+`gcorboud/gcorboud/publisher/ca`; the signing key stays internal in Vault PKI
+`gcorboud-pki`. VSO renews the 7-day certificates automatically and the
+backend reloads them without restarting. Never disable TLS verification.
 
-El DNS del clúster devolvía de forma intermitente `10.2.0.10` para el issuer
-público de Keycloak, causando errores de conexión. Solo los pods de Gcorboud y
-WhatsApp fijan sus dos IPv4 públicas verificadas mediante `hostAliases` en las
-declaraciones versionadas. El nombre HTTPS, SNI, issuer y validación de
-certificado se mantienen; no se ha cambiado CoreDNS/AdGuard ni se usa TLS
-inseguro. Revisar esas direcciones si cambia la publicación pública de Keycloak.
+Cluster DNS intermittently returned `10.2.0.10` for the public Keycloak issuer,
+causing connection errors. Only Gcorboud and WhatsApp pods pin its two verified
+public IPv4 addresses via `hostAliases` in the versioned declarations. HTTPS
+name, SNI, issuer, and certificate validation are preserved; CoreDNS/AdGuard
+were not changed and insecure TLS is not used. Review those addresses if
+Keycloak's public publication changes.
 
-Los IDs de mensajes se hashean y son claves de idempotencia: el mismo mensaje
-no duplica entradas aunque se reintente. Reutilizar un ID con otro texto da 409.
-Límite adicional de publicación: 30 entradas/hora. El webhook reintenta fallos
-durante hasta 24 horas; después marca el trabajo fallido. El cuerpo temporal de
-la cola se borra al completar o agotar reintentos; no se registra en logs.
-Los posts se conservan en el PVC `buenos-dias` (dev/prod separados). No hay
-borrado/edición pública ni copias programadas de aplicaciones: solo Vault tiene
-backup Kubernetes. La pérdida del disco/nodo puede perder artículos.
+Message IDs are hashed and act as idempotency keys: the same message does not
+create duplicate entries even on retry. Reusing an ID with different text
+returns 409. Additional publish limit: 30 entries/hour. The webhook retries
+failures for up to 24 hours, then marks the job failed. The temporary queue
+body is deleted on completion or retry exhaustion; it is not logged. Posts are
+kept in the `buenos-dias` PVC (dev/prod separate). There is no public
+delete/edit or scheduled application backups: only Vault has Kubernetes backups.
+Losing the disk/node may lose articles.
 
-### Pruebas del escritor
+### Writer tests
 
 ```sh
 python3 -m venv .venv
@@ -98,57 +96,59 @@ python3 -m venv .venv
 PYTHONPATH=publisher .venv/bin/python -m unittest discover -s publisher -p 'test_*.py'
 ```
 
-Las pruebas usan claves y datos sintéticos, incluyendo firma falsa, token
-caducado, otra audiencia/identidad/permiso, XSS, contenido largo, persistencia,
-idempotencia y límites. Las pruebas automáticas no solicitan credenciales de producción.
+Tests use synthetic keys and data, including forged signature, expired token,
+wrong audience/identity/permission, XSS, long content, persistence,
+idempotency, and limits. Automated tests do not request production credentials.
 
-### Secretos en Vault
+### Secrets in Vault
 
-El motor KV-v2 dedicado es `gcorboud/`, con carpetas separadas para este sitio y
-Siarmonia. Este repo usa `gcorboud/gcorboud/harbor-ci`,
-`gcorboud/gcorboud/harbor-pull`, `gcorboud/gcorboud/github` y
-`gcorboud/gcorboud/gitops`. Cada consumidor mantiene una política de lectura
-limitada a sus rutas. Los tokens de acceso de CI y los SecretID de AppRole siguen
-siendo credenciales de arranque fuera de Git; no se incluyen en las imágenes.
+The dedicated KV-v2 engine is `gcorboud/`, with separate folders for this site
+and Siarmonia. This repo uses `gcorboud/gcorboud/harbor-ci`,
+`gcorboud/gcorboud/harbor-pull`, `gcorboud/gcorboud/github`, and
+`gcorboud/gcorboud/gitops`. Each consumer keeps a read policy limited to its
+paths. CI access tokens and AppRole SecretIDs remain bootstrap credentials
+outside Git; they are not included in images.
 
-## Estructura
+## Structure
 
 ```text
-content/       páginas, galerías, críticas y publicaciones en Markdown
-layouts/       plantillas Hugo
-assets/css/    estilos responsive
-static/images/ imágenes originales del portafolio
-hugo.toml      menús y configuración
+content/       pages, galleries, criticism, and posts in Markdown
+layouts/       Hugo templates
+assets/css/    responsive styles
+static/images/ original portfolio images
+hugo.toml      menus and configuration
 ```
 
-Los textos e imágenes provienen del sitio original y pertenecen a sus respectivos autores. Se han reorganizado para la nueva estructura; algunas erratas del sitio legado pueden mantenerse.
+Texts and images come from the original site and belong to their respective
+authors. They have been reorganized for the new structure; some typos from the
+legacy site may remain.
 
-## Arquitectura (visión DevOps)
+## Architecture (DevOps overview)
 
-Gcorboud es un sitio estático en Hugo servido desde Kubernetes, con un pequeño
-servicio Python para "Buenos días" que acepta publicaciones desde un remitente
-autorizado de WhatsApp y las renderiza dinámicamente. Los títulos se generan
-automáticamente con un agente OpenCode (Beam Free).
+Gcorboud is a static Hugo site served from Kubernetes, with a small Python
+"Buenos días" service that accepts posts from an authorized WhatsApp sender and
+renders them dynamically. Titles are generated automatically by an OpenCode
+agent (Beam Free).
 
-### Flujo de publicación (Buenos días)
+### Buenos días publishing flow
 
 ```mermaid
 flowchart LR
     WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot]
     Bot -->|HTTPS + JWT| Pub[Publisher]
-    Pub -->|genera título| OC[OpenCode / Beam Free]
-    Pub -->|guarda| DB[(SQLite PVC)]
-    Visitor[Visitante] -->|HTTPS| CF[Cloudflare]
+    Pub -->|generate title| OC[OpenCode / Beam Free]
+    Pub -->|store| DB[(SQLite PVC)]
+    Visitor[Visitor] -->|HTTPS| CF[Cloudflare]
     CF --> Nginx[Nginx + Hugo]
     Nginx -->|proxy /buenos-dias/| Pub
-    Pub -->|lee| DB
+    Pub -->|read| DB
 ```
 
-### Entrega (GitOps)
+### Delivery (GitOps)
 
 ```mermaid
 flowchart LR
-    Dev[Push a dev] --> CI[GitLab CI]
+    Dev[Push to dev] --> CI[GitLab CI]
     CI -->|build + test| Harbor[Harbor registry]
     Harbor -->|digest pin| GitOps[k8s manifests]
     GitOps --> Argo[ArgoCD]
@@ -156,20 +156,32 @@ flowchart LR
     K8s -->|healthz| OK[Ready]
 ```
 
-### Puntos clave
-- **Estático + dinámico**: Hugo genera el sitio; el publisher sirve solo la sección "Buenos días" desde SQLite.
-- **Privado por diseño**: la API de escritura (`:8443`) no está expuesta públicamente; solo el bot la alcanza por red interna con JWT.
-- **Imágenes embebidas**: se almacenan en SQLite y se sirven como base64 (evita rutas bloqueadas por el edge).
-- **Títulos con IA**: un agente OpenCode (Beam Free) genera títulos concisos; fallback a la primera línea si falla.
-- **CI/CD**: imágenes inmutables en Harbor, digest pinning, ArgoCD sync manual a producción.
-- **Secretos**: Vault (KV-v2) con políticas least-privilege; VSO proyecta credenciales; nada en Git.
-- **Multi-remitente**: allowlist configurable (tú + tu abuela).
+### Key points
+- **Static + dynamic**: Hugo builds the site; the publisher serves only the
+  "Buenos días" section from SQLite.
+- **Private by design**: the write API (`:8443`) is not publicly exposed; only
+  the bot reaches it over internal network with JWT.
+- **Embedded images**: stored in SQLite and served as base64 (avoids routes
+  blocked by the edge).
+- **AI titles**: an OpenCode agent (Beam Free) generates concise titles;
+  falls back to the first line on failure.
+- **CI/CD**: immutable images in Harbor, digest pinning, manual ArgoCD sync
+  to production.
+- **Secrets**: Vault (KV-v2) with least-privilege policies; VSO projects
+  credentials; nothing in Git.
+- **Multi-sender**: configurable allowlist (owner + grandmother).
 
-## Alcance y límites
+## Scope and limits
 
-- Se migraron las 32 páginas HTML accesibles que encontró el rastreo, reorganizadas como páginas, galerías, críticas y publicaciones.
-- Se conservaron las imágenes descargadas y las rutas antiguas mediante redirecciones.
-- No se reproducen los enlaces de ejemplo de osCommerce, registro, compra ni recursos `file:///C:/...` que ya estaban rotos en el original.
-- El espacio del lector es un archivo de comentarios, no un formulario activo. Los precios, contactos y afirmaciones del archivo son históricos y no se han verificado como información vigente.
-- Las entradas anuales de 2007–2010 se agrupan por año; el 31 de diciembre usado en sus metadatos es una fecha de ordenación, no la fecha de todos los actos.
-- El diseño se ha reconstruido con fondo oscuro, acentos violeta y un layout responsive; no es una réplica píxel a píxel de las tablas antiguas.
+- The 32 accessible HTML pages found by the crawl were migrated, reorganized
+  as pages, galleries, criticism, and publications.
+- Downloaded images and old routes were preserved via redirects.
+- Broken osCommerce example links, registration, purchase, and `file:///C:/...`
+  resources from the original are not reproduced.
+- The reader space is a comment archive, not an active form. Prices, contacts,
+  and statements in the archive are historical and not verified as current
+  information.
+- Annual entries from 2007–2010 are grouped by year; the December 31 used in
+  their metadata is a sorting date, not the date of every event.
+- The design was rebuilt with a dark background, violet accents, and a
+  responsive layout; it is not a pixel-perfect replica of the old tables.
