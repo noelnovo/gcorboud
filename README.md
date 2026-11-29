@@ -123,6 +123,48 @@ hugo.toml      menús y configuración
 
 Los textos e imágenes provienen del sitio original y pertenecen a sus respectivos autores. Se han reorganizado para la nueva estructura; algunas erratas del sitio legado pueden mantenerse.
 
+## Arquitectura (visión DevOps)
+
+Gcorboud es un sitio estático en Hugo servido desde Kubernetes, con un pequeño
+servicio Python para "Buenos días" que acepta publicaciones desde un remitente
+autorizado de WhatsApp y las renderiza dinámicamente. Los títulos se generan
+automáticamente con un agente OpenCode (Beam Free).
+
+### Flujo de publicación (Buenos días)
+
+```mermaid
+flowchart LR
+    WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot]
+    Bot -->|HTTPS + JWT| Pub[Publisher]
+    Pub -->|genera título| OC[OpenCode / Beam Free]
+    Pub -->|guarda| DB[(SQLite PVC)]
+    Visitor[Visitante] -->|HTTPS| CF[Cloudflare]
+    CF --> Nginx[Nginx + Hugo]
+    Nginx -->|proxy /buenos-dias/| Pub
+    Pub -->|lee| DB
+```
+
+### Entrega (GitOps)
+
+```mermaid
+flowchart LR
+    Dev[Push a dev] --> CI[GitLab CI]
+    CI -->|build + test| Harbor[Harbor registry]
+    Harbor -->|digest pin| GitOps[k8s manifests]
+    GitOps --> Argo[ArgoCD]
+    Argo --> K8s[Kubernetes]
+    K8s -->|healthz| OK[Ready]
+```
+
+### Puntos clave
+- **Estático + dinámico**: Hugo genera el sitio; el publisher sirve solo la sección "Buenos días" desde SQLite.
+- **Privado por diseño**: la API de escritura (`:8443`) no está expuesta públicamente; solo el bot la alcanza por red interna con JWT.
+- **Imágenes embebidas**: se almacenan en SQLite y se sirven como base64 (evita rutas bloqueadas por el edge).
+- **Títulos con IA**: un agente OpenCode (Beam Free) genera títulos concisos; fallback a la primera línea si falla.
+- **CI/CD**: imágenes inmutables en Harbor, digest pinning, ArgoCD sync manual a producción.
+- **Secretos**: Vault (KV-v2) con políticas least-privilege; VSO proyecta credenciales; nada en Git.
+- **Multi-remitente**: allowlist configurable (tú + tu abuela).
+
 ## Alcance y límites
 
 - Se migraron las 32 páginas HTML accesibles que encontró el rastreo, reorganizadas como páginas, galerías, críticas y publicaciones.
