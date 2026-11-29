@@ -1,6 +1,7 @@
 """Buenos días: public read-only HTML and a separate, authenticated TLS writer."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import base64
 import hashlib
 import html
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -85,6 +86,81 @@ class Auth:
             raise Rejected(503) from None
 
 
+def generate_title(text):
+    """Best-effort title via OpenCode/Beam Free; falls back to first line."""
+    url = os.environ.get("OPENCODE_URL", "").rstrip("/")
+    client_id = os.environ.get("OPENCODE_CLIENT_ID", "")
+    secret = ""
+    try:
+        secret = (Path(os.environ.get("OPENCODE_SECRET_FILE", "/run/secrets/opencode/OPENCODE_CLIENT_SECRET")).read_text().strip())
+    except FileNotFoundError:
+        secret = os.environ.get("OPENCODE_CLIENT_SECRET", "")
+    if not url or not client_id or not secret:
+        return None
+    token_url = os.environ.get("OPENCODE_TOKEN_URL", "https://keycloak.downops.win/realms/downops/protocol/openid-connect/token")
+    directory = os.environ.get("OPENCODE_SESSION_DIR", "/srv/opencode")
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    try:
+        data = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": client_id, "client_secret": secret}).encode()
+        req = urllib.request.Request(token_url, data=data, headers={"User-Agent": "Gcorboud-Publisher"})
+        with opener.open(req, timeout=10) as resp:
+            token = json.loads(resp.read(8193)).get("access_token")
+        if not isinstance(token, str):
+            return None
+        headers = {"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "Gcorboud-Publisher"}
+        req = urllib.request.Request(url + "/api/session?directory=" + urllib.parse.quote(directory), data=json.dumps({"title": "title-gen"}).encode(), headers=headers)
+        with opener.open(req, timeout=10) as resp:
+            session_id = json.loads(resp.read(8193))["data"]["id"]
+        if not isinstance(session_id, str):
+            return None
+        body = {"text": "@buenos-dias-title " + text[:3800]}
+        req = urllib.request.Request(url + "/api/session/" + session_id + "/prompt?directory=" + urllib.parse.quote(directory), data=json.dumps(body).encode(), headers=headers)
+        with opener.open(req, timeout=10) as resp:
+            resp.read()
+        deadline = time.monotonic() + 25
+        while time.monotonic() < deadline:
+            time.sleep(3)
+            req = urllib.request.Request(url + "/api/session/" + session_id + "/message?directory=" + urllib.parse.quote(directory), headers={"Authorization": "Bearer " + token, "User-Agent": "Gcorboud-Publisher"})
+            with opener.open(req, timeout=10) as resp:
+                messages = json.loads(resp.read(262145))
+            items = messages.get("data", messages) if isinstance(messages, dict) else messages
+            for msg in reversed(items if isinstance(items, list) else []):
+                if not (isinstance(msg, dict) and msg.get("type") == "assistant"):
+                    continue
+                if not msg.get("time", {}).get("completed"):
+                    continue
+                texts = []
+                for part in msg.get("content", []) or msg.get("parts", []) or []:
+                    if not isinstance(part, dict):
+                        continue
+                    if part.get("type") == "text":
+                        texts.append(part.get("text", ""))
+                    elif part.get("type") == "tool":
+                        state = part.get("state", {}) if isinstance(part.get("state"), dict) else {}
+                        content = state.get("content", state.get("output", ""))
+                        if isinstance(content, list):
+                            for c in content:
+                                if isinstance(c, dict) and c.get("type") == "text":
+                                    txt = c.get("text", "")
+                                    # strip subagent wrapper
+                                    import re
+                                    m = re.search(r"<subagent[^>]*>\s*(.*?)\s*</subagent>", txt, re.S)
+                                    if m:
+                                        txt = m.group(1)
+                                    texts.append(txt)
+                        elif isinstance(content, str):
+                            import re
+                            m = re.search(r"<subagent[^>]*>\s*(.*?)\s*</subagent>", content, re.S)
+                            texts.append(m.group(1) if m else content)
+                title = " ".join(t.strip() for t in texts if t.strip()).strip()
+                if title:
+                    title = title.splitlines()[0].strip()
+                    return title[:120]
+        return None
+    except Exception:
+        return None
+
+
 class Store:
     def __init__(self, path):
         self.path = str(path)
@@ -93,6 +169,10 @@ class Store:
             db.execute("PRAGMA journal_mode=WAL")
             db.execute("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL, created TEXT NOT NULL, payload_hash TEXT NOT NULL)")
             db.execute("CREATE INDEX IF NOT EXISTS posts_created ON posts(created DESC,id DESC)")
+            for col, decl in (("image_blob", "BLOB"), ("image_type", "TEXT")):
+                cols = {r[1] for r in db.execute("PRAGMA table_info(posts)")}
+                if col not in cols:
+                    db.execute("ALTER TABLE posts ADD COLUMN " + col + " " + decl)
 
     @contextmanager
     def connect(self):
@@ -104,8 +184,13 @@ class Store:
         finally:
             db.close()
 
+    _IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp", "image/gif"}
+    _IMAGE_MAX = 5 * 1024 * 1024
+
     def publish(self, payload):
-        if not isinstance(payload, dict) or set(payload) != {"message_id", "text"}:
+        if not isinstance(payload, dict) or not {"message_id", "text"} <= set(payload):
+            raise Rejected(400)
+        if set(payload) - {"message_id", "text", "image"}:
             raise Rejected(400)
         mid, text = payload["message_id"], payload["text"]
         if not isinstance(mid, str) or not re.fullmatch("[a-f0-9]{64}", mid):
@@ -116,12 +201,33 @@ class Store:
             raise Rejected(400)
         if any(ord(c) < 32 and c not in "\r\n\t" for c in text):
             raise Rejected(400)
+        image_blob, image_type = None, None
+        image = payload.get("image")
+        if image is not None:
+            if not isinstance(image, dict) or set(image) != {"content_type", "data"}:
+                raise Rejected(400)
+            image_type = image["content_type"]
+            if image_type not in self._IMAGE_TYPES:
+                raise Rejected(415)
+            try:
+                image_blob = base64.b64decode(image["data"], validate=True)
+            except (ValueError, TypeError):
+                raise Rejected(400)
+            if not image_blob or len(image_blob) > self._IMAGE_MAX:
+                raise Rejected(413)
         # Preserve text verbatim. It is always escaped on output, never executed
         # as HTML, Markdown or a Hugo template.
         digest = hashlib.sha256(text.encode()).hexdigest()
-        first = next((line.strip() for line in text.splitlines() if line.strip()), "")
-        if not first and image_blob is not None:
-            first = "Imagen"
+        generated = generate_title(text) if text.strip() else None
+        if not generated and text.strip():
+            time.sleep(2)
+            generated = generate_title(text)
+        if generated:
+            first = generated
+        else:
+            first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+            if not first and image_blob is not None:
+                first = "Imagen"
         title = first[:117] + "…" if len(first) > 120 else first
         with self.lock, self.connect() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -133,7 +239,8 @@ class Store:
             cutoff = datetime.fromtimestamp(time.time() - 3600, timezone.utc).isoformat()
             if db.execute("SELECT COUNT(*) FROM posts WHERE created>?", (cutoff,)).fetchone()[0] >= 30:
                 raise Rejected(429)
-            db.execute("INSERT INTO posts VALUES (?,?,?,?,?)", (mid, title, text, datetime.now(timezone.utc).isoformat(), digest))
+            db.execute("INSERT INTO posts (id,title,body,created,payload_hash,image_blob,image_type) VALUES (?,?,?,?,?,?,?)",
+                       (mid, title, text, datetime.now(timezone.utc).isoformat(), digest, image_blob, image_type))
         return True
 
     def list(self, page):
@@ -209,7 +316,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
-        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
         self.end_headers()
         self.wfile.write(body)
 
@@ -217,6 +324,8 @@ class Handler(BaseHTTPRequestHandler):
         shell = self.server.shell
         shell = re.sub(r"<title>.*?</title>", lambda _: "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
         shell = re.sub(r'<link rel="canonical"[^>]*>', lambda _: '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
+        style = '<style>.buenos-dias-image{display:block!important;text-align:center!important;width:70ch!important;max-width:100%!important;margin:24px auto!important;}.buenos-dias-image img{display:block!important;max-width:80%!important;height:auto!important;margin:0 auto!important;}</style>'
+        shell = shell.replace("</head>", style + "</head>", 1)
         self.reply(status, shell.replace(MARKER, content).encode(), "text/html; charset=utf-8")
 
     def do_GET(self):
@@ -257,12 +366,21 @@ class Handler(BaseHTTPRequestHandler):
                     content += '<a class="text-link" href="?page=' + str(page + 1) + '">Más publicaciones →</a>'
                 content += '</nav>'
             self.page("Buenos días", content)
+        elif re.fullmatch(r"/buenos-dias/[a-f0-9]{64}/image", url.path):
+            row = self.server.store.get(url.path.split("/")[2])
+            if row is None or row["image_blob"] is None:
+                self.reply(404)
+                return
+            self.reply(200, row["image_blob"], row["image_type"])
         elif re.fullmatch(r"/buenos-dias/[a-f0-9]{64}/", url.path):
             row = self.server.store.get(url.path.split("/")[2])
             if row is None:
                 self.page("No encontrado", '<div class="prose"><h1>Publicación no encontrada</h1><a href="/buenos-dias/">Volver a Buenos días</a></div>', 404)
                 return
-            content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header><div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
+            image = ""
+            if row["image_blob"] is not None:
+                image = '<style>.buenos-dias-image{display:block!important;text-align:center!important;width:70ch!important;max-width:100%!important;margin:24px auto!important;}.buenos-dias-image img{display:block!important;max-width:80%!important;height:auto!important;margin:0 auto!important;}</style><figure class="buenos-dias-image"><img src="data:' + row["image_type"] + ';base64,' + base64.b64encode(row["image_blob"]).decode("ascii") + '" alt="' + html.escape(row["title"]) + '" loading="lazy"></figure>'
+            content = '<article><header class="page-heading"><a class="text-link" href="/buenos-dias/">← Buenos días</a><p><time datetime="' + row["created"] + '">' + row["created"][:10] + '</time></p><h1>' + html.escape(row["title"]) + '</h1></header>' + image + '<div class="prose buenos-dias-text">' + html.escape(row["body"]) + '</div></article>'
             self.page(row["title"], content, canonical=url.path)
         else:
             self.reply(404)
