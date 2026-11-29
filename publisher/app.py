@@ -324,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
         shell = self.server.shell
         shell = re.sub(r"<title>.*?</title>", lambda _: "<title>" + html.escape(title) + " · Gisèle Corboud</title>", shell, count=1)
         shell = re.sub(r'<link rel="canonical"[^>]*>', lambda _: '<link rel="canonical" href="' + html.escape(os.environ.get("PUBLIC_BASE_URL", "https://gcorboud.com") + canonical) + '">', shell, count=1)
-        style = '<style>.buenos-dias-image{display:block!important;text-align:center!important;width:70ch!important;max-width:100%!important;margin:24px auto!important;background:red!important;}.buenos-dias-image img{display:block!important;max-width:80%!important;height:auto!important;margin:0 auto!important;background:blue!important;}</style>'
+        style = '<style>.buenos-dias-image{display:block!important;text-align:center!important;width:70ch!important;max-width:100%!important;margin:24px auto!important;}.buenos-dias-image img{display:block!important;max-width:80%!important;height:auto!important;margin:0 auto!important;}</style>'
         shell = shell.replace("</head>", style + "</head>", 1)
         self.reply(status, shell.replace(MARKER, content).encode(), "text/html; charset=utf-8")
 
