@@ -403,6 +403,14 @@
                   {
                     "name": "PUBLIC_BASE_URL",
                     "value": "https://gcorboud.com"
+                  },
+                  {
+                    "name": "OPENCODE_URL",
+                    "value": "http://10.2.0.9:4096"
+                  },
+                  {
+                    "name": "OPENCODE_CLIENT_ID",
+                    "value": "prompt-gateway-automation"
                   }
                 ],
                 "readinessProbe": {
@@ -441,6 +449,11 @@
                     "name": "tls",
                     "mountPath": "/run/publisher-tls",
                     "readOnly": true
+                  },
+                  {
+                    "name": "opencode",
+                    "mountPath": "/run/secrets/opencode",
+                    "readOnly": true
                   }
                 ]
               }
@@ -462,6 +475,13 @@
                 "name": "tls",
                 "secret": {
                   "secretName": "publisher-tls",
+                  "defaultMode": 288
+                }
+              },
+              {
+                "name": "opencode",
+                "secret": {
+                  "secretName": "opencode",
                   "defaultMode": 288
                 }
               }
@@ -573,6 +593,21 @@
               {
                 "protocol": "TCP",
                 "port": 443
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "ipBlock": {
+                  "cidr": "10.2.0.9/32"
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 4096
               }
             ]
           }
