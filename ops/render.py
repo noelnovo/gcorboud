@@ -106,6 +106,18 @@ def main():
         resources += [obj("NetworkPolicy", "web-and-publisher", ns, {"podSelector": {"matchLabels": {"app": site}}, "policyTypes": ["Ingress", "Egress"], "ingress": ingress,
             "egress": [{"to": [{"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "kube-system"}}}], "ports": [{"protocol": "UDP", "port": 53}, {"protocol": "TCP", "port": 53}]},
                 {"to": [{"ipBlock": {"cidr": "0.0.0.0/0", "except": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"]}}], "ports": [{"protocol": "TCP", "port": 443}]}]}, "networking.k8s.io/v1")]
+        if site == "gcorboud" and env == "prod":
+            # Keep the existing production OpenCode route and Vault/VSO projection
+            # when replacing the temporary publisher code mount with a release image.
+            publisher = containers[1]
+            publisher["env"] += [
+                {"name": "OPENCODE_URL", "value": "http://10.2.0.9:4096"},
+                {"name": "OPENCODE_CLIENT_ID", "value": "prompt-gateway-automation"},
+            ]
+            publisher["volumeMounts"].append({"name": "opencode", "mountPath": "/run/secrets/opencode", "readOnly": True})
+            volumes.append({"name": "opencode", "secret": {"secretName": "opencode", "defaultMode": 288}})
+            resources[-1]["spec"]["egress"].append({"to": [{"ipBlock": {"cidr": "10.2.0.9/32"}}],
+                "ports": [{"protocol": "TCP", "port": 4096}]})
         for r in resources:
             if r["kind"] in {"ServiceAccount", "VaultAuth", "VaultStaticSecret", "VaultPKISecret", "Role", "RoleBinding"}:
                 r["metadata"]["annotations"] = {"argocd.argoproj.io/sync-wave": "-10"}
