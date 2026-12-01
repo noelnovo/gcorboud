@@ -186,3 +186,7 @@ flowchart LR
   their metadata is a sorting date, not the date of every event.
 - The design was rebuilt with a dark background, violet accents, and a
   responsive layout; it is not a pixel-perfect replica of the old tables.
+
+## Headline generation
+
+Beam Free generates headlines through a stateless OpenCode request, without creating chat history. If unavailable, the publisher uses the first non-greeting line.

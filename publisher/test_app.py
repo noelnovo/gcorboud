@@ -73,6 +73,37 @@ class PublisherTests(unittest.TestCase):
         self.assertIn(self.payload["text"], body)
         self.assertIn("Content-Security-Policy", headers)
 
+    def test_generated_title_and_original_body(self):
+        with patch.object(app, "generate_title", return_value="Una mañana de invierno") as generate:
+            self.assertEqual(self.call()[0], 201)
+            self.assertEqual(self.call()[0], 200)
+        generate.assert_called_once_with("Una reflexión.\nSegunda línea.")
+        row = self.store.get(self.payload["message_id"])
+        self.assertEqual(row["title"], "Una mañana de invierno")
+        self.assertEqual(row["body"], self.payload["text"])
+
+    def test_title_fallback_skips_greeting(self):
+        self.payload["text"] = "¡Buenos días!:\n\nUna reflexión."
+        with patch.object(app, "generate_title", return_value=None):
+            self.assertEqual(self.call()[0], 201)
+        self.assertEqual(self.store.get(self.payload["message_id"])["title"], "Una reflexión.")
+
+    def test_stateless_model_request(self):
+        secret_file = Path(self.tmp.name) / "test-client"
+        secret_file.write_text("synthetic-client-secret")
+        with patch.dict(os.environ, OPENCODE_URL="https://opencode.example", OPENCODE_CLIENT_ID="test",
+                        OPENCODE_SECRET_FILE=str(secret_file)), patch.object(app.urllib.request, "build_opener") as make:
+            opener = make.return_value
+            read = opener.open.return_value.__enter__.return_value.read
+            read.side_effect = [b'{"access_token":"synthetic"}', b'{"data":{"text":"Una nueva mirada"}}']
+            self.assertEqual(app.generate_title("Buenos días:\nUna reflexión."), "Una nueva mirada")
+            requests = [item.args[0] for item in opener.open.call_args_list]
+            self.assertEqual(len(requests), 2)
+            self.assertEqual(requests[1].full_url, "https://opencode.example/api/experimental/generate")
+            payload = json.loads(requests[1].data)
+            self.assertEqual(payload["model"], {"providerID": "opencode-go", "id": "beam-free"})
+            self.assertTrue(payload["prompt"].endswith("\n\nUna reflexión."))
+
     def test_missing_token_denied(self):
         self.assertEqual(self.call(token=False)[0], 401)
         self.assertIsNone(self.store.get(self.payload["message_id"]))
