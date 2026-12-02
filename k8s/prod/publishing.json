@@ -411,6 +411,10 @@
                   {
                     "name": "OPENCODE_CLIENT_ID",
                     "value": "prompt-gateway-automation"
+                  },
+                  {
+                    "name": "OPENCODE_TITLE_MODEL",
+                    "value": ""
                   }
                 ],
                 "readinessProbe": {

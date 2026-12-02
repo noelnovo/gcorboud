@@ -113,6 +113,8 @@ def main():
             publisher["env"] += [
                 {"name": "OPENCODE_URL", "value": "http://10.2.0.9:4096"},
                 {"name": "OPENCODE_CLIENT_ID", "value": "prompt-gateway-automation"},
+                # No approved free model is currently reachable. Re-enable only after a smoke test.
+                {"name": "OPENCODE_TITLE_MODEL", "value": ""},
             ]
             publisher["volumeMounts"].append({"name": "opencode", "mountPath": "/run/secrets/opencode", "readOnly": True})
             volumes.append({"name": "opencode", "secret": {"secretName": "opencode", "defaultMode": 288}})
