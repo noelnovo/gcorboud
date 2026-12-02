@@ -189,4 +189,4 @@ flowchart LR
 
 ## Headline generation
 
-Beam Free generates headlines through a stateless OpenCode request, without creating chat history. If unavailable, the publisher uses the first non-greeting line.
+Headline generation uses a single stateless OpenCode request when a model is configured. If no model is configured or the request fails, the publisher uses a concise excerpt from the post. Neither path creates chat history or rewrites the article.
