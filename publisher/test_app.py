@@ -88,11 +88,22 @@ class PublisherTests(unittest.TestCase):
             self.assertEqual(self.call()[0], 201)
         self.assertEqual(self.store.get(self.payload["message_id"])["title"], "Una reflexión.")
 
+    def test_disabled_provider_never_makes_a_request(self):
+        with patch.dict(os.environ, OPENCODE_TITLE_MODEL=""), patch.object(app.urllib.request, "build_opener") as make:
+            self.assertIsNone(app.generate_title("Una reflexión del día"))
+            make.assert_not_called()
+
+    def test_provider_fallback_uses_complete_excerpt_or_word_boundary(self):
+        self.assertEqual(app.fallback_title("Buenos días:\n" + "Descripción extensa " * 20 + ".\nVenus brilla sobre el horizonte."),
+                         "Venus brilla sobre el horizonte")
+        self.assertTrue(app.fallback_title("Descripción extensa " * 20).endswith("…"))
+        self.assertEqual(app.fallback_title("", has_image=True), "Imagen")
+
     def test_stateless_model_request(self):
         secret_file = Path(self.tmp.name) / "test-client"
         secret_file.write_text("synthetic-client-secret")
         with patch.dict(os.environ, OPENCODE_URL="https://opencode.example", OPENCODE_CLIENT_ID="test",
-                        OPENCODE_SECRET_FILE=str(secret_file)), patch.object(app.urllib.request, "build_opener") as make:
+                        OPENCODE_SECRET_FILE=str(secret_file), OPENCODE_TITLE_MODEL="opencode-go/beam-free"), patch.object(app.urllib.request, "build_opener") as make:
             opener = make.return_value
             read = opener.open.return_value.__enter__.return_value.read
             read.side_effect = [b'{"access_token":"synthetic"}', b'{"data":{"text":"Una nueva mirada"}}']
