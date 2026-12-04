@@ -414,7 +414,7 @@
                   },
                   {
                     "name": "OPENCODE_TITLE_MODEL",
-                    "value": ""
+                    "value": "github-copilot/gpt-6.2-sol"
                   }
                 ],
                 "readinessProbe": {
