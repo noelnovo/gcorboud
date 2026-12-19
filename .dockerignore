@@ -9,3 +9,4 @@ resources
 /rust/target/
 
 /ci/delivery
+.ci-rust-cache/
