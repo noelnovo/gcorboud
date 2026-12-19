@@ -5,8 +5,8 @@ Lightweight migration of the `gcorboud.com` portal to Hugo. Reorganizes the old 
 ## Development and build
 
 The artwork archive uses Hugo (tested with Hugo extended 0.169). The dynamic
-"Buenos días" section adds a persistent Python service and SQLite; it does not
-use AI and requires no human session to publish.
+"Buenos días" section adds a persistent Rust service and SQLite. It can request
+a headline without a human session and does not rewrite the submitted text.
 
 ```sh
 hugo server
@@ -51,8 +51,8 @@ The full text.
 The existing webhook verifies Meta's signature, the business number, and the
 sender before enqueuing. Only `health` is reserved for its WalletTracker check;
 blank messages are ignored. No WhatsApp replies are sent. The text is published
-verbatim, without executable Markdown/HTML or rewriting. The first line serves
-as the title (max 120 characters in the title, body not truncated). Service
+verbatim, without executable Markdown/HTML or rewriting. The publisher stores a
+separate headline of up to 80 characters without truncating the body. Service
 limit: 65,536 characters; WhatsApp may impose a smaller one. The list shows
 20 entries per page, **only date and title**, linked to the full article.
 
@@ -89,17 +89,37 @@ kept in the `buenos-dias` PVC (dev/prod separate). There is no public
 delete/edit or scheduled application backups: only Vault has Kubernetes backups.
 Losing the disk/node may lose articles.
 
-### Writer tests
+### Publisher, delivery and site checks
+
+Run these from the repository root. The Hugo output must be minified, as it is in CI.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r publisher/requirements.txt
-PYTHONPATH=publisher .venv/bin/python -m unittest discover -s publisher -p 'test_*.py'
+hugo --minify --destination public
+cargo test --manifest-path rust/Cargo.toml --locked --all-targets
+PUBLIC_DIR="$PWD/public" cargo test --manifest-path rust/Cargo.toml --locked --test site -- --ignored --skip capture_snapshot
+cargo run --manifest-path rust/Cargo.toml --locked --bin render -- --check
 ```
 
 Tests use synthetic keys and data, including forged signature, expired token,
 wrong audience/identity/permission, XSS, long content, persistence,
 idempotency, and limits. Automated tests do not request production credentials.
+
+CI explicitly runs the three full-checkout checks in the second test command.
+They cover the archive, site navigation, delivery safeguards and built HTML.
+The separate `capture_snapshot` tool is for owner-approved review only: set
+`PUBLIC_DIR` and `SNAPSHOT_OUTPUT` to absolute paths and run `cargo test
+--manifest-path rust/Cargo.toml --locked --test site -- --ignored capture_snapshot`.
+It creates a new file; never replace the reviewed fixture as part of a normal build.
+
+The `render` binary uses the resource templates in `rust/src/bin/render`
+and the non-secret site settings in `ci/site.json`. Use `--write` instead of
+`--check` for an intentional manifest update. Review all seven outputs; existing
+image pins remain owned by the delivery and release workflows.
+
+The `delivery` binary is built separately from the runtime image. The protected
+schedule runs `renew` only. Protected dev pushes and approved version-tag jobs
+run `publish` with the scoped OIDC identity; production creates a receipt,
+never an automatic Argo sync. Do not run either command as a local test.
 
 ### Secrets in Vault
 
@@ -126,10 +146,10 @@ legacy site may remain.
 
 ## Architecture (DevOps overview)
 
-Gcorboud is a static Hugo site served from Kubernetes, with a small Python
+Gcorboud is a static Hugo site served from Kubernetes, with a small Rust
 "Buenos días" service that accepts posts from an authorized WhatsApp sender and
-renders them dynamically. Titles are generated automatically by an OpenCode
-agent (Beam Free).
+renders them dynamically. The publisher requests headlines through OpenCode
+without starting an agent or creating a chat session.
 
 ### Buenos días publishing flow
 
@@ -137,7 +157,7 @@ agent (Beam Free).
 flowchart LR
     WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot]
     Bot -->|HTTPS + JWT| Pub[Publisher]
-    Pub -->|generate title| OC[OpenCode / Beam Free]
+    Pub -->|generate title| OC[OpenCode text generation]
     Pub -->|store| DB[(SQLite PVC)]
     Visitor[Visitor] -->|HTTPS| CF[Cloudflare]
     CF --> Nginx Nginx + Hugo]
@@ -164,8 +184,8 @@ flowchart LR
   the bot reaches it over internal network with JWT.
 - **Embedded images**: stored in SQLite and served as base64 (avoids routes
   blocked by the edge).
-- **AI titles**: an OpenCode agent (Beam Free) generates concise titles;
-  falls back to the first line on failure.
+- **AI titles**: the publisher requests a concise Spanish headline and falls back
+  to an excerpt if generation is unavailable.
 - **CI/CD\**: imutable images in Harbor, digest pinning, manual ArgoCD sync
   to production.
 - **Secrets\**: Vault (KV-v2) with least-privilege policies;VSO projects
@@ -189,4 +209,9 @@ flowchart LR
 
 ## Headline generation
 
-Headline generation uses a single stateless OpenCode request when a model is configured. If no model is configured or the request fails, the publisher uses a concise excerpt from the post. Neither path creates chat history or rewrites the article.
+Production sets `OPENCODE_TITLE_MODEL` to `github-copilot/gpt-6.2-sol` in the publisher
+Deployment. Verify replacement models with a synthetic title request from the
+publisher before deploying. An empty value deliberately disables generation;
+when disabled or when a request fails, the publisher uses a concise excerpt
+from the post. Neither path creates chat history or rewrites the article. The
+WhatsApp receiver only delivers the post; it does not generate headlines.

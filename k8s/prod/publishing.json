@@ -403,14 +403,30 @@
                   {
                     "name": "PUBLIC_BASE_URL",
                     "value": "https://gcorboud.com"
+                  },
+                  {
+                    "name": "OPENCODE_URL",
+                    "value": "http://10.2.0.9:4096"
+                  },
+                  {
+                    "name": "OPENCODE_CLIENT_ID",
+                    "value": "prompt-gateway-automation"
+                  },
+                  {
+                    "name": "OPENCODE_TITLE_MODEL",
+                    "value": "github-copilot/gpt-6.2-sol"
                   }
                 ],
                 "readinessProbe": {
                   "exec": {
                     "command": [
-                      "python3",
-                      "-c",
-                      "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',timeout=2).read()"
+                      "wget",
+                      "-q",
+                      "-T",
+                      "2",
+                      "-O",
+                      "/dev/null",
+                      "http://127.0.0.1:8081/healthz"
                     ]
                   },
                   "periodSeconds": 10,
@@ -441,6 +457,11 @@
                     "name": "tls",
                     "mountPath": "/run/publisher-tls",
                     "readOnly": true
+                  },
+                  {
+                    "name": "opencode",
+                    "mountPath": "/run/secrets/opencode",
+                    "readOnly": true
                   }
                 ]
               }
@@ -462,6 +483,13 @@
                 "name": "tls",
                 "secret": {
                   "secretName": "publisher-tls",
+                  "defaultMode": 288
+                }
+              },
+              {
+                "name": "opencode",
+                "secret": {
+                  "secretName": "opencode",
                   "defaultMode": 288
                 }
               }
@@ -573,6 +601,21 @@
               {
                 "protocol": "TCP",
                 "port": 443
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "ipBlock": {
+                  "cidr": "10.2.0.9/32"
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 4096
               }
             ]
           }
