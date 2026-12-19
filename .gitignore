@@ -4,3 +4,4 @@
 .DS_Store
 /.presentation-audit/
 __pycache__/
+/rust/target/

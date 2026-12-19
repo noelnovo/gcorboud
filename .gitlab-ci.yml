@@ -31,13 +31,12 @@ site_test:
 
 publisher_test:
   stage: test
-  image: python:3.13-alpine
+  image: rust:1-bookworm
   before_script:
     - unset VAULT_TOKEN
-    - pip install --no-cache-dir -r publisher/requirements.txt
   script:
-    - PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_*.py' -v
-    - python3 -m compileall -q ci publisher
+    - cd rust
+    - cargo test --locked --all-targets -j 2
   rules:
     - if: '$CI_PIPELINE_SOURCE != "schedule"'
 

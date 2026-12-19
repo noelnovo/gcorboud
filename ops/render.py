@@ -78,7 +78,7 @@ def main():
                 "securityContext": {**security, "runAsUser": 10001, "runAsGroup": 10001},
                 "env": [{"name": k, "value": v} for k, v in {"OIDC_ISSUER": "https://keycloak.downops.win/realms/downops", "OIDC_AUDIENCE": "gcorboud-posts-api",
                     "OIDC_PUBLISHER_CLIENT": config["publishers"][env]["client_id"], "OIDC_PUBLISHER_SUB": config["publishers"][env]["subject"], "PUBLIC_BASE_URL": config[env + "_url"]}.items()],
-                "readinessProbe": {"exec": {"command": ["python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',timeout=2).read()"]}, "periodSeconds": 10, "timeoutSeconds": 3},
+                "readinessProbe": {"exec": {"command": ["wget", "-q", "-T", "2", "-O", "/dev/null", "http://127.0.0.1:8081/healthz"]}, "periodSeconds": 10, "timeoutSeconds": 3},
                 "livenessProbe": {"tcpSocket": {"port": 8443}, "periodSeconds": 20},
                 "resources": {"requests": {"cpu": "10m", "memory": "40Mi"}, "limits": {"cpu": "300m", "memory": "128Mi"}},
                 "volumeMounts": [{"name": "posts", "mountPath": "/data"}, {"name": "tls", "mountPath": "/run/publisher-tls", "readOnly": True}]}]
@@ -106,6 +106,20 @@ def main():
         resources += [obj("NetworkPolicy", "web-and-publisher", ns, {"podSelector": {"matchLabels": {"app": site}}, "policyTypes": ["Ingress", "Egress"], "ingress": ingress,
             "egress": [{"to": [{"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "kube-system"}}}], "ports": [{"protocol": "UDP", "port": 53}, {"protocol": "TCP", "port": 53}]},
                 {"to": [{"ipBlock": {"cidr": "0.0.0.0/0", "except": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "169.254.0.0/16"]}}], "ports": [{"protocol": "TCP", "port": 443}]}]}, "networking.k8s.io/v1")]
+        if site == "gcorboud" and env == "prod":
+            # Keep the existing production OpenCode route and Vault/VSO projection
+            # when replacing the temporary publisher code mount with a release image.
+            publisher = containers[1]
+            publisher["env"] += [
+                {"name": "OPENCODE_URL", "value": "http://10.2.0.9:4096"},
+                {"name": "OPENCODE_CLIENT_ID", "value": "prompt-gateway-automation"},
+                # Production model verified through the publisher's stateless OpenCode call.
+                {"name": "OPENCODE_TITLE_MODEL", "value": "github-copilot/gpt-6.2-sol"},
+            ]
+            publisher["volumeMounts"].append({"name": "opencode", "mountPath": "/run/secrets/opencode", "readOnly": True})
+            volumes.append({"name": "opencode", "secret": {"secretName": "opencode", "defaultMode": 288}})
+            resources[-1]["spec"]["egress"].append({"to": [{"ipBlock": {"cidr": "10.2.0.9/32"}}],
+                "ports": [{"protocol": "TCP", "port": 4096}]})
         for r in resources:
             if r["kind"] in {"ServiceAccount", "VaultAuth", "VaultStaticSecret", "VaultPKISecret", "Role", "RoleBinding"}:
                 r["metadata"]["annotations"] = {"argocd.argoproj.io/sync-wave": "-10"}

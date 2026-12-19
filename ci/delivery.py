@@ -94,8 +94,8 @@ def main():
             if revision != sha:
                 raise RuntimeError("Immutable image source mismatch")
             if component == "publisher":
-                command(["docker", "run", "--rm", "-i", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-                    "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m", "-e", "PYTHONPATH=/app", image, "python3", "-"], child, Path("publisher/test_app.py").read_bytes())
+                command(["docker", "run", "--rm", "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
+                    "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m", "-e", "DATA_DIR=/tmp", image, "--self-test"], child)
             else:
                 command(["docker", "run", "--rm", image, "nginx", "-t"], child)
                 # Verify the served Hugo build contains the correct canonical origin.

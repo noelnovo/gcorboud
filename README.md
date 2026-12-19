@@ -5,8 +5,8 @@ Lightweight migration of the `gcorboud.com` portal to Hugo. Reorganizes the old 
 ## Development and build
 
 The artwork archive uses Hugo (tested with Hugo extended 0.169). The dynamic
-"Buenos días" section adds a persistent Python service and SQLite; it does not
-use AI and requires no human session to publish.
+"Buenos días" section adds a persistent Rust service and SQLite. It can request
+a headline without a human session and does not rewrite the submitted text.
 
 ```sh
 hugo server
@@ -51,8 +51,8 @@ The full text.
 The existing webhook verifies Meta's signature, the business number, and the
 sender before enqueuing. Only `health` is reserved for its WalletTracker check;
 blank messages are ignored. No WhatsApp replies are sent. The text is published
-verbatim, without executable Markdown/HTML or rewriting. The first line serves
-as the title (max 120 characters in the title, body not truncated). Service
+verbatim, without executable Markdown/HTML or rewriting. The publisher stores a
+separate headline of up to 80 characters without truncating the body. Service
 limit: 65,536 characters; WhatsApp may impose a smaller one. The list shows
 20 entries per page, **only date and title**, linked to the full article.
 
@@ -92,9 +92,8 @@ Losing the disk/node may lose articles.
 ### Writer tests
 
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r publisher/requirements.txt
-PYTHONPATH=publisher .venv/bin/python -m unittest discover -s publisher -p 'test_*.py'
+cd rust
+cargo test --locked --all-targets
 ```
 
 Tests use synthetic keys and data, including forged signature, expired token,
@@ -126,10 +125,10 @@ legacy site may remain.
 
 ## Architecture (DevOps overview)
 
-Gcorboud is a static Hugo site served from Kubernetes, with a small Python
+Gcorboud is a static Hugo site served from Kubernetes, with a small Rust
 "Buenos días" service that accepts posts from an authorized WhatsApp sender and
-renders them dynamically. Titles are generated automatically by an OpenCode
-agent (Beam Free).
+renders them dynamically. The publisher requests headlines through OpenCode
+without starting an agent or creating a chat session.
 
 ### Buenos días publishing flow
 
@@ -137,7 +136,7 @@ agent (Beam Free).
 flowchart LR
     WA[WhatsApp] -->|webhook| Bot[WhatsApp Bot]
     Bot -->|HTTPS + JWT| Pub[Publisher]
-    Pub -->|generate title| OC[OpenCode / Beam Free]
+    Pub -->|generate title| OC[OpenCode text generation]
     Pub -->|store| DB[(SQLite PVC)]
     Visitor[Visitor] -->|HTTPS| CF[Cloudflare]
     CF --> Nginx Nginx + Hugo]
@@ -164,8 +163,8 @@ flowchart LR
   the bot reaches it over internal network with JWT.
 - **Embedded images**: stored in SQLite and served as base64 (avoids routes
   blocked by the edge).
-- **AI titles**: an OpenCode agent (Beam Free) generates concise titles;
-  falls back to the first line on failure.
+- **AI titles**: the publisher requests a concise Spanish headline and falls back
+  to an excerpt if generation is unavailable.
 - **CI/CD\**: imutable images in Harbor, digest pinning, manual ArgoCD sync
   to production.
 - **Secrets\**: Vault (KV-v2) with least-privilege policies;VSO projects
@@ -189,4 +188,9 @@ flowchart LR
 
 ## Headline generation
 
-Headline generation uses a single stateless OpenCode request when a model is configured. If no model is configured or the request fails, the publisher uses a concise excerpt from the post. Neither path creates chat history or rewrites the article.
+Production sets `OPENCODE_TITLE_MODEL` to `github-copilot/gpt-6.2-sol` in the publisher
+Deployment. Verify replacement models with a synthetic title request from the
+publisher before deploying. An empty value deliberately disables generation;
+when disabled or when a request fails, the publisher uses a concise excerpt
+from the post. Neither path creates chat history or rewrites the article. The
+WhatsApp receiver only delivers the post; it does not generate headlines.
