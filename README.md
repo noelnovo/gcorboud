@@ -89,16 +89,37 @@ kept in the `buenos-dias` PVC (dev/prod separate). There is no public
 delete/edit or scheduled application backups: only Vault has Kubernetes backups.
 Losing the disk/node may lose articles.
 
-### Writer tests
+### Publisher, delivery and site checks
+
+Run these from the repository root. The Hugo output must be minified, as it is in CI.
 
 ```sh
-cd rust
-cargo test --locked --all-targets
+hugo --minify --destination public
+cargo test --manifest-path rust/Cargo.toml --locked --all-targets
+PUBLIC_DIR="$PWD/public" cargo test --manifest-path rust/Cargo.toml --locked --test site -- --ignored --skip capture_snapshot
+cargo run --manifest-path rust/Cargo.toml --locked --bin render -- --check
 ```
 
 Tests use synthetic keys and data, including forged signature, expired token,
 wrong audience/identity/permission, XSS, long content, persistence,
 idempotency, and limits. Automated tests do not request production credentials.
+
+CI explicitly runs the three full-checkout checks in the second test command.
+They cover the archive, site navigation, delivery safeguards and built HTML.
+The separate `capture_snapshot` tool is for owner-approved review only: set
+`PUBLIC_DIR` and `SNAPSHOT_OUTPUT` to absolute paths and run `cargo test
+--manifest-path rust/Cargo.toml --locked --test site -- --ignored capture_snapshot`.
+It creates a new file; never replace the reviewed fixture as part of a normal build.
+
+The `render` binary uses the resource templates in `rust/src/bin/render`
+and the non-secret site settings in `ci/site.json`. Use `--write` instead of
+`--check` for an intentional manifest update. Review all seven outputs; existing
+image pins remain owned by the delivery and release workflows.
+
+The `delivery` binary is built separately from the runtime image. The protected
+schedule runs `renew` only. Protected dev pushes and approved version-tag jobs
+run `publish` with the scoped OIDC identity; production creates a receipt,
+never an automatic Argo sync. Do not run either command as a local test.
 
 ### Secrets in Vault
 

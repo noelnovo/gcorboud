@@ -10,7 +10,7 @@ RUN apk add --no-cache build-base
 WORKDIR /src/rust
 COPY rust/Cargo.toml rust/Cargo.lock ./
 COPY rust/src ./src
-RUN cargo build --locked --release -j 2
+RUN cargo build --locked --release --bin publisher -j 2
 
 FROM alpine:3.23 AS publisher
 ARG SOURCE_REVISION=development

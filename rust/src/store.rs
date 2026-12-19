@@ -84,7 +84,7 @@ pub fn publish(
     } else {
         (None, None)
     };
-    // Existing Python records hash the unmodified UTF-8 text only, even for captions.
+    // Existing records hash the unmodified UTF-8 text only, even for captions.
     let hash = format!("{:x}", Sha256::digest(text.as_bytes()));
     if duplicate(conn, id, &hash)? {
         return Ok(false);

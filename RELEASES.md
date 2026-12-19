@@ -1,6 +1,6 @@
 # Gcorboud v0.4.0 — release candidate
 
-The Rust publisher replaces the Python sidecar only. Hugo content, owner workflow,
+The publisher, delivery, renewal, renderer and regression tools use one Rust crate. Hugo content, owner workflow,
 WhatsApp sender checks, private HTTPS endpoint, loopback reads and separate
 `buenos-dias` PVCs stay in place. Keep `/data/posts.sqlite3` and its WAL files;
 do not export, reseed or reset posts. Existing IDs, text-only hashes, UTC dates,

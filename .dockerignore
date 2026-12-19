@@ -6,5 +6,6 @@ CHANGELOG.md
 public
 resources
 .presentation-audit
-**/__pycache__
 /rust/target/
+
+/ci/delivery

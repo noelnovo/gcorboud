@@ -1,0 +1,67 @@
+{
+  "apiVersion": "argoproj.io/v1alpha1",
+  "kind": "AppProject",
+  "metadata": {
+    "name": "gcorboud-prod",
+    "namespace": "argocd"
+  },
+  "spec": {
+    "sourceRepos": [
+      "ssh://git@10.2.0.11:2222/gcorboud/gcorboud.git"
+    ],
+    "destinations": [
+      {
+        "server": "https://kubernetes.default.svc",
+        "namespace": "gcorboud-prod"
+      }
+    ],
+    "clusterResourceWhitelist": [
+      {
+        "group": "",
+        "kind": "Namespace"
+      }
+    ],
+    "namespaceResourceWhitelist": [
+      {
+        "group": "",
+        "kind": "ServiceAccount"
+      },
+      {
+        "group": "",
+        "kind": "Service"
+      },
+      {
+        "group": "",
+        "kind": "PersistentVolumeClaim"
+      },
+      {
+        "group": "apps",
+        "kind": "Deployment"
+      },
+      {
+        "group": "rbac.authorization.k8s.io",
+        "kind": "Role"
+      },
+      {
+        "group": "rbac.authorization.k8s.io",
+        "kind": "RoleBinding"
+      },
+      {
+        "group": "networking.k8s.io",
+        "kind": "NetworkPolicy"
+      },
+      {
+        "group": "secrets.hashicorp.com",
+        "kind": "VaultAuth"
+      },
+      {
+        "group": "secrets.hashicorp.com",
+        "kind": "VaultStaticSecret"
+      },
+      {
+        "group": "secrets.hashicorp.com",
+        "kind": "VaultPKISecret"
+      }
+    ]
+  }
+}

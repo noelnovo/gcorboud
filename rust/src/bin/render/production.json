@@ -1,0 +1,170 @@
+{
+  "resources": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "gcorboud-prod",
+        "labels": {
+          "pod-security.kubernetes.io/enforce": "restricted",
+          "pod-security.kubernetes.io/enforce-version": "latest"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "gcorboud-prod-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "automountServiceAccountToken": false
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultAuth",
+      "metadata": {
+        "name": "gcorboud-prod-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultConnectionRef": "vault-secrets-operator/default",
+        "method": "jwt",
+        "mount": "jwt",
+        "jwt": {
+          "role": "gcorboud-prod-pull",
+          "serviceAccount": "gcorboud-prod-pull",
+          "audiences": [
+            "vault-vso"
+          ],
+          "tokenExpirationSeconds": 600
+        }
+      }
+    },
+    {
+      "apiVersion": "secrets.hashicorp.com/v1beta1",
+      "kind": "VaultStaticSecret",
+      "metadata": {
+        "name": "harbor-pull",
+        "namespace": "gcorboud-prod",
+        "annotations": {
+          "argocd.argoproj.io/sync-wave": "-10"
+        }
+      },
+      "spec": {
+        "vaultAuthRef": "gcorboud-prod-pull",
+        "mount": "gcorboud",
+        "path": "gcorboud/harbor-pull",
+        "type": "kv-v2",
+        "refreshAfter": "60s",
+        "hmacSecretData": true,
+        "destination": {
+          "name": "harbor-pull",
+          "create": true,
+          "type": "kubernetes.io/dockerconfigjson",
+          "transformation": {
+            "excludeRaw": true,
+            "excludes": [
+              ".*"
+            ],
+            "templates": {
+              ".dockerconfigjson": {
+                "text": "{{- $a := printf \"%s:%s\" .Secrets.HARBOR_ROBOT_NAME .Secrets.HARBOR_ROBOT_SECRET | b64enc -}}{{ dict \"auths\" (dict \"registry.int.downops.win\" (dict \"username\" .Secrets.HARBOR_ROBOT_NAME \"password\" .Secrets.HARBOR_ROBOT_SECRET \"auth\" $a)) | toJson }}"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "gcorboud",
+        "namespace": "gcorboud-prod"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "gcorboud"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "targetPort": 8080
+          }
+        ]
+      }
+    }
+  ],
+  "env": [
+    {
+      "name": "OPENCODE_URL",
+      "value": "http://10.2.0.9:4096"
+    },
+    {
+      "name": "OPENCODE_CLIENT_ID",
+      "value": "prompt-gateway-automation"
+    },
+    {
+      "name": "OPENCODE_TITLE_MODEL",
+      "value": "github-copilot/gpt-6.2-sol"
+    }
+  ],
+  "mount": {
+    "name": "opencode",
+    "mountPath": "/run/secrets/opencode",
+    "readOnly": true
+  },
+  "volume": {
+    "name": "opencode",
+    "secret": {
+      "secretName": "opencode",
+      "defaultMode": 288
+    }
+  },
+  "ingress": {
+    "from": [
+      {
+        "namespaceSelector": {
+          "matchLabels": {
+            "kubernetes.io/metadata.name": "whatsapp-bot"
+          }
+        },
+        "podSelector": {
+          "matchLabels": {
+            "app": "whatsapp-bot"
+          }
+        }
+      }
+    ],
+    "ports": [
+      {
+        "protocol": "TCP",
+        "port": 8443
+      }
+    ]
+  },
+  "egress": {
+    "to": [
+      {
+        "ipBlock": {
+          "cidr": "10.2.0.9/32"
+        }
+      }
+    ],
+    "ports": [
+      {
+        "protocol": "TCP",
+        "port": 4096
+      }
+    ]
+  }
+}
