@@ -64,7 +64,9 @@ fn snapshot(doc: &Html) -> Option<Value> {
         }
     }
     content.retain(|c| !c.is_whitespace());
-    let images=main.select(&selector("img")).map(|img|json!({"src":img.attr("src"),"alt":img.attr("alt"),"width":img.attr("width"),"height":img.attr("height")})).collect::<Vec<_>>();
+    // Hugo minifies decorative alt="" to bare alt. The archived parser used null
+    // for bare attributes; verify_page still rejects a missing alt attribute.
+    let images=main.select(&selector("img")).map(|img|json!({"src":img.attr("src"),"alt":img.attr("alt").filter(|v| !v.is_empty()),"width":img.attr("width"),"height":img.attr("height")})).collect::<Vec<_>>();
     Some(
         json!({"text_sha256":digest(content),"links":links,"images":images,"heading_ids":headings}),
     )
@@ -106,6 +108,12 @@ fn parser_contract() {
     assert_eq!(data["heading_ids"], json!(["anchor"]));
     assert_eq!(data["images"][0]["height"], "80");
     assert_eq!(decode("d%C3%ADas"), "días");
+    let decorative = Html::parse_document("<main><img src=x alt></main>");
+    assert_eq!(
+        snapshot(&decorative).unwrap()["images"][0]["alt"],
+        Value::Null
+    );
+    assert_eq!(data["images"][0]["alt"], "test");
 }
 #[test]
 #[ignore = "requires full checkout"]
