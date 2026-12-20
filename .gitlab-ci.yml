@@ -4,6 +4,8 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_MESSAGE =~ /^\[gitops\]/'
       when: never
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_COMMIT_REF_PROTECTED != "true" && $CI_COMMIT_BRANCH != "dev" && $CI_COMMIT_BRANCH != "main"'
+      when: never
     - if: '$CI_PIPELINE_SOURCE == "push"'
 
 stages: [test, publish]
@@ -18,40 +20,91 @@ site_test:
     entrypoint: [""]
   before_script:
     - unset VAULT_TOKEN
-    - apk add --no-cache python3
   script:
     - hugo --minify --destination public
     - test -s public/index.html
     - test -s public/robots.txt
     - test -s public/galerias/index.html
     - test -s public/blog/index.html
-    - PUBLIC_DIR=public python3 -m unittest discover -s tests
+  artifacts:
+    paths: [public/]
+    expire_in: 1 day
   rules:
     - if: '$CI_PIPELINE_SOURCE != "schedule"'
 
+# GitLab separates protected and unprotected caches; never cache credentials,
+# executables used for delivery, or an entire Cargo home/target tree.
+.rust-cache:
+  cache:
+    key: "rust-v1-$CI_PROJECT_ID-$CI_JOB_NAME-$CI_COMMIT_REF_PROTECTED"
+    paths: [.ci-rust-cache/]
+    policy: pull-push
+    when: on_success
+  after_script:
+    - if test -x /tmp/sccache; then /tmp/sccache --stop-server || true; fi
+
 publisher_test:
+  extends: .rust-cache
   stage: test
-  image: python:3.13-alpine
+  image: rust:1-bookworm
+  needs: [site_test]
   before_script:
     - unset VAULT_TOKEN
-    - pip install --no-cache-dir -r publisher/requirements.txt
   script:
-    - PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_*.py' -v
-    - python3 -m compileall -q ci publisher
+    - |
+      export CARGO_INCREMENTAL=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_BUILD_JOBS=2
+      export SCCACHE_DIR="$CI_PROJECT_DIR/.ci-rust-cache" SCCACHE_CACHE_SIZE=192M
+      pkg=sccache-v0.22.0-x86_64-unknown-linux-musl
+      url="https://github.com/mozilla/sccache/releases/download/v0.22.0/$pkg.tar.gz"
+      fetch_cache_tool() {
+        if command -v curl >/dev/null; then
+          curl -fsSL --proto '=https' --proto-redir '=https' --max-time 60 --retry 2 "$url" -o /tmp/sccache.tgz
+        else
+          wget -q -T 60 -O /tmp/sccache.tgz "$url"
+        fi
+      }
+      if fetch_cache_tool && printf '%s  %s\n' 4b3f16ecc0fb2062961848ec79443fe1a925be80b9d1f9a6985a4fbd839e357c /tmp/sccache.tgz | sha256sum -c - &&
+         tar -xzf /tmp/sccache.tgz -C /tmp --strip-components=1 "$pkg/sccache" && /tmp/sccache --start-server; then
+        export RUSTC_WRAPPER=/tmp/sccache
+      else
+        echo 'Compiler cache unavailable; building with rustc directly.'
+      fi
+    - cargo test --manifest-path rust/Cargo.toml --locked --all-targets -j 2
+    - PUBLIC_DIR="$CI_PROJECT_DIR/public" cargo test --manifest-path rust/Cargo.toml --locked --test site -- --ignored --skip capture_snapshot
+    - cargo run --manifest-path rust/Cargo.toml --locked --bin render -- --check
   rules:
     - if: '$CI_PIPELINE_SOURCE != "schedule"'
+
+delivery_build:
+  stage: test
+  image: rust:1-alpine
+  before_script:
+    - unset VAULT_TOKEN
+    - apk add --no-cache build-base
+  script:
+    - cargo build --manifest-path rust/Cargo.toml --locked --bin delivery -j 2
+    - cp rust/target/debug/delivery ci/delivery
+    - strip ci/delivery
+  artifacts:
+    paths: [ci/delivery]
+    expire_in: 7 days
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_TAG =~ /^v[0-9]+\.[0-9]+\.[0-9]+$/)'
 
 renew_legacy_token:
   stage: test
-  image: python:3.13-alpine
+  image: alpine:3.23
+  needs: [delivery_build]
   script:
-    - python3 ci/renew_legacy_token.py
+    - ci/delivery renew
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
 
 publish:
   stage: publish
   image: docker:27
+  dependencies: [delivery_build]
   services:
     - name: docker:27-dind
       command: ["--tls=false"]
@@ -62,9 +115,9 @@ publish:
       aud: https://vault.int.downops.win/gcorboud
   before_script:
     - unset VAULT_TOKEN
-    - apk add --no-cache python3 git openssh-client ca-certificates
+    - apk add --no-cache git openssh-client ca-certificates
   script:
-    - python3 ci/delivery.py
+    - ci/delivery publish
   artifacts:
     paths: [production-receipt.json]
     when: on_success

@@ -420,9 +420,13 @@
                 "readinessProbe": {
                   "exec": {
                     "command": [
-                      "python3",
-                      "-c",
-                      "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz',timeout=2).read()"
+                      "wget",
+                      "-q",
+                      "-T",
+                      "2",
+                      "-O",
+                      "/dev/null",
+                      "http://127.0.0.1:8081/healthz"
                     ]
                   },
                   "periodSeconds": 10,
