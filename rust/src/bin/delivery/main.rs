@@ -46,7 +46,7 @@ fn run(cmd: &mut Command, input: Option<&str>) -> Result<String> {
             Stdio::null()
         })
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .spawn()
         .map_err(|_| "command unavailable")?;
     if let Some(s) = input {
@@ -58,10 +58,30 @@ fn run(cmd: &mut Command, input: Option<&str>) -> Result<String> {
             .map_err(|_| "stdin")?;
     }
     let out = child.wait_with_output().map_err(|_| "command failed")?;
-    require(
-        out.status.success(),
-        "command failed; private diagnostics withheld",
-    )?;
+    if !out.status.success() {
+        let err = String::from_utf8_lossy(&out.stderr).to_ascii_lowercase();
+        let category = [
+            "no space left",
+            "timeout",
+            "connection reset",
+            "connection refused",
+            "no such host",
+            "failed to resolve",
+            "manifest unknown",
+            "failed to solve",
+            "certificate",
+            "access denied",
+            "unauthorized",
+            "not found",
+            "permission denied",
+            "could not compile",
+        ]
+        .into_iter()
+        .find(|hint| err.contains(*hint))
+        .unwrap_or("unclassified");
+        eprintln!("Delivery command failure: {category}");
+        return Err("command failed; private diagnostics withheld");
+    }
     String::from_utf8(out.stdout)
         .map(|s| s.trim().to_owned())
         .map_err(|_| "invalid output")

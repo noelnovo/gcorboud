@@ -1,3 +1,11 @@
+# Gcorboud 0.4.1 — release tooling patch
+
+0.4.0 production publication stopped before a verified image pair was available.
+Preserve the original tag and pins. 0.4.1 changes only version metadata and safe
+publication-stage diagnostics. The 0.4.0 tested dev application, content, data
+contracts and rollback process below still apply. Use tag v0.4.1 and require
+its matching successful two-image receipt before changing the production pin.
+
 # Gcorboud v0.4.0 — release candidate
 
 The publisher, delivery, renewal, renderer and regression tools use one Rust crate. Hugo content, owner workflow,
