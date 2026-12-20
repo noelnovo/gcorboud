@@ -14,6 +14,17 @@ fn pin(publisher: bool, tag: &str, digest: &str) -> Result<Value> {
 }
 pub fn publish(tmp: &Path, robot: &Value, base: &str, tag: &str, sha: &str) -> Result<Value> {
     let docker = |args: &[&str], data: Option<&str>| {
+        let operation = match args.first().copied() {
+            Some("build") => "build",
+            Some("pull") => "pull",
+            Some("push") => "push",
+            Some("run") => "smoke",
+            Some("image") => "verify",
+            Some("manifest") => "manifest",
+            Some("login") => "login",
+            _ => "docker",
+        };
+        eprintln!("Image operation: {operation}");
         run(
             command("docker")
                 .args(args)
@@ -35,6 +46,7 @@ pub fn publish(tmp: &Path, robot: &Value, base: &str, tag: &str, sha: &str) -> R
     )?;
     let mut images = Vec::new();
     for publisher in [false, true] {
+        eprintln!("Component: {}", if publisher { "publisher" } else { "web" });
         let image_tag = if publisher {
             format!("publisher-{tag}")
         } else {
